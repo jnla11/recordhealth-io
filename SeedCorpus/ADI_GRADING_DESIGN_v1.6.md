@@ -1138,7 +1138,12 @@ Each wording below is starting wording, judged in the step-through, and is shown
 
 **Open, not ruled (2026-11-17). Nothing here is decided.**
 
-Nothing open.
+**2026-12-19. Nothing here is decided.**
+
+- The owner's verdict on the table view after GR-679 to GR-681: he cannot tell what is picked and what is not placed; the table panel is confusing; the lock stop messages at the bottom of the panel are useless to him. He called the interface "goofy" and ended the instance.
+- Chat's last proposal, put to the owner and NOT ruled: take the lock stop messages and the "Left out" box out of the table panel; show problems only in place, in orange, on the page and in the panel's table; orange follows the tool (Row: only what is in no row; Column: only what is in no column); the lock and its notice unchanged. An earlier version that reworded the messages to name each item was refused by the owner.
+- History for the next instance: on 2026-12-19 the owner first ruled that a picked row or column replaces the whole-table list in the panel with that row's or column's items (labels shown only when the label row is picked), then chose marking the pick instead (GR-681, built). The replace design was never built.
+- Help lines per tool were proposed by chat and dropped by the owner; none was built beyond GR-675's line.
 
 *Sorting note (2026-11-01): two date-times compare by time; day precision applies only when one side has no time, or one has an offset and the other does not (DATE_RULES_DESIGN §3, GR-95).*
 
