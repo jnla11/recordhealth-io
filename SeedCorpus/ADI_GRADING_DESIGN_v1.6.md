@@ -1158,7 +1158,7 @@ Each wording below is starting wording, judged in the step-through, and is shown
 
 - GR-697. A row marked as the label row loses its lab atom in the same save, exactly as a row marked Title, Section title or Summary does; the atom goes to the Deleted group and Undo brings it back. Supersedes, for the label row, the clause of GR-605 and GR-624 that an existing atom stays an atom, and its showing as left out. Owner ruling. *Built (api caa91bc).*
 - GR-698. A label row the console finds by itself counts as an unsaved change whenever the saved table does not already hold that row as its label row. Amends GR-651 and GR-691. Owner ruling. *Built (api caa91bc).*
-- GR-699. With the Table tool on, no table opened and nothing yet drawn or clicked for a new table, the table panel shows nothing; it appears with an opened table or the first box or word of a new one, and is blank again when a new table is undone back to nothing. Owner ruling.
+- GR-699. With the Table tool on, no table opened and nothing yet drawn or clicked for a new table, the table panel shows nothing; it appears with an opened table or the first box or word of a new one, and is blank again when a new table is undone back to nothing. Owner ruling. *Built (api 4f379f2).*
 
 **Open, not ruled (2026-11-17). Nothing here is decided.**
 
