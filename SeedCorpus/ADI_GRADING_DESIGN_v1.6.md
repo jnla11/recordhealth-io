@@ -1156,8 +1156,8 @@ Each wording below is starting wording, judged in the step-through, and is shown
 
 **Owner rulings (2026-12-21), the table view: the label row's lab atom, and a found label row is a change**
 
-- GR-697. A row marked as the label row loses its lab atom in the same save, exactly as a row marked Title, Section title or Summary does; the atom goes to the Deleted group and Undo brings it back. Supersedes, for the label row, the clause of GR-605 and GR-624 that an existing atom stays an atom, and its showing as left out. Owner ruling. *Ruled, not built.*
-- GR-698. A label row the console finds by itself counts as an unsaved change whenever the saved table does not already hold that row as its label row. Amends GR-651 and GR-691. Owner ruling. *Ruled, not built.*
+- GR-697. A row marked as the label row loses its lab atom in the same save, exactly as a row marked Title, Section title or Summary does; the atom goes to the Deleted group and Undo brings it back. Supersedes, for the label row, the clause of GR-605 and GR-624 that an existing atom stays an atom, and its showing as left out. Owner ruling. *Built (api caa91bc).*
+- GR-698. A label row the console finds by itself counts as an unsaved change whenever the saved table does not already hold that row as its label row. Amends GR-651 and GR-691. Owner ruling. *Built (api caa91bc).*
 
 **Open, not ruled (2026-11-17). Nothing here is decided.**
 
