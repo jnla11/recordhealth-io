@@ -208,6 +208,16 @@ The dictionary grows a second snapshot: the entity schema.
 
 **Phone behavior.** Presence is schema-driven, rich handling is compiled: a field the schema names but the app has no slot for is preserved in the core and surfaced generically; a field the app compiles that the schema no longer names is a drift beacon event. Rich handling ships in app releases; receiving does not. See OR-7 (§11) for the sprint 4 scope this shipped under.
 
+**Server-described fields (owner rulings 2026-12-22, OR-95 a to e).** These supersede OR-7's "preserved, not displayed" for a field the list marks shown, and they reverse, for three attributes only, the phone's rule against keying display on the field list.
+
+- OR-95a. The served field list carries, per field, three display attributes: a plain label written for a person, a display type (text, number, date, yes_no, code), and a place. A field without them is not shown.
+- OR-95b. The phone may read those three attributes and use them to carry and show a field. Type, derivation, grading and every other attribute stay unread for display.
+- OR-95c. A field marked shown is copied from the stored core onto the atom and drawn in its place with the server's label. Adding or changing a shown field later is a server change only; no app update.
+- OR-95d. A place or display type the phone does not know is not drawn and is reported. Nothing is guessed.
+- OR-95e. A raw wire name or a raw code-shaped string is never shown as a label.
+
+The standing rules still bind: the stored core is never rewritten; every per-record store is a projection of the core and rebuildable from it; a shown value is copied from the core as served, never restated; no log line or report carries a value, a name or document text.
+
 **Drift detection, both directions.** A Worker result carrying a field outside the schema it claims: anomaly, misfire log. A reader against a newer schema than its cache: refresh, re-decode from the core. Every case lands on the fifth NCC panel; no new surface.
 
 ---
@@ -378,7 +388,9 @@ No failure-record format for the ADI (exhausted jobs produce no package; a futur
   y. Unchecked PHI atoms are served, never held (owner ruling 2026-10-29; supersedes the hold in items r, s and t). When the PHI pass did not answer for an atom (its pass or chunk failed, its answer was cut off, or it left the atom out), the atom is served normally, with no token and not marked PHI, and carries a "PHI Check Failed" flag in the result. Its section is not failed for it, no repair is started for it, and the document is never blocked by it. Each document writes one NCC error row with the count of unchecked atoms by section kind, counts only. The phone keeps the flag in the stored record and shows nothing new. The workflow is closed-loop under the BAA with patients managing their own records; the size of the issue is measured on real patient data first.
   OR-94 shipped: pieces 1 to 4 api (see INGEST_ARCHITECTURE § The vendor record); piece 5, the phone, needed no change (audit 2026-10-29; end-to-end on staging package 70b065ac, 2026-10-30); production since 2026-10-30.
   Carried from OR-92: the page reader's version is recorded and the vendor is asked whether a fixed version can be requested; its job details are read from where they actually sit; a cached parse is recorded as cached; the form reading is kept in both environments; real per-call times replace the two zero timing fields.
+- OR-95 (server-described fields, owner rulings 2026-12-22): five rulings, a to e, written out in §5. The served field list carries a label, a display type and a place per shown field (a); the phone may read those three and nothing else for display (b); a shown field is copied from the stored core onto the atom and drawn with the server's label, so a new shown field is a server change only (c); an unknown place or display type is not drawn and is reported (d); a raw wire name or code-shaped string is never a label (e). Supersedes OR-7's "not displayed in v1" for shown fields; closes ROADMAP F-NEW-QR's carrier question.
 - Open: none.
+- Next free ruling number: OR-96.
 
 ---
 
