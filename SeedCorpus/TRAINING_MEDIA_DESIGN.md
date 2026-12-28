@@ -1,10 +1,9 @@
 # Training Media Design
 
-**Status:** Draft v0.2 — Phase 0 output, pending Jason's review
-**Created:** 2026-04-21
-**Updated:** 2026-04-21 (v0.2 — incorporates BioMistral/AWS scope clarifications, three-track improvement framing, iOS regex layer as both context and tuning target)
-**Location at rest:** `SeedCorpus/TRAINING_MEDIA_DESIGN.md`
-**Purpose:** Define what the ADI must capture in order to produce training media — not just groundtruth — that can drive prompt re-engineering, iOS regex tuning, *and* custom LLM fine-tuning. This is the design target for ADI Phases 1–6.
+Status: design
+Last verified: 2026-04-21
+Version: 1
+Role: What the ADI must capture to produce training media for prompt re-engineering, iOS regex tuning and custom LLM fine-tuning.
 
 ---
 
@@ -482,4 +481,4 @@ Phase 6 is also where promotion gate (§9) becomes live — first measurable pip
 
 ---
 
-**End of doc. v0.2, Phase 0 deliverable. Please annotate, push back, or reshape.**
+**End of doc. Phase 0 deliverable. Please annotate, push back, or reshape.**

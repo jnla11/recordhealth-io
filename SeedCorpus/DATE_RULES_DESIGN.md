@@ -4,13 +4,13 @@ Status: living
 Last verified: 2026-11-03
 Role: Owns the date rules: how a date is read from text, normalized and displayed, how the vendor's date is kept beside ours, where the one rule set lives, and what the date role requires.
 
-Owns the date rules: how a date is read from text, what its normalized form is, how it is displayed, how the vendor's date is kept, raw and normalized, beside ours and nothing is overwritten, where the one rule set lives, and what the date role requires. `ADI_GRADING_DESIGN_v1.6.md` §7 points here for the date checks on the console and says nothing more about them; `DATA_MODEL.md` §4.7 and `ARCHITECTURE.md` §3.2 in `RecordHealth_App/docs` point here by name for the reading and normalization of a date fact and keep the role list and the edge mapping. Nothing here is built. Anything the owner did not rule is stated as open, never settled.
+Owns the date rules: how a date is read from text, what its normalized form is, how it is displayed, how the vendor's date is kept, raw and normalized, beside ours and nothing is overwritten, where the one rule set lives, and what the date role requires. `ADI_GRADING_DESIGN.md` §7 points here for the date checks on the console and says nothing more about them; `DATA_MODEL.md` §4.7 and `ARCHITECTURE.md` §3.2 in `RecordHealth_App/docs` point here by name for the reading and normalization of a date fact and keep the role list and the edge mapping. Nothing here is built. Anything the owner did not rule is stated as open, never settled.
 
 **A word on words.** A *date fact* is a fact of kind `dateAtom`. Its *text* is the words on the page the fact points at, or what a reviewer typed over them. Its *normalized date* is the machine form behind the text. The *vendor's date* is the value the extraction vendor returned for the same field, and the *vendor's normalized date* is that value run through the rule set. The *import-time normalized date* is our reading of the text when the import made the fact; the *reviewer's normalized date* is our reading of the text a reviewer corrected it to. *Needs attention* is the amber box of GR-83.
 
 ## 1. The rulings this rests on
 
-Recorded in the owner's register in `ADI_GRADING_DESIGN_v1.6.md`; listed here by number only.
+Recorded in the owner's register in `ADI_GRADING_DESIGN.md`; listed here by number only.
 
 - GR-84. One set of date rules, written once, used by the phone, the backend and the console. No side keeps its own copy.
 - GR-85. The import keeps the vendor's normalized date. *Corrected by GR-92: its second sentence, a needs-attention state for a disagreement, is removed.*
@@ -34,7 +34,7 @@ Recorded in the owner's register in `ADI_GRADING_DESIGN_v1.6.md`; listed here by
 - GR-103. Apple Health dates keep `yyyy-MM-dd` where the text can reach the AI; what a person sees is the long US display form (§7).
 - GR-104. A date fact carries `date_normalized`, `date_vendor` and `date_vendor_normalized` on the core atom, written once and never rewritten, and the reviewer's normalized date is a value on the log entry (§8).
 - GR-105. The closed list of date roles gains `received`, and the import maps `received_date` to it (§9). *Annotated 2026-10-18: with `signed` (GR-335) the list is ten, not nine.*
-- GR-106. The date work is a build step of its own, step 7a in `ADI_GRADING_DESIGN_v1.6.md` §10, after step 7 and before step 8 (§10).
+- GR-106. The date work is a build step of its own, step 7a in `ADI_GRADING_DESIGN.md` §10, after step 7 and before step 8 (§10).
 - GR-107. Storing `date_normalized`, `date_vendor` and `date_vendor_normalized` on the core atom does not break sacred rule 8, since none is used as the fact's text; the normalized date is a fixed-rule derivation of the printed text and the vendor's value is its graded answer (§8, §11).
 - GR-334. Every printed date keeps its own atom. Duplicate removal never merges two dates printed at different places; the same date text printed elsewhere is its own atom.
 - GR-335. The closed list of date roles gains `signed`, the day a document or result was signed. Settles ROADMAP F-NEW-YX (§9).
@@ -63,7 +63,7 @@ Behind them: GR-69 (checks live on screen, the normalized value shown beside the
 
 ## 2. What exists today (the 2026-09-26 date audit, GR-77)
 
-*Re-audited 2026-10-18; see ADI_GRADING_DESIGN_v1.6.md §10 step 7a audit record for what changed.*
+*Re-audited 2026-10-18; see ADI_GRADING_DESIGN.md §10 step 7a audit record for what changed.*
 
 Read from the code to describe it, not to design around it. Named by file, never by line.
 
@@ -134,7 +134,7 @@ The rule set is: the reader of §4, the normalized form of §3 with its ordering
 
 **D, with C's fixture for the display piece (GR-100).** The rule set is used by the backend and served unchanged to the console; it lives in the one shared rule file in `recordhealth-api` (GR-127, GR-141 in the grading design), not in a module of its own. The normalized date and the vendor's date are fields on the core atom (§8), so the phone reads them and parses nothing for a date fact. The one thing the phone keeps in Swift is the display of a normalized string (GR-91), pinned to the rule set's display function by a shared vector fixture. The phone's `DateParser` stops being used for date facts; its other uses (profile date of birth, Apple Health, record dates, chat digests) are named in §10 as open. Not A, for now, because a JavaScript runtime on the phone is a larger change than the rules deserve; not B, because the interpreter is where the rules actually are. *Annotated 2026-10-18: superseded by GR-338 (2026-10-18): Option A is the choice, the phone runs the shared rules file and keeps no Swift display or reader. The sentence that the phone's own dates (profile date of birth, Apple Health, record dates, chat digests) sit outside the rule set is superseded by GR-336.*
 
-How the rules reach the console: the one shared rule file is served by the Worker it talks to, `ADI_GRADING_DESIGN_v1.6.md` GR-123 and GR-141. *Annotated 2026-10-18: the phone also runs the same file inside the app (GR-338).*
+How the rules reach the console: the one shared rule file is served by the Worker it talks to, `ADI_GRADING_DESIGN.md` GR-123 and GR-141. *Annotated 2026-10-18: the phone also runs the same file inside the app (GR-338).*
 
 ## 6. The vendor's date and ours (GR-85, GR-92, GR-93, GR-94)
 
@@ -187,7 +187,7 @@ All three are declared in `src/result-schema.mjs` on the atom shapes and bump `S
 
 **The token.** None of the fields, and no log entry's normalized value, enters the token. The token is over the trimmed text, as today.
 
-**The amber state's carrier.** How "needs attention" is stored and served is §10 step 7's build in `ADI_GRADING_DESIGN_v1.6.md`; the date states of §9 ride whatever that step builds.
+**The amber state's carrier.** How "needs attention" is stored and served is §10 step 7's build in `ADI_GRADING_DESIGN.md`; the date states of §9 ride whatever that step builds.
 
 ## 9. The date role
 
@@ -197,11 +197,11 @@ The role is required of the pipeline's output (GR-82). The Atom Pass emits it on
 
 **`received_date` (GR-105).** The import mapped it to `narrativeReference`, which `DATA_MODEL.md` §4.7 reserves for prose mentions. The closed list gains `received` (the day a specimen or document was received), walker-ignored like `study`, `admission` and `discharge`, and the import maps `received_date` to it. The role is not left off, which would mark a fact amber on most lab documents, and the field is not dropped, which discards a real date. This changes the list in `DATA_MODEL.md` §4.7 and `src/ingest-vocab.mjs` when it builds. *Annotated 2026-10-18: with `signed` (GR-335) the list is ten, not nine.*
 
-**A signing date has no role (`F-NEW-YX`, 2026-10-06).** A signature date always needs attention because no role fits; the owner agreed to add one with the dates step (`ADI_GRADING_DESIGN_v1.6.md` §10 step 7a), alongside `received`. *Settled by GR-335 (2026-10-18): the closed list gains `signed`, the day a document or result was signed.*
+**A signing date has no role (`F-NEW-YX`, 2026-10-06).** A signature date always needs attention because no role fits; the owner agreed to add one with the dates step (`ADI_GRADING_DESIGN.md` §10 step 7a), alongside `received`. *Settled by GR-335 (2026-10-18): the closed list gains `signed`, the day a document or result was signed.*
 
 ## 10. Open, and where this builds
 
-- **Placement (GR-106).** The build order of `ADI_GRADING_DESIGN_v1.6.md` §10 (GR-64) had no date step. The date work is one step of its own, step 7a, after step 7 (the amber box has to exist before a date can need attention) and before step 8, shipping whole (GR-41): the date rules, in the one shared rule file (GR-141, GR-146), and their fixture, the three wire fields with the schema bump, the import keeping the vendor's date raw and normalized, the write route adding the reviewer's normalized date to the log on a text correction and leaving the import-time one as it was, the console's live check with the normalized value beside the text, the role required on import, and the phone reading the stored fields with its default retired. Steps 8 through 12 keep their numbers. *Annotated 2026-10-18: consistent with GR-339 for the clause "the phone reading the stored fields": the phone reads stored readings for document dates and runs the rules file only for dates with no stored reading and for display (GR-338, GR-339); "its default retired" stands (GR-336).*
+- **Placement (GR-106).** The build order of `ADI_GRADING_DESIGN.md` §10 (GR-64) had no date step. The date work is one step of its own, step 7a, after step 7 (the amber box has to exist before a date can need attention) and before step 8, shipping whole (GR-41): the date rules, in the one shared rule file (GR-141, GR-146), and their fixture, the three wire fields with the schema bump, the import keeping the vendor's date raw and normalized, the write route adding the reviewer's normalized date to the log on a text correction and leaving the import-time one as it was, the console's live check with the normalized value beside the text, the role required on import, and the phone reading the stored fields with its default retired. Steps 8 through 12 keep their numbers. *Annotated 2026-10-18: consistent with GR-339 for the clause "the phone reading the stored fields": the phone reads stored readings for document dates and runs the rules file only for dates with no stored reading and for display (GR-338, GR-339); "its default retired" stands (GR-336).*
 - ~~**The phone's other dates.** `DateParser` is used by the chat digest, the dashboard, the record ingest pipeline, the exporter, the profile date of birth (`DOBNormalizer`, `DOBPartialDate`) and the emergency card. GR-84 says no side keeps its own copy; GR-100 leaves these outside the rule set until the owner says which of them are facts. Open.~~ **Settled by GR-336 (2026-10-18):** every date the phone reads goes through the one set of date rules; the phone's own date reader retires; a date that does not read shows its printed text with a note; Apple Health never fills in the current date. *Annotated 2026-10-18: `DateParser` retires (GR-336, GR-338); it is not kept as the phone's reader.*
 - ~~**Record dates.** `RecordV2.serviceDate` and `reportDate`, and the chart fallback to them when a lab has no date edge (`ARCHITECTURE.md` §3.2), are system-held dates. Whether they become normalized strings under §3 or stay `Date` values is open; the display rule of §7 applies to them either way.~~ **Settled by GR-337 (2026-10-18):** they hold the same normalized form as every date (§3), partials included; a month-and-year record shows as "March 2024", sorts by its normalized form, and a query treats it as a span.
 - ~~**Keeping the three values apart.** §8 recomputes `date_normalized` when a reviewer corrects the text, and GR-92 makes the vendor's value, our normalized value and the confirmed value the scoring signal. Where our import-time normalized value is held once a correction has overwritten it is not settled here.~~ **Ruled 2026-09-26** by GR-94 (with GR-93): nothing is overwritten. Our import-time normalized date stays on the fact; a reviewer's fix adds the reviewer's normalized date as a new value in the log; the vendor's value is kept raw and normalized. §6 and §8 (GR-104) say how.

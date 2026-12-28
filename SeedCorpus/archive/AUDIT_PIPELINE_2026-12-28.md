@@ -2,7 +2,7 @@
 ## Superuser Extraction Audit System — Record Health
 
 **Document version:** 1.0
-**Status:** Pre-implementation spec
+Status: historical
 **Governs:** AuditService (iOS), audit Worker endpoints, audit Neon schema,
 SEED Master Control audit dashboard, superuser session model
 **Depends on:** FUNCTION_DISTINCTION.md, SERVER_INFRASTRUCTURE.md,

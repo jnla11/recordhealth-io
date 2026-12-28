@@ -2,7 +2,7 @@
 ## Model Abstraction, Provenance, and Migration Framework — Record Health ADI
 
 **Document version:** 1.0
-**Status:** Authoritative
+Status: historical
 **Governs:** Model abstraction contract, model provenance schema, learning lineage
 tracking, migration delta framework, canonical benchmarking mean, threshold
 configuration portability, feedback loop fidelity principle

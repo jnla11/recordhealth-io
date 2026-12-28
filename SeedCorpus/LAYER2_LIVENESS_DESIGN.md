@@ -1,15 +1,11 @@
-# LAYER2_LIVENESS_DESIGN.md — On-device context layer rebuild failure, heal ladder, and the phone error channel (v1.2)
+# On-Device Context Layer Rebuild Failure, Heal Ladder and Phone Error Channel
 
-Status: DRAFT v1.2 (shape, not spec; owner rulings 1–7 fixed, the five 2026-09-09 v1.1 rulings closed into §4, five further 2026-09-09 flagged items now ruled; no open rulings)
+Status: design
 Last verified: 2026-09-09
+Version: 2
+Role: The liveness of the phone's derived layers and the phone-to-server error channel.
 
-v1.2 (2026-09-09): the copy table now matches `IngestProgressPresentation`'s own convention exactly (title, body and action punctuation and case, no divergence note left to justify one), the two no-stored-summary rows share their second line with their stored-summary counterparts instead of "no action needed", and a merely owed rebuild shows no warning line on any surface until its first failed attempt — closing `F-NEW-SU`.
-
-2026-09-13: §7 ids renumbered SP–SU; SG–SO were assigned in ROADMAP first.
-
-v1.1 (2026-09-09): the five rulings §5 held open are closed — a record completes when its Layer 2 rebuild fails, `failure_id` is the seventh ntfy field, the ladder numbers stand, the copy is re-ruled with "out of date" struck from every user-visible string, and P1–P4 stay ahead of R3 step 7 — and the copy ruling reverses the emergency card: it hides nothing, keeping every clinical row with the warning line above them.
-
-Date: 2026-09-08. Specified against `RecordHealth_App @ 029af4d` (R3 steps S, 0–6 shipped; steps 7–9 open; suite 1821 passed / 151 classes / 1 excluded, TEST_LOG 2026-09-08) and `recordhealth-api @ 573d34e`. Every line cited below was re-read at those commits. Where this doc and shipped code disagree, `docs/ARCHITECTURE.md` §3.2 / §3.8 is authoritative for what shipped, and this doc is authoritative for what is ruled.
+Specified against `RecordHealth_App @ 029af4d` (R3 steps S, 0–6 shipped; steps 7–9 open; suite 1821 passed / 151 classes / 1 excluded, TEST_LOG 2026-09-08) and `recordhealth-api @ 573d34e`. Every line cited below was re-read at those commits. Where this doc and shipped code disagree, `docs/ARCHITECTURE.md` §3.2 / §3.8 is authoritative for what shipped, and this doc is authoritative for what is ruled.
 
 **What this doc owns.** Two roles no living doc owns today: (1) the liveness of the phone's derived layers — a `ContextLayerBuilder.rebuild` that fails, what marks it, what heals it, what the user sees; (2) the phone-to-server error channel — the one sender, its second event class, the Worker route that receives it, and how it reaches the NCC feed and ntfy. `INGEST_LIVENESS_DESIGN.md` owns server ingest liveness and the NCC pattern; `INGEST_VOCABULARY_DESIGN.md` §6 owns the vocabulary beacon's event classes and PHI gates; `PACKAGE_DESIGN.md` §2.1 owns rebuilding views from a package; `RELATIONSHIP_DESIGN.md` and `docs/archive/R3_RELATIONSHIPS_SPEC.md` own the relationship homes the rebuild writes. This doc points at each and restates none.
 

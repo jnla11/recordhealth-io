@@ -1,6 +1,6 @@
 # CLINICAL_SHAPE_DESIGN.md — GT-1.6 Clinical Shape Extension
 
-**Status:** Design phase. Implementation deferred to GT-1.6a–e sprints.
+Status: historical
 **Authored:** 2026-04-15 (GT-1.6 design session)
 **Supersedes:** The minimal annotation schema deployed in GT-1.
 

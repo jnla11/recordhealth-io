@@ -2,7 +2,7 @@
 ## Record Health — Stage Progression Specification
 
 **Document version:** 1.3
-**Status:** Strategic + pre-implementation spec
+Status: historical
 **Supplements:** ADAPTIVE_DOCUMENT_INTELLIGENCE.md, SEED_CORPUS_AND_TAXONOMY.md
 **Governs:** Expert annotation operation, proficiency ladder, fine-tuning strategy, document comprehension model, clinical reasoning layer, Stage 4 private instance three-role architecture, LLM-powered PHI tokenization, MIMIC-IV as jumpstart, Tier 3 research consent framework, Stage 4b consented corpus training, business stage progression, regulatory milestones
 **Companion documents:** ADAPTIVE_DOCUMENT_INTELLIGENCE.md v2.2, SERVER_INFRASTRUCTURE.md v1.1, SEED_CORPUS_AND_TAXONOMY.md v1.2, SEED_CORPUS_STARTER_KIT.md v1.4, FUNCTION_DISTINCTION.md v1.0

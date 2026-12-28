@@ -1,9 +1,9 @@
-# INGEST_DELIVERY_DESIGN.md — Server-to-Device Delivery Layer (v1.3)
+# Server-to-Device Delivery Layer
 
-Status: DRAFT v1.3
+Status: design
 Last verified: 2026-08-07
-
-**Provenance:** produced in one Fable design session on 2026-08-07, against INGEST_LIVENESS_DESIGN.md v5, INGEST_ARCHITECTURE.md (L6/L7 state as of 2026-08-06), the app repo through `d3db472`/`308d0a9`, and ROADMAP items F-NEW-LI, F-NEW-OI, F-NEW-LJ. Shape-not-spec: this doc fixes the architecture, the invariants, and the phase boundaries; exact copy, exact numbers marked as rulings, and code-level naming are decided at implementation or by the owner rulings in §9.
+Version: 2
+Role: How ingest results reach the phone: the architecture, the invariants and the phase boundaries.
 
 ---
 

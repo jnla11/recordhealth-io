@@ -1,9 +1,9 @@
-# PLUMBING_FIX — ADI Data Plumbing Inconsistencies
+# ADI Data Plumbing Inconsistencies
 
-**Status:** Scoped backlog document v0.1
-**Created:** 2026-04-22
-**Location at rest:** `SeedCorpus/PLUMBING_FIX.md`
-**Scope:** Architectural issues in how source regions, OCR blocks, and atom spans flow between iOS, Worker, and ADI console. Not a sprint plan; an inventory of known debt with enough detail to plan the fix when its turn comes.
+Status: design
+Last verified: 2026-04-22
+Version: 1
+Role: An inventory of known debt in how source regions, OCR blocks and atom spans flow between iOS, the Worker and the ADI console.
 
 ---
 
@@ -11,7 +11,7 @@
 
 During Sprint 1.1 smoke testing (CT calcium scan, 2026-04-22), we discovered that the char offset columns added to `source_regions` were orphaned — no code path writes to them. Investigation revealed the columns were added to the wrong table; char offsets actually live on atom-level spans in `data_atoms.clinical_fields.source_region.spans[]` JSONB.
 
-That misalignment is a symptom, not the root cause. The root cause is that "source regions" means two different things in this codebase, stored in two different places, with no formal relationship between them. The codebase has been living with this ambiguity since GT-1.6a when `source_regions` was first introduced, and CLINICAL_SHAPE_DESIGN §6 foresaw the many-to-many atom↔region problem but the junction table was never built.
+That misalignment is a symptom, not the root cause. The root cause is that "source regions" means two different things in this codebase, stored in two different places, with no formal relationship between them. The codebase has been living with this ambiguity since GT-1.6a when `source_regions` was first introduced, and archive/CLINICAL_SHAPE_DESIGN_2026-12-28 §6 foresaw the many-to-many atom↔region problem but the junction table was never built.
 
 This document captures the current state honestly so a future sprint can fix it with full context.
 
@@ -52,7 +52,7 @@ This document captures the current state honestly so a future sprint can fix it 
 
 Today: **none in the database.** An atom-span covering "Sean Hayes, M.D." is spatially equivalent to three specific OCR blocks ("Sean", "Hayes,", "M.D.") but there is no stored link. If you want to ask "which OCR blocks are inside this atom's span?", the answer comes from geometric comparison in application code, not a JOIN.
 
-CLINICAL_SHAPE_DESIGN §6 anticipated this:
+archive/CLINICAL_SHAPE_DESIGN_2026-12-28 §6 anticipated this:
 - Planned: a separate `atom_regions` junction table with M:N cardinality
 - Not built: the junction table, the INSERT path into it, the read paths that would benefit from it
 
@@ -110,7 +110,7 @@ Three distinct data concepts deserve three distinct storage locations:
 ### 5.2 Tables that would exist
 
 - `source_regions` (exists) → potentially renamed to `ocr_blocks` to reflect actual content
-- `atom_spans` (not built) — the junction table CLINICAL_SHAPE_DESIGN §6 anticipated. Rows: `{id, atom_id, page, x, y, width, height, word_rects_jsonb, value_bounds_jsonb, char_offset_start, char_offset_end, sequence_within_atom}`. M:N to atoms.
+- `atom_spans` (not built) — the junction table archive/CLINICAL_SHAPE_DESIGN_2026-12-28 §6 anticipated. Rows: `{id, atom_id, page, x, y, width, height, word_rects_jsonb, value_bounds_jsonb, char_offset_start, char_offset_end, sequence_within_atom}`. M:N to atoms.
 - `grading_submissions.bbox_edit_history` (exists) — already the right shape
 
 ### 5.3 What atom-level source_region JSONB becomes
@@ -236,8 +236,8 @@ Not nothing. These low-cost actions can happen any time without the full refacto
 3. Once `atom_spans` exists, do we still need `clinical_fields.source_region` at all, or is it purely denormalized cache?
 4. Should `char_offset_*` be on `ocr_blocks` AND on `atom_spans`, or only one?
 5. Who owns the decision to break backward-compat on the GET /documents/:id shape — the console team (Jason)? Downstream consumers (none currently)?
-6. Should this refactor coincide with the M:N atom↔region work CLINICAL_SHAPE_DESIGN §6 anticipated, or stay separate?
+6. Should this refactor coincide with the M:N atom↔region work archive/CLINICAL_SHAPE_DESIGN_2026-12-28 §6 anticipated, or stay separate?
 
 ---
 
-**End of v0.1. Document intentionally shape-not-spec; promote to a detail design when scope is decided.**
+**End. Document intentionally shape-not-spec; promote to a detail design when scope is decided.**

@@ -1,9 +1,9 @@
-# Vendor Abstraction + Bakeoff Design
+# Vendor Abstraction and Bakeoff Design
 
-Status: design v1.1 (shape, not spec) — V0 audit findings folded, owner rulings applied; §4.1 amended 2026-09-17 (owner rulings; Fable spec pass); v1.1's retired resolver language struck from §4.1, §5, §6 and §8 on 2026-09-18; §1.1 and §6 V2 amended 2026-10-24 (owner ruling: the LlamaCloud configuration module)
+Status: design
 Last verified: 2026-10-24
-Date: 2026-08-21 (v1 same day; v1.1 supersedes it in place)
-Repo home when adopted: `RecordHealth.IO/SeedCorpus/VENDOR_ABSTRACTION_DESIGN.md`
+Version: 2
+Role: The design for swappable parse vendors and AI providers, and the bakeoff harness that compares them.
 
 Absorbs the design halves of `F-NEW-MZ` (pluggable parse vendor abstraction) and `F-NEW-AA` (AI provider abstraction), and defines the bakeoff harness neither item names. Leans on shipped machinery: the replay harness (F-NEW-MP), `VendorHealthDO`, the spend ledger, the failure taxonomy, `ingest_phase_events`, and the ADI graded corpus. Hard-depends on F-NEW-MY (rate card) — promoted by owner ruling to a prerequisite for live A/B routing (§5).
 

@@ -1,4 +1,6 @@
 # Layer 2 — AWS Instance Reference Guide
+
+Status: historical
 ## Record Health ADI — BioMistral 7B Private Inference Server
 
 **Document version:** 1.0

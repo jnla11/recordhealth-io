@@ -1,5 +1,7 @@
 # ATOM UNIFICATION — Sprint Arc Plan
 
+Status: historical
+
 **Purpose:** decompose the six-sprint v1.0 arc into mini-sprints small enough to vibe-code, each with audit and smoke test requirements called out. This is the execution plan; detail sprint briefs happen per mini-sprint at commit time.
 
 **Source document:** `SeedCorpus/ATOM_UNIFICATION_DESIGN.md` v1.0

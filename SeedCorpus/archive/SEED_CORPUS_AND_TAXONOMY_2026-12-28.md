@@ -2,7 +2,7 @@
 ## ADI Supplement — Record Health
 
 **Document version:** 1.2
-**Status:** Pre-implementation spec
+Status: historical
 **Supplements:** ADAPTIVE_DOCUMENT_INTELLIGENCE.md sections 2.3, 11
 **Governs:** Seed corpus construction strategy, Domain 1/2 failure taxonomy, extraction pipeline stage routing, train/validation/test split protocol, baseline benchmarking
 

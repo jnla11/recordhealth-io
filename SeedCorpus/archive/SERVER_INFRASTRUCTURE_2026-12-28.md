@@ -2,7 +2,7 @@
 ## Record Health API — Cloudflare Worker Reference
 
 **Document version:** 1.2
-**Status:** Current state + ADI build requirements
+Status: historical
 **Describes:** recordhealth-api Worker project, existing bindings, route surface, DB schema, and infrastructure gaps to be provisioned for ADI
 **Companion documents:** ADAPTIVE_DOCUMENT_INTELLIGENCE.md, ARCHITECTURE.md, INTEGRATION_LAYER.md
 

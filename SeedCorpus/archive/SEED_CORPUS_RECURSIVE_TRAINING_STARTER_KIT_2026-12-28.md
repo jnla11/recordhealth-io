@@ -2,7 +2,7 @@
 ## Implementation Guide — Stage 1 / Stage 2 ADI Bootstrap
 
 **Document version:** 1.7
-**Status:** Implementation guide with sprint prompts
+Status: historical
 **Supplements:** EXPERT_ANNOTATION_AND_MODEL_TRAINING.md, SEED_CORPUS_AND_TAXONOMY.md, ADAPTIVE_DOCUMENT_INTELLIGENCE.md, FUNCTION_DISTINCTION.md
 **Governs:** MIMIC-IV local processing, document rendering pipeline, SEED annotation interface, programmatic sampling engine, PatternLibrary promotion from seed corpus, Bedrock inference role and PHI boundary, Stage 4 three-layer model stack, Claude.ai planning prompts for each build step
 

@@ -1,6 +1,6 @@
 # Phase 1 Design — ADI Atom Detail Drill-Down
 
-**Status:** Draft v0.1 — Phase 1 design, ready for sprint breakdown
+Status: historical
 **Created:** 2026-04-22
 **Location at rest:** `SeedCorpus/PHASE_1_DESIGN.md`
 **Supersedes:** Phase 1 scope bullets in `TRAINING_MEDIA_DESIGN.md` §13

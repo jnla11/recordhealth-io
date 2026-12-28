@@ -279,12 +279,12 @@ User flags something → anomaly review queue → L0 decides
     </div></li>
     <li class="do-item"><div class="do-num cyan">4</div><div class="do-body">
       <div class="do-title">Add daily consensus CRON trigger</div>
-      <div class="do-ref">SERVER_INFRASTRUCTURE.md §6.2</div>
+      <div class="do-ref">archive/SERVER_INFRASTRUCTURE_2026-12-28.md §6.2</div>
       <div class="do-desc">Add "0 2 * * *" to wrangler.toml triggers alongside the existing monthly token drip. The consensus handler branches on schedule string.</div>
     </div></li>
     <li class="do-item"><div class="do-num cyan">5</div><div class="do-body">
       <div class="do-title">Add ADI env bindings to Cloudflare</div>
-      <div class="do-ref">SERVER_INFRASTRUCTURE.md §8</div>
+      <div class="do-ref">archive/SERVER_INFRASTRUCTURE_2026-12-28.md §8</div>
       <div class="do-desc">ADI_PHI_PATTERN_BLOCKLIST, ADI_CONSENSUS_MIN_N, ADI_BURST_WINDOW_HOURS, ADI_LIBRARY_CACHE_TTL, ANNOTATOR_KEY, ADMIN_KEY via wrangler secret put or dashboard.</div>
     </div></li>
   </ul>
@@ -310,23 +310,23 @@ User flags something → anomaly review queue → L0 decides
     </div></li>
     <li class="do-item"><div class="do-num cyan">3</div><div class="do-body">
       <div class="do-title">Lock the corpus split before annotating</div>
-      <div class="do-ref">SEED_CORPUS_AND_TAXONOMY.md §4.5</div>
+      <div class="do-ref">archive/SEED_CORPUS_AND_TAXONOMY_2026-12-28.md §4.5</div>
       <div class="do-desc">Stratified 60/20/20 split (training/validation/test) assigned by providerLayoutHash before any annotation begins. Deterministic — same document always gets the same split. Test silo is physically isolated and never annotated.</div>
       <div class="do-block">✕ Do not annotate first and split later</div>
     </div></li>
     <li class="do-item"><div class="do-num cyan">4</div><div class="do-body">
       <div class="do-title">Run Swift extraction pipeline runner</div>
-      <div class="do-ref">SEED_CORPUS_RECURSIVE_TRAINING_STARTER_KIT.md §5.2 — sprint prompt included</div>
+      <div class="do-ref">archive/SEED_CORPUS_RECURSIVE_TRAINING_STARTER_KIT_2026-12-28.md §5.2 — sprint prompt included</div>
       <div class="do-desc">SeedCorpusRunner Xcode target runs existing iOS extraction pipeline against rendered PDFs. PHI tokenization pass before posting. Only tokenized extraction + accuracy scores transmitted to Worker. Audit UIKit dependencies before implementing.</div>
     </div></li>
     <li class="do-item"><div class="do-num cyan">5</div><div class="do-body">
       <div class="do-title">Build and deploy SEED Master Control</div>
-      <div class="do-ref">SEED_CORPUS_RECURSIVE_TRAINING_STARTER_KIT.md §6b.3 — full sprint prompt included</div>
+      <div class="do-ref">archive/SEED_CORPUS_RECURSIVE_TRAINING_STARTER_KIT_2026-12-28.md §6b.3 — full sprint prompt included</div>
       <div class="do-desc">Standalone Cloudflare Pages app. Four screens: Dashboard, Annotation queue, Corpus manager, PatternLibrary. Role-gated via ANNOTATOR_KEY:L0/L1/L2/L3. Deploy before starting annotation sessions.</div>
     </div></li>
     <li class="do-item"><div class="do-num amber">2b</div><div class="do-body">
       <div class="do-title">Run augmentation engine after each annotation session</div>
-      <div class="do-ref">SEED_CORPUS_RECURSIVE_TRAINING_STARTER_KIT.md §3b — sprint prompt included</div>
+      <div class="do-ref">archive/SEED_CORPUS_RECURSIVE_TRAINING_STARTER_KIT_2026-12-28.md §3b — sprint prompt included</div>
       <div class="do-desc">augment_batch.py reads completed annotations, generates 5–8 targeted variants per base document along its identified confusion class axis. 600 annotated docs → 3,000–4,800 training examples. Shifts the bottleneck from training volume to test silo size.</div>
       <div class="do-warn">⚠ Unit variant augmentation requires L0 review — conversion math must be verified</div>
       <div class="do-block">✕ Never augment augmented documents (generation max = 1)</div>
@@ -400,13 +400,13 @@ User flags something → anomaly review queue → L0 decides
   <ul class="do-list">
     <li class="do-item"><div class="do-num amber">1</div><div class="do-body">
       <div class="do-title">Export annotation corpus to JSONL</div>
-      <div class="do-ref">FUNCTION_DISTINCTION.md §5.1</div>
+      <div class="do-ref">archive/FUNCTION_DISTINCTION_2026-12-28.md §5.1</div>
       <div class="do-desc">export_corpus.py reads expert_annotations from Neon (not CorrectionStore), outputs training/validation JSONL files. Each record: input = document region context, output = structured extraction JSON.</div>
       <div class="do-block">✕ Do not export from CorrectionStore — user corrections are not training data</div>
     </div></li>
     <li class="do-item"><div class="do-num amber">2</div><div class="do-body">
       <div class="do-title">Launch AWS training instance</div>
-      <div class="do-ref">EXPERT_ANNOTATION_AND_MODEL_TRAINING.md §5.2</div>
+      <div class="do-ref">archive/EXPERT_ANNOTATION_AND_MODEL_TRAINING_2026-12-28.md §5.2</div>
       <div class="do-desc">Stage 2: g4dn.2xlarge spot (~$0.23/hr). 2–4 hour run = ~$1. Stage 3: g4dn.12xlarge. Stage 4: p3.8xlarge. Use spot instances for training — terminate when done, zero ongoing cost.</div>
     </div></li>
     <li class="do-item"><div class="do-num amber">3</div><div class="do-body">
@@ -420,17 +420,17 @@ User flags something → anomaly review queue → L0 decides
     </div></li>
     <li class="do-item"><div class="do-num amber">5</div><div class="do-body">
       <div class="do-title">Run production gate against test silo</div>
-      <div class="do-ref">SEED_CORPUS_AND_TAXONOMY.md §4.9</div>
+      <div class="do-ref">archive/SEED_CORPUS_AND_TAXONOMY_2026-12-28.md §4.9</div>
       <div class="do-desc">gate.py runs candidate against held-out test silo. Must clear all field-type thresholds. No regression vs prior approved version. Gate result logged to benchmark_runs. If approved → write training_artifacts row.</div>
     </div></li>
     <li class="do-item"><div class="do-num amber">6</div><div class="do-body">
       <div class="do-title">Run distillation analysis</div>
-      <div class="do-ref">FUNCTION_DISTINCTION.md §5.2</div>
+      <div class="do-ref">archive/FUNCTION_DISTINCTION_2026-12-28.md §5.2</div>
       <div class="do-desc">Compare new model against rule engine on validation corpus. Where model wins → can this pattern be expressed as an explicit rule? If yes → generate candidate rule → enters PatternLibrary pipeline as Route A. Faster to device than the model itself.</div>
     </div></li>
     <li class="do-item"><div class="do-num amber">10</div><div class="do-body">
       <div class="do-title">Step 10 — Sampled Bedrock recursion + context expectation engine</div>
-      <div class="do-ref">SEED_CORPUS_RECURSIVE_TRAINING_STARTER_KIT.md §13 — build after 200+ annotated docs</div>
+      <div class="do-ref">archive/SEED_CORPUS_RECURSIVE_TRAINING_STARTER_KIT_2026-12-28.md §13 — build after 200+ annotated docs</div>
       <div class="do-desc">Two self-improving mechanisms. (1) Sampled Bedrock recursion: statistically samples uncertain extractions (confidence &lt; 0.75), runs Bedrock review pass, batch-approves high-confidence corrections into corpus at 0.7x weight. Cap 50 docs/run — not full recursion. Re-samples automatically when Bedrock model version upgrades. (2) Context expectation engine: mines co-occurrence patterns across corpus, learns what each document type should contain, tightens ingest pass proactively. Conservative activation — expectations only set when sample size is sufficient.</div>
       <div class="do-warn">⚠ Build after benchmark_runs has 10+ stable runs and corpus has 200+ annotated documents</div>
       <div class="do-block">✕ Full recursion on every document — cost and signal quality both fail</div>
@@ -466,12 +466,12 @@ User flags something → anomaly review queue → L0 decides
     </div></li>
     <li class="do-item"><div class="do-num cyan">3</div><div class="do-body">
       <div class="do-title">Confirm artifact route before distribution</div>
-      <div class="do-ref">FUNCTION_DISTINCTION.md §4</div>
+      <div class="do-ref">archive/FUNCTION_DISTINCTION_2026-12-28.md §4</div>
       <div class="do-desc">PatternLibrary rule delta → Route A (silent device sync). CoreML model update → Route B (staged rollout). Private instance update → Route C (blue/green). Schema change → Route D (App Store). Routing determined automatically — you confirm it makes sense.</div>
     </div></li>
     <li class="do-item"><div class="do-num cyan">4</div><div class="do-body">
       <div class="do-title">For Route B model updates — initiate staged rollout</div>
-      <div class="do-ref">FUNCTION_DISTINCTION.md §4.2</div>
+      <div class="do-ref">archive/FUNCTION_DISTINCTION_2026-12-28.md §4.2</div>
       <div class="do-desc">10% of users day 1 → monitor anomaly_flag rate delta vs control group. 50% day 3 if positive. 100% day 7 if positive. Halt and rollback if flag rate increases. Prior model retained on device for 14 days.</div>
     </div></li>
   </ul>
@@ -495,7 +495,7 @@ User flags something → anomaly review queue → L0 decides
   <ul class="do-list">
     <li class="do-item"><div class="do-num cyan">1</div><div class="do-body">
       <div class="do-title">PatternLibrary delta sync (Route A)</div>
-      <div class="do-ref">ADAPTIVE_DOCUMENT_INTELLIGENCE.md §10.3</div>
+      <div class="do-ref">archive/ADAPTIVE_DOCUMENT_INTELLIGENCE_2026-12-28.md §10.3</div>
       <div class="do-desc">iOS app checks version on app open. If behind: download delta, validate patch signature, apply atomically, trigger retroactive re-scoring on prior documents under the old version. Silent. No user action. Happens every app open if there's a new version.</div>
     </div></li>
     <li class="do-item"><div class="do-num cyan">2</div><div class="do-body">
@@ -509,7 +509,7 @@ User flags something → anomaly review queue → L0 decides
     </div></li>
     <li class="do-item"><div class="do-num cyan">4</div><div class="do-body">
       <div class="do-title">Retroactive re-scoring triggers automatically</div>
-      <div class="do-ref">ADAPTIVE_DOCUMENT_INTELLIGENCE.md §10.4</div>
+      <div class="do-ref">archive/ADAPTIVE_DOCUMENT_INTELLIGENCE_2026-12-28.md §10.4</div>
       <div class="do-desc">When a new library version applies, FactStore is queried for extractions under prior versions. Affected fields re-run against new rules. High-confidence improvements auto-accept. Lower-confidence improvements surface for user review. Users' old documents get smarter.</div>
     </div></li>
   </ul>
@@ -563,18 +563,18 @@ User flags something → anomaly review queue → L0 decides
   <ul class="do-list">
     <li class="do-item"><div class="do-num green">0</div><div class="do-body">
       <div class="do-title">Phase 0 → Phase 1</div>
-      <div class="do-ref">FUNCTION_DISTINCTION.md §2.2</div>
+      <div class="do-ref">archive/FUNCTION_DISTINCTION_2026-12-28.md §2.2</div>
       <div class="do-desc">Expert annotation corpus ≥ 500 Tier A documents AND benchmark overall F1 > 0.61 on test silo. System is ready for limited use.</div>
       <div class="do-warn">⚠ Do not open to users before F1 > 0.61</div>
     </div></li>
     <li class="do-item"><div class="do-num green">1</div><div class="do-body">
       <div class="do-title">Phase 1 → Phase 2 (acceptable UX)</div>
-      <div class="do-ref">FUNCTION_DISTINCTION.md §2.2, §7.1</div>
+      <div class="do-ref">archive/FUNCTION_DISTINCTION_2026-12-28.md §2.2, §7.1</div>
       <div class="do-desc">Benchmark overall F1 > 0.78 on test silo AND Tier 1 auto-accept rate > 82% on validation silo. System works well enough that users don't need to correct it to trust it.</div>
     </div></li>
     <li class="do-item"><div class="do-num green">2</div><div class="do-body">
       <div class="do-title">Stage 2 → Stage 3 (document-level model)</div>
-      <div class="do-ref">EXPERT_ANNOTATION_AND_MODEL_TRAINING.md §4.3</div>
+      <div class="do-ref">archive/EXPERT_ANNOTATION_AND_MODEL_TRAINING_2026-12-28.md §4.3</div>
       <div class="do-desc">3,000 annotated documents, 1,500 Tier A, fine-tuned model outperforms rule engine on test silo, L4 informaticist has reviewed annotation schema.</div>
     </div></li>
     <li class="do-item"><div class="do-num green">3</div><div class="do-body">
@@ -598,19 +598,19 @@ User flags something → anomaly review queue → L0 decides
 
   <table>
     <tr><th>Document</th><th>Version</th><th>When to open it</th></tr>
-    <tr><td>FUNCTION_DISTINCTION.md</td><td><span class="tag tr">v1.0 — OVERRIDE</span></td><td>Before building anything touching user corrections, training flow, or artifact routing. Section 9 has the sprint prompt lookup table.</td></tr>
-    <tr><td>ADAPTIVE_DOCUMENT_INTELLIGENCE.md</td><td><span class="tag tc">v2.2</span></td><td>ADI pipeline, consensus engine, PatternLibrary versioning, opt-in tiers. Section 8.2 superseded by FUNCTION_DISTINCTION.md.</td></tr>
-    <tr><td>SERVER_INFRASTRUCTURE.md</td><td><span class="tag tc">v1.1</span></td><td>Worker routes, Neon tables, Stage 4 private AWS instance. Full route surface and schema tables.</td></tr>
-    <tr><td>SEED_CORPUS_AND_TAXONOMY.md</td><td><span class="tag tc">v1.2</span></td><td>36 confusion classes, corpus construction, train/val/test split, production gate thresholds.</td></tr>
-    <tr><td>EXPERT_ANNOTATION_AND_MODEL_TRAINING.md</td><td><span class="tag tc">v1.3</span></td><td>Stage progression, proficiency ladder L0–L5, annotation cost estimates, Tier 3 consent, Stage 4b.</td></tr>
-    <tr><td>SEED_CORPUS_RECURSIVE_TRAINING_STARTER_KIT.md</td><td><span class="tag tc">v1.7</span></td><td>Full sprint prompts for all 10 build steps + Claude.ai planning prompts. Open this before any Claude Code session.</td></tr>
+    <tr><td>archive/FUNCTION_DISTINCTION_2026-12-28.md</td><td><span class="tag tr">v1.0 — OVERRIDE</span></td><td>Before building anything touching user corrections, training flow, or artifact routing. Section 9 has the sprint prompt lookup table.</td></tr>
+    <tr><td>archive/ADAPTIVE_DOCUMENT_INTELLIGENCE_2026-12-28.md</td><td><span class="tag tc">v2.2</span></td><td>ADI pipeline, consensus engine, PatternLibrary versioning, opt-in tiers. Section 8.2 superseded by archive/FUNCTION_DISTINCTION_2026-12-28.md.</td></tr>
+    <tr><td>archive/SERVER_INFRASTRUCTURE_2026-12-28.md</td><td><span class="tag tc">v1.1</span></td><td>Worker routes, Neon tables, Stage 4 private AWS instance. Full route surface and schema tables.</td></tr>
+    <tr><td>archive/SEED_CORPUS_AND_TAXONOMY_2026-12-28.md</td><td><span class="tag tc">v1.2</span></td><td>36 confusion classes, corpus construction, train/val/test split, production gate thresholds.</td></tr>
+    <tr><td>archive/EXPERT_ANNOTATION_AND_MODEL_TRAINING_2026-12-28.md</td><td><span class="tag tc">v1.3</span></td><td>Stage progression, proficiency ladder L0–L5, annotation cost estimates, Tier 3 consent, Stage 4b.</td></tr>
+    <tr><td>archive/SEED_CORPUS_RECURSIVE_TRAINING_STARTER_KIT_2026-12-28.md</td><td><span class="tag tc">v1.7</span></td><td>Full sprint prompts for all 10 build steps + Claude.ai planning prompts. Open this before any Claude Code session.</td></tr>
     <tr><td>MASTER_REFERENCE_SCHEMA.md</td><td><span class="tag td">v1.0</span></td><td>Full index with all table names, route lists, build estimates, cadence detail.</td></tr>
   </table>
 
   <h3>Sprint prompt format</h3>
-  <div class="mono"><span class="g">Reference:</span> FUNCTION_DISTINCTION.md section [N]
+  <div class="mono"><span class="g">Reference:</span> archive/FUNCTION_DISTINCTION_2026-12-28.md section [N]
 <span class="g">Reference:</span> SEED_CORPUS_STARTER_KIT.md section [N.N]
-<span class="g">Reference:</span> SERVER_INFRASTRUCTURE.md section [N.N]
+<span class="g">Reference:</span> archive/SERVER_INFRASTRUCTURE_2026-12-28.md section [N.N]
 
 <span class="c">Audit first:</span> [what to read before writing any code]
 
@@ -620,7 +620,7 @@ User flags something → anomaly review queue → L0 decides
 
   <h3>The one question before every sprint</h3>
   <div class="card">
-    <div class="card-body" style="font-size:13px;color:var(--text);line-height:1.7">Does this component touch user corrections, training flow, or artifact routing? If yes — open FUNCTION_DISTINCTION.md section 9 first and get the governing section numbers before writing a prompt.</div>
+    <div class="card-body" style="font-size:13px;color:var(--text);line-height:1.7">Does this component touch user corrections, training flow, or artifact routing? If yes — open archive/FUNCTION_DISTINCTION_2026-12-28.md section 9 first and get the governing section numbers before writing a prompt.</div>
   </div>
 </div>
 

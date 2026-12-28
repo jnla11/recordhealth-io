@@ -2,7 +2,7 @@
 ## System Design Specification — Record Health
 
 **Document version:** 2.2
-**Status:** Pre-implementation spec
+Status: historical
 **Governs:** CorrectionStore, PatternAtom pipeline, federated learning layer, consensus engine, PatternLibrary versioning, seed corpus, opt-in tier structure including Tier 3 research consent
 **Depends on:** OCRResultStore, PHITokenStore, FactStore (append-only doctrine), Cloudflare Worker gateway, AWS Bedrock inference layer
 **Infrastructure:** See SERVER_INFRASTRUCTURE.md — D1/R2 references in v1.0 are superseded. All server-side storage runs on Neon Postgres.

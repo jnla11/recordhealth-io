@@ -1,9 +1,9 @@
-# EVENTS_INTERACTIONS_DESIGN.md — F-NEW-MF Events/Interactions Design Pass (v3)
+# Events and Interactions
 
-Status: design-locked
+Status: design
 Last verified: 2026-07-26
-
-**Version: v3 — design-locked.** Amends v2 in place: all ten open questions v2 carried at its end are now owner-ruled (2026-07-25/26) and folded into the body. Where a ruling contradicted a v2 proposal (Q3's classification-call cap, Q9's log-and-proceed recommendation), the ruling wins and the superseded text is rewritten with a one-line supersession note — dead reasoning is not preserved; read v2 in git history if it's needed. This is still shape, not spec: field lists are illustrative contracts, not final Swift/JS declarations. Judgment calls no ruling covers remain marked **PROPOSED** with the rejected alternative. No open questions remain; the resolved-rulings ledger at the end records each question, ruling, and date.
+Version: 3
+Role: The design of events and interactions: how a document is split into interactions, how events are proposed, and how the user confirms them.
 
 **Ruling set carried in (ROADMAP F-NEW-MF + 2026-07-25 amendment + the 2026-07-25/26 design-lock rulings — ledger at end):** keystone-question flow (no manual event creation; AI proposes, user confirms; rejected stays rejected; low-confidence asks nothing); many-to-many complaint membership; sub-document interaction splitting; stitched-fact summaries (every fact traces to a record, no unstated causation, gaps visible); forward assignment with the BAA-envelope handshake (may run server-side, same posture as the ingest pipeline, not required to ride the tokenized path); VisitContext disposition ruled here (F-NEW-MH).
 

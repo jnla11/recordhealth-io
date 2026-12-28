@@ -1,10 +1,9 @@
-# ADI Phase Roadmap — Phase 2 Onward
+# ADI Phase Roadmap, Phase 2 Onward
 
-**Status:** Draft v0.1 — rough roadmap, shape-of-things-to-come
-**Created:** 2026-04-22
-**Location at rest:** `SeedCorpus/PHASE_ROADMAP.md`
-**Supersedes:** Phase 2–7 bullets in `TRAINING_MEDIA_DESIGN.md` §13
-**Relationship to Phase 1:** `SeedCorpus/PHASE_1_DESIGN.md` is the authoritative spec for Phase 1. This document sketches Phases 2–6+ at enough detail to plan against, not enough to implement against. Each phase gets its own detailed design doc when its turn comes.
+Status: design
+Last verified: 2026-04-22
+Version: 1
+Role: A sketch of ADI Phases 2 to 6 and later, enough to plan against and not enough to implement against.
 
 ---
 
@@ -36,7 +35,7 @@ Phase 1 blocks everything. After Phase 1, Phases 2/3/4 can proceed in any order 
 
 ### 3.1 Goal
 
-*(2026-10-06: `/v1/admin/lookup` is unused and kept for canonical codes, `F-NEW-XM`.)* Wire the existing GT-1.6d ontology backend (`/v1/admin/lookup`, `ontology_traces` table) into the Phase 1 drill-down. The canonical_codes block becomes interactive: reviewer confirms/amends/rejects AI-suggested codes, reasoning and caveats are surfaced via the `i` button pattern (CLINICAL_SHAPE_DESIGN §7.3), verdicts accumulate as training signal.
+*(2026-10-06: `/v1/admin/lookup` is unused and kept for canonical codes, `F-NEW-XM`.)* Wire the existing GT-1.6d ontology backend (`/v1/admin/lookup`, `ontology_traces` table) into the Phase 1 drill-down. The canonical_codes block becomes interactive: reviewer confirms/amends/rejects AI-suggested codes, reasoning and caveats are surfaced via the `i` button pattern (archive/CLINICAL_SHAPE_DESIGN_2026-12-28 §7.3), verdicts accumulate as training signal.
 
 Also lands the AI-assisted kind suggestion deferred from Phase 1 — a narrow classifier call returning ranked kind guesses that layer on top of Phase 1's rules-based ranking.
 
@@ -58,7 +57,7 @@ Also lands the AI-assisted kind suggestion deferred from Phase 1 — a narrow cl
 
 ### 3.4 Sacred rules
 
-- AI-suggested codes have `attestation: ai_suggested` until a reviewer touches them. Only codes with `attestation: reviewer_assessed`, `source_document`, or `fhir_import` count as ground truth for F1 (per CLINICAL_SHAPE_DESIGN §7.3).
+- AI-suggested codes have `attestation: ai_suggested` until a reviewer touches them. Only codes with `attestation: reviewer_assessed`, `source_document`, or `fhir_import` count as ground truth for F1 (per archive/CLINICAL_SHAPE_DESIGN_2026-12-28 §7.3).
 - Append-only amendments: a reviewer correction creates a new code entry with `supersedes_id`, never overwrites. Original AI suggestion preserved permanently.
 - No PATCH to `data_atoms.canonical_codes` from Phase 2. All code verdicts flow through `grading_submissions`, preserving L1↔L3 delta for training.
 
@@ -193,7 +192,7 @@ painful. Empirical, not speculative. If after grading 100+
 atoms the reviewer is constantly redrawing for tiny nudges,
 revisit. Otherwise this stays unbuilt.
 
-Note: this supersedes `PHASE_1_DESIGN.md §9 Risk 1`, which
+Note: this supersedes `archive/PHASE_1_DESIGN_2026-12-28.md §9 Risk 1`, which
 proposed the inverse fallback (ship modify, defer cancel+add).
 That direction was rejected — modify-only blocks the reviewer
 on wrong/missing/extra regions, which are the actual common
@@ -509,12 +508,12 @@ Versions are cheap. Locking the plan isn't.
 ## 11. References
 
 - `SeedCorpus/TRAINING_MEDIA_DESIGN.md` v0.2 — authoritative for training media schema and the three improvement tracks
-- `SeedCorpus/PHASE_1_DESIGN.md` — authoritative for Phase 1 detailed spec
+- `SeedCorpus/archive/PHASE_1_DESIGN_2026-12-28.md` — authoritative for Phase 1 detailed spec
 - `RecordHealth_App/docs/DATABASE_LAYOUT.md` — DB topology reference
-- `SeedCorpus/GRADING_TOOL_DESIGN.md` — historical ADI console design decisions
-- `SeedCorpus/CLINICAL_SHAPE_DESIGN.md` — canonical_codes, attestation model, entity kind definitions
-- `SeedCorpus/SERVER_INFRASTRUCTURE.md` — Worker + Neon + R2 infrastructure reference
+- `SeedCorpus/archive/GRADING_TOOL_DESIGN_2026-12-28.md` — historical ADI console design decisions
+- `SeedCorpus/archive/CLINICAL_SHAPE_DESIGN_2026-12-28.md` — canonical_codes, attestation model, entity kind definitions
+- `SeedCorpus/archive/SERVER_INFRASTRUCTURE_2026-12-28.md` — Worker + Neon + R2 infrastructure reference
 
 ---
 
-**End of draft v0.1. Shape, not specification.**
+**End of draft. Shape, not specification.**

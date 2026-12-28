@@ -2,7 +2,7 @@
 ## Record Health ADI — Programmatic Context for Implementation
 
 **Document version:** 1.1
-**Status:** Authoritative — supersedes conflicting assumptions in prior spec versions
+Status: historical
 **Purpose:** Precise function-level distinctions for Claude Code instances building each component.
 Every sprint prompt should reference the relevant section of this document. When this document
 conflicts with ADI v2.1 or EXPERT_ANNOTATION v1.2, this document governs.
