@@ -1242,7 +1242,7 @@ GR-398 otherwise stands as ruled, and so does GR-394's "Box not matched to its r
 
 Audit record, facts only: 31 synthetic staging packages, 5,149 of 5,192 facts measured; 4,107 of 4,129 lab rows on 28 reports and 822 of 836 on 3 horizontal-lines-only reports had a box over exactly their own row; the check let 41 real misses through and raised 32 needs-attention reasons on correct boxes (18 wrapped rows, 14 words with no place on the page).
 
-## 1. The reviewer's flow (replaces v1.2 §2)
+## 1. The reviewer's flow
 
 1. Open a document, pick a package: the original core with the whole log folded in (§6.3).
 2. Work the list, the Sections tab and the page image. Vet what is right (checkmark, GR-28). Fix what is wrong in the fact's detail panel (text, kind, section, PHI with its type as one change (GR-54), the fields that apply) and its position on the page image, through "Move #N here" (GR-53); a created fact moves the same way, its creation rewritten (GR-56). Create a missing fact by selecting words, picking a kind and pressing "Create new fact" (GR-53), and it joins the list as a fact like any other (GR-50). Words the parser gave no box for are reached through the selected line's word strip (GR-55). Sections are worked the same way in their own tab: vet, delete and restore, kind, parent, create (GR-57). Remove what is wrong (X); it drops to the Deleted group, restorable (GR-49). Each act is one append, ~~saved on its own the moment it is made (GR-34)~~ the fact's edit saved on Save as one change, Cancel discarding it and Undo reversing up to two saves, the checkmark, the X and Restore saving at once (GR-129; the edit's controls are icons stepping through unsaved changes then saves, GR-162, and a top-level ↺ reverses a whole-fact action, GR-163), bumping the version and the package checksum (GR-39), painted from the re-read that follows, in-flight until then (GR-10), and a change attempted mid-flight is refused, not queued (GR-45). *GR-282 and GR-283 (2026-10-14): a redo arrow sits beside the top-level ↺, and both reach every action since the document was opened.* *Annotated 2026-11-12: "Move #N here" is removed by GR-487; a fact with nothing to grab is placed by the rectangle drawn while it is open.* *Superseded by GR-570 (2026-11-18): the "up to two saves" and the edit's own history after Save; one history for the whole document.* *Superseded by GR-573 (2026-11-21): "section" is not something the fact's panel fixes. Superseded by GR-576 (2026-11-21): sections are vetted and deleted, not restored; Undo is the only way back for a deleted section.*
@@ -1250,7 +1250,7 @@ Audit record, facts only: 31 synthetic staging packages, 5,149 of 5,192 facts me
 
 Thumbs-up is the checkmark, thumbs-down is the X. "Accept N shown" is retired unbuilt.
 
-## 2. Reviewer actions as log entries (replaces v1.2 §3's ops table)
+## 2. Reviewer actions as log entries
 
 PACKAGE_DESIGN §3 shape, v1.2 §3 addressing, no new op; declaration additions in §9 item 7. GR-28 through GR-37 changed which control writes an entry, not the entries themselves: the Section dropdown (GR-31) writes exactly what "Move to…" and drag wrote, and save-on-change (GR-34) writes exactly what "Record correction" wrote. GR-39 through GR-51 change no entry shape either; they fix which carrier is legal (GR-47), what the route refuses (GR-46, GR-49), and which control the reviewer reaches for. GR-52 through GR-58 add two things a reviewer can write that had no entry before, a move of a created fact (GR-56) and a created section (GR-57); the carriers for both are GR-61 and GR-59, marked in the table.
 
@@ -1284,7 +1284,7 @@ The reviewer's "Withdraw" on their own creation is gone: the X is the delete for
 
 `row_in_table` and `table_in_section` are never written by the reviewer: the rebuild derives them from row entries and cell refs (§6.2), absorbing the Sprint 10 intent for both. Sprint 10 keeps the Worker's own emitters at ingest, the cell id rule and cell grading (`F-NEW-SX` narrows to cells), and PACKAGE_DESIGN §6's ground-truth-only units.
 
-## 3. Delete: no reasons for now (GR-18)
+## 3. Delete: no reasons for now
 
 The GR-13 "Are you sure you want to delete?" dialog is Cancel and Delete only. No reason list is shown or collected; `grading_vocabularies.delete_reasons`, every code in it (`not_in_document`, `not_a_fact`, `duplicate`, `fragment`, `no_fitting_kind`, `not_related`, `other`), and the `fp_*` taxonomy (`F-NEW-TC`) are removed from the design entirely, not just deferred. Older `fp_*` entries fold as `rejected`. *GR-230, GR-273 (2026-10-14): a section's delete dialog also says what moves and which checkmarks the delete clears, for example "Clears the checkmark on Discharge"; it collects no reason.* *GR-277 (2026-10-14): a page receiving the facts or sub-sections is not named among the cleared checkmarks: a page carries none.*
 
@@ -1292,13 +1292,13 @@ A delete is visible after the fact, not silent: the object sits in the Deleted g
 
 A reviewer-supplied delete reason, including a `no_fitting_kind` signal for INGEST_VOCABULARY_DESIGN's off-list census, is a parked idea with no trigger to bring it back (§9).
 
-## 4. Vetting, un-vetting and the fold (replaces v1.2 §6's buckets)
+## 4. Vetting, un-vetting and the fold
 
 These are progress counts. They are not scores and nothing derives a score from them (§5). Per class C, folded to a position P (one fold rule, v1.2 §4): instances_C, every core instance minus synthesized atoms; rejected_C, whole-object head `rejected`; corrected_C, not rejected and any head `corrected`; accepted_C, neither and whole-object head `accepted`; unvetted_C, the rest; discoveries_C, live reviewer adds (not walker adds). The console and the lock header read these counts; the lock stores progress (§6.1). *GR-227 (2026-10-07): for the lock and the To do tab only the checkmark vets, so a corrected object with no checkmark is unvetted; un-checks are also written by saves (GR-229).*
 
 **4.1 Un-vet, restore, and the fold (proposal).** Unchecking writes `remove` naming the accepted entry's `amendment_id`, no reasons: the reviewer withdraws their own entry. Restore (GR-49) is the same shape one verdict over: `remove` naming the reviewer's own `rejected` entry, and the object comes back unvetted, because the withdrawal leaves nothing on its key. The fold gains one pre-pass: collect the ids such removes name, skip those entries, then newest-wins. The atom's head falls back to whatever else is on its key (a correction stays; nothing, and it is unvetted again). Vetting never changes the build (§6.2), so the rebuild pays nothing for un-vet; a restore does change the build, by putting the object back in it. Validator: the named entry must be a live reviewer `accepted` or `rejected` in this log. Cost: the pre-pass in three folds (server, console, phone at sprint 9) under one shared fixture, one validator rule, `judged` reading the pre-passed fold. Rejected: a fourth verdict value, which breaks PACKAGE_DESIGN §6's fixed three. *GR-229 (2026-10-08): an un-check is also written by a save that changes a checked item, not only by unchecking.* *GR-227 (2026-10-07): with the checkmark withdrawn the object is unvetted, corrected or not. GR-230 and GR-232 (2026-10-08): a section delete writes un-checks too.* *GR-267 (2026-10-14): a section delete's un-checks no longer include the facts that move up; sub-sections' remain (GR-232).* *GR-271 and GR-273 (2026-10-14): nor the sub-sections (GR-232 replaced); a section delete un-checks each section that receives facts or sub-sections, and Restore writes those checkmarks back.* *GR-278 and GR-279 (2026-10-14): "Restore writes those checkmarks back" is replaced: Undo of the delete puts them back; Restore in the Deleted group is a new change and un-checks the section whose contents shift back.* *GR-570 and GR-576 (2026-11-21): a remove can also withdraw a reviewer's words save when an Undo or Redo names it (api `a2b205f`). Restore of a deleted section is superseded by GR-576: a section has no Restore.*
 
-## 5. Derived error classes: retired (GR-27, 2026-09-17)
+## 5. Derived error classes
 
 Retired: counting the reviewer's log entries as a score was inverted. Scoring is truth-versus-candidate: the corrected package is the ground truth (PACKAGE_DESIGN §7), and the bakeoff scorer (VENDOR_ABSTRACTION_DESIGN §4.1) compares any candidate package against it; GR-6 retires with this section. The review console shows reviewer progress (vetted N of M, entries since lock, lock state), never scores; the lock stores progress, not scores. Scorer spec pass owed in VENDOR_ABSTRACTION_DESIGN §4.1 (ROADMAP F-NEW-TT).
 
@@ -1312,7 +1312,7 @@ And on the axes:
 
 So: one record per matched or unmatched instance, carrying every known dimension; any slice is a count over those records; no instance may cite a design list to refuse an axis.
 
-## 6. The lock and the stored corrected package (GR-16; amends v1.2 §4 and §7)
+## 6. The lock and the stored corrected package
 
 **6.0 Per save, and at lock (GR-39).** Two things happen at two different moments and neither replaces the other. Every save appends one entry, bumps the amendment version and the package checksum: that is the save's whole visible effect, and it is what the re-read paints (GR-10). The totality step is the lock: the full rebuild from original plus log, stored once, under its own checksum (§6.1, §6.2). Re-affirmed after review 2026-09-18: a per-save version bump is not a per-save rebuild.
 
@@ -1324,7 +1324,7 @@ So: one record per matched or unmatched instance, carrying every known dimension
 
 **6.3 Lock state and readers.** Lock state is the newest of `reviewed` and `unlocked` in the log. While locked, the write route refuses reviewer entries (`package_locked`, with an Unlock button), and every reader is served the corrected list alone (GR-17): its own hash, its own integrity checks, the original core withheld from the download though it stays stored on the server behind it, for history and comparison. Unlock appends `flag unlocked` and nothing else: the build stays stored, `corrected` is no longer served, export is withheld, readers get the original, alone, as before lock, until the next lock. The console never reads `corrected`: between saves it shows the original with the whole log folded in, re-read after every append, the rebuild's fold minus sorting and writing. Each atom shows its state from that fold: vetted, corrected (per field), deleted (in the Deleted group, GR-49), created (the "created" marker, GR-50), in a row, in-flight; a section shows the same states in the Sections tab (GR-57). ~~A PHI fact's Token line reads the package's tokens layer as served with the read, never the core row's ingest-time value (GR-52 c).~~ *GR-527 (2026-11-16): the PHI token line is removed from the fact detail view.* A header shows reviewer progress, never a score: ~~"Locked at 1.n" or "Unlocked, N entries since"~~ *one line, "N of M vetted" and "Mark reviewed" with the lock state as a badge on the button (GR-167, 2026-10-01)*. *GR-210 (2026-10-07): the header count is per tab. GR-201 and GR-211: sections are read from the build. GR-227: vetted means the checkmark only.* *GR-277 (2026-10-14): a page shows no vetted state: it carries no checkmark.* *GR-277 (2026-10-14): follows from GR-277, not new design. The Sections tab's "N of M sections vetted" (GR-210) does not count pages.*
 
-## 7. The console surface (replaces v1.2 §5's "Views" and v1.3 §7's tree)
+## 7. The console surface
 
 Everything here is a trial: nothing is final until the owner has stepped through it on screen (GR-37). The owner has stepped through the Sections panel: it becomes its own tab (GR-57, §10 step 10), which absorbs the sharpening sprint GR-48 owed. The section creation gesture, the focus relation, the created-fact move, the one-change PHI mark and the word strip below were ruled as written on 2026-09-26 (GR-59 through GR-63).
 
@@ -1364,7 +1364,7 @@ Everything here is a trial: nothing is final until the owner has stepped through
 
 **Table rows.** Inside the Sections tab; their design is its own session, not this pass (GR-58, §10 step 12).
 
-## 8. PACKAGE_DESIGN amendment, files under F-NEW-SV
+## 8. PACKAGE_DESIGN amendment
 
 Not applied to `PACKAGE_DESIGN.md`; recorded for the amendment pass F-NEW-SV owes it. (§7 and §9's sprint 7 row of PACKAGE_DESIGN were corrected in place 2026-09-18 under GR-27; the rest of this list is still owed.)
 
@@ -1449,7 +1449,7 @@ Quiet paths from the 2026-09-26 audit and piece 7.1's audit (2026-09-28), each a
 42. **Piece 3's tests check a section row's checkmark and X by reading source, not by rendering the row (recorded 2026-10-14).** Unruled.
 43. **How the Sections tab and Grade Atoms should work together (recorded 2026-10-15).** Open; the owner will work it through. Since GR-293 a Sections pick no longer filters Grade Atoms in any way the reviewer sees, while GR-288's shared selection stays in the code. Unruled. *Annotated 2026-11-12: "Grade Atoms" as a tab name is superseded by GR-475's single row.*
 
-## 10. Build order (replaces v1.5 §10)
+## 10. Build order
 
 The dictionary work's first steps have shipped (D1 and C1 as one step, 2026-10-02, OR-40; W1, W2, XK and XL, deployed 2026-10-03; `INGEST_VOCABULARY_DESIGN.md` §12.10); GR-171 and GR-176 are built. The rest of that work is ordered in that doc, not here. Each step ships alone, suite green, staging then production. **No interim or temporary builds (GR-41):** a feature is scoped to land whole at its step or it waits: scaffolding is the main source of drift. Close condition for a console step (GR-51): Claude Code drives the exact saves the panel sends against staging data and proves them in the log, suite green; the on-screen proof is the owner stepping through it (GR-37). ~~No browser automation.~~ *GR-291 (2026-10-15): every console step also closes with Claude Code running a real browser check against staging, clicking through the screen as the reviewer would, in addition to the suite.* One console, on `main`, pointed at staging data (GR-38).
 

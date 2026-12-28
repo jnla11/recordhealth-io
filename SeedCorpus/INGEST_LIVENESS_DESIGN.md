@@ -574,7 +574,9 @@ What the phone sends, receives, polls: on retry — the job id only, never bytes
 
 ---
 
-## E. Edge cases, ruled
+## E. Edge cases
+
+The owner has ruled on these cases.
 
 1. **User deletes the record while a job is live, retryable, or held:** phone calls `/cancel` → `canceled` (final), live controllers aborted, both artifact classes deleted with no grace — deletion intent outranks forensic grace; PHI minimization wins. Ledger/phase-event rows and hold/tombstone rows (PHI-free) are retained. App deleted: iOS gives no signal; the job runs to terminal and §A's 5-day abandonment cap cleans up. Deliberately no heartbeat-based earlier detection — an absent phone is indistinguishable from a phone in a drawer, and 5 days of encrypted storage is the cheaper error.
 2. **Retention expires while held:** ERROR hold → flip to `failed_final(retention_expired)`, delete artifacts, honest copy on next poll or `/retry` (409); a document_fault tombstone survives, visible (§C). ADMINISTRATIVE hold → artifacts deleted, hold persists as metadata; status reports `needs_reupload`; a subsequent identical upload adopts the held identity (§C). A fresh upload of a non-held, honestly-finished document mints a fresh job.
@@ -716,7 +718,7 @@ Reasoning from the code above (`runAtomPass` = 1 Bedrock call per processable se
 
 **Is it read by a subsequent run before that run decides what to do?** Only by `assemble()` (line 1105, reads the parse-gen base to merge PHI failures) and by the repair executor (line 2116, reads the assembly-merged `section_status_result` to pick eligible sections). `processParse` itself never reads this shard. So it is exactly the "obvious candidate for section-level reuse" the question anticipates — but it is wired to gate reuse only downstream of assembly (the repair executor), and is not consulted by the mechanism that actually re-executes the Atom Pass pre-assembly (`processParse` re-entry). That gap is the root of the two claims' apparent contradiction: the shard exists and is used for section-level reuse — just on one path, not the other.
 
-### F.8 Identity and persistence facts governing Rung 6's shape (verified 2026-07-29)
+### F.8 Identity and persistence facts governing Rung 6's shape (verified)
 
 Two code facts the call-site audit did not carry, both load-bearing for how Rung 6 must be built:
 
@@ -735,7 +737,7 @@ Consequences, folded into §3 and the ladder: reading prior-generation `section_
 
 ---
 
-## G. Token gate plug points — the F-NEW-MX contract
+## G. Token gate plug points — the contract
 
 This design does **not** design the token gate. F-NEW-MX designs it separately. What is fixed here, so MX can build against a defined contract without reopening this design, is *where* the gate attaches, *what it is called with*, *what it can return*, and *what the pipeline does with each return*. For context only (MX's to design, not consumed here): the owner's stated shape is estimate-before-spend; a ~20% overrun tolerance where under-tolerance completes and over-tolerance holds; no token deduction while a user is at the gate — the document comes back pending, never half-processed; internal cost capture continues regardless of what the user is charged.
 

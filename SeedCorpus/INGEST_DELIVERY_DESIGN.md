@@ -130,7 +130,9 @@ Interlock with §A's other arms: the acked-success 12h grace, the repair-quiesce
 
 ---
 
-## 6. Interaction with the shipped check-on-open reconcile
+## 6. Interaction with the check-on-open reconcile
+
+The check-on-open reconcile is shipped.
 
 Explicitly, because the seam between the two halves is where F-NEW-OI lived:
 
@@ -181,7 +183,7 @@ Dependencies: P1 ∥ P0; P2 → P3 → P4; P5 gates only the L7 retention arm; P
 
 ---
 
-## 9A. Amendment — 2026-08-11 (owner rulings)
+## 9A. Amendment (owner rulings)
 
 **Terminology ruling:** going forward, anything visible to the user (what §3's table and §9 call a "visible" push) is a **UI banner**; the silent, no-UI path (`content-available`, silent push) is a **background update**. Both terms supersede "visible/silent push" wherever they appear above.
 
@@ -201,7 +203,7 @@ Dependencies: P1 ∥ P0; P2 → P3 → P4; P5 gates only the L7 retention arm; P
 
 ---
 
-## 9B. Amendment — 2026-08-12 (owner rulings)
+## 9B. Amendment (owner rulings)
 
 1. **Background update fires at every success terminal — no gating.** The v1 background update sends at *every* success terminal, unconditionally: no `fetched`-gating, no T₁ delay. This closes the residual ambiguity §9A ruling 2 left open (whether the single wake still waited on a fetch-check or an arm delay) and retires §3's T₁-arm/`fetched`-check structure for the background update specifically. Implemented server-side (api repo commit `708fb34`).
 
@@ -218,7 +220,7 @@ Dependencies: P1 ∥ P0; P2 → P3 → P4; P5 gates only the L7 retention arm; P
 
 ---
 
-## 9C. Amendment — 2026-08-15 (owner-authorized close-out)
+## 9C. Amendment (owner-authorized close-out)
 
 1. **Correction to §9B ruling 3's premise.** Ruling 3's "current code still deletes flat at 5 days" was false as stated: at the time of that ruling, nothing deleted unfetched results at all — the 5-day timer was still-unbuilt design text (INGEST_LIVENESS_DESIGN.md §A), and a repo audit confirmed no retention mechanism existed to have "still" been doing anything. The ruling's substance — evidence-gated retention, 15-day outer cap for `reachable`/`undelivered` — stands unchanged; the implementation that followed was greenfield, not a modification of a pre-existing flat-5-day deleter.
 

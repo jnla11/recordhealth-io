@@ -66,7 +66,7 @@ Stages before 7 are never rolled back on a later failure, and that is correct: e
 
 **Decision: this file, `SeedCorpus/LAYER2_LIVENESS_DESIGN.md`.** The anti-creep rule allows a new doc only for a role no doc owns. Two roles are unowned: derived-layer liveness on the device, and the phone's error channel to the server. The candidates each own something adjacent and none owns these: `INGEST_LIVENESS_DESIGN.md` is server ingest liveness (leases, holds, L7) and its §4 defines the NCC *pattern* this doc reuses; `INGEST_VOCABULARY_DESIGN.md` §6 owns the beacon's *event classes and gates*, and a rebuild-failure event is not vocabulary; `PACKAGE_DESIGN.md` §2.1 owns rebuilding views *from a package*; `docs/ARCHITECTURE.md` §3.2/§3.8 are current-state and gain pointers at step D1. Putting §3.H's sender under the vocabulary doc would make the vocabulary doc own a transport whose first non-vocabulary class is the reason the transport is being generalized. The header carries the two lines the convention asks for.
 
-### B. Relation to R3 — a sibling spec; R3 step 7 is amended to v2.2 and *marks*, it does not rebuild
+### B. Relation to R3 — a sibling spec; R3 step 7 is amended and *marks*, it does not rebuild
 
 **Decision: sibling, interleaved; R3 step 7 becomes a gate plus a marker-writer, and the standing heal sweep (§3.E) is the one launch sweep that serves both.** R3 §F's companion sweep is one-shot (a `UserDefaults` key) and "best-effort": it rebuilds every patient itself and writes no state. The heal ladder needs a sweep that runs on every launch and foreground, reads a persisted ledger, and counts attempts. Expanding step 7 into that sweep would put a permanent liveness mechanism under a one-shot gate's key, and a second rebuild loop beside it would be cohabitation. So the split is: **R3 step 7** = the wipe gate exactly as §F specifies, plus the record-level half of its sweep (`PackageRebuildService.rebuildViews(for:, rebuildLayer2: false)` per packaged record), and then **one `ContextRebuildLedger.markOwed(patient, reason: .r3Projection)` per patient** instead of its own per-patient `ContextLayerBuilder.rebuild` + `ActiveContextLayer.load` + `markStale`; the standing `ContextLayerHealSweep` drains those entries on the same launch. The §12 close condition ("wipe, rebuild, identical by entry id") is unchanged — the rebuild still happens on that launch, through the one door, with a ledger row saying it is owed until it lands.
 
@@ -341,7 +341,7 @@ Decided here and reversible by the owner without a redesign: the doc's name (§3
 - **The vocabulary beacon's semantics** — gates, dedup key, misfire log, OR-3/OR-9/OR-19 — stay in `INGEST_VOCABULARY_DESIGN.md` §6/§11.7. This doc moves its transport, not its meaning.
 - **A general phone→server event bus.** Two classes, two routes, one sender. A third class (a share-extension failure, a Keychain failure) is a new `DeviceReportClass` and, if it is an error, a row in `error_events` under a fifth `source` — filed, not built.
 
-## 7. Items to file (next free id `F-NEW-SP`, ROADMAP.md:19; each names its owner doc)
+## 7. Items to file (each names its owner doc)
 
 - `F-NEW-SP` — spike/rate alerting over `error_events` grouped by `source`/`error_code`/`failure_id` (this doc §3.I hands F-NEW-LJ (c) its columns). Owner: F-NEW-LJ.
 - `F-NEW-SQ` — a third `DeviceReportClass` (the first non-rebuild phone error), and the fifth `source`. Owner: this doc §6.

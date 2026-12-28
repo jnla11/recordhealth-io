@@ -41,7 +41,7 @@ F-NEW-MZ's hard question — is a common contract achievable — is answered wit
 
 **An adapter exports:** `submit(bytes, opts)`, `pollStatus(jobId)`, `fetchResult(jobId)` → canonical shape, `classifyFailure(err)` → the existing `FAILURE_CLASS` taxonomy, `capabilities`, `rateEntry` (F-NEW-MY hook), and its **vendor config bundle** (§1.1). The `IngestDO` two-arm state machine does not change; arm vendor calls route through the adapter the job's config names. Degradation is explicit: a stage wanting an absent capability takes its documented fallback or logs a capability gap — never silently produces garbage geometry.
 
-### 1.1 Vendor config carveout (new in v1.1, owner-confirmed)
+### 1.1 Vendor config carveout (owner-confirmed)
 
 Vendor-specific material lives inside the adapter, never in the DO or passes:
 
@@ -75,7 +75,7 @@ Audit-verified: `PIPELINE_VERSION_STAMP` is composed at `pipeline-shared.mjs:126
 
 **The constraint the audit surfaced, and the owner ruling that overrides deferral:** the stamp is a module-load global, so per-job vendor selection inside one deploy breaks the model — `versionReleasesHold` and `tombstoneBlocks` compare a job's stamped version against ONE global running value. **Owner ruling 2026-08-21: live A/B routing is wanted.** Therefore the stamp rework is committed scope (in V5, §6): stamp resolution becomes per-job — `resolveStampFor(routingConfig)` computed at dispatch and stamped on meta — and the global-comparison consumers change to compare a hold's/tombstone's stamped config against the stamp its key would resolve to under CURRENT routing. Deploy-scoped vendor config (V4) needs none of this; the rework unlocks split routing only.
 
-### 3.2 Ledger, spend protection, and the rate card (owner-ruled)
+### 3.2 Ledger, spend protection, and the rate card
 
 The ledger already carries `vendor` as a first-class field — new vendor rows store with no migration. But the audit found the **cost arithmetic vendor-hardwired**: `llamaCreditsSpent`, `checkLlamaSpend`, `countBilledSubmitIntents`, and `rollupLedger` filter on `vendor === "llamacloud"` and the inline Llama rate constants. A new vendor's spend is telemetry, not protection — invisible to ceilings, submit caps, and rollups.
 
@@ -91,7 +91,7 @@ Phase events: `vendor` id needs a `PHASE_EVENT_COLUMNS` entry, an INSERT column,
 
 (v1.1's opening paragraph — ground truth as a resolved grading submission — is deleted as of 2026-09-18; the amendment below stands alone and is the whole of §4.1's ground-truth rule.)
 
-### §4.1 amended 2026-09-17 (owner rulings; Fable spec pass)
+### §4.1 amended (owner rulings; Fable spec pass)
 
 **Ground truth is the corrected package (PACKAGE_DESIGN §7; ADI_GRADING v1.4 §6, GR-16/17).** The resolver of v1.1 is retired: it folded grading_submissions and data_atoms, which the lock's rebuild replaces. Ground truth for a source document is the newest locked corrected core for its `source_hash`, identified by `corrected_core_hash` and `rebuild_version`. Every report binds to that pair; a re-lock is a new truth version and cross-version comparison is flagged (§4.3).
 
@@ -113,7 +113,9 @@ Phase events: `vendor` id needs a `PHASE_EVENT_COLUMNS` entry, an INSERT column,
 
 **One variable per run.** A run varies exactly one configuration element and pins the rest; the manifest names the full configuration tuple; the report is keyed by it.
 
-### 4.2 Live A/B routing (owner-ruled IN scope; supersedes v1's deferred shadow mode)
+### 4.2 Live A/B routing
+
+This supersedes the earlier deferred shadow mode.
 
 **Owner ruling 2026-08-21: live A/B is wanted.** It is real scope with three hard prerequisites, in order:
 
@@ -129,7 +131,7 @@ Mechanics: percentage-split config consulted at the coordinator's dispatch path;
 - Reports are PHI-free by allowlist discipline: kinds, counts, scores, hashes, enum members. Never atom values.
 - The corpus is versioned; reports bind to the corpus version scored against; cross-version comparison is flagged, never silently mixed.
 
-## 5. Hard questions and tradeoffs (updated) ⟲
+## 5. Hard questions and tradeoffs ⟲
 
 1. ~~Core-tier feasibility~~ — **resolved by V0**: survives, with the §1.2 Textract obligations named.
 2. **Attribution vs. realism** — prompts tuned for the incumbent understate a new vendor's ceiling on first pass. Accepted; a per-provider refit (§1.1) is just another configuration under the one-variable rule.
@@ -163,7 +165,9 @@ No per-document *intelligent* routing (A/B is random split; smart routing needs 
 2. ~~**Grading metrics verdict-drift defect.**~~ **Retired 2026-09-18.** It described a stored grading summary being undercounted by `computeMetrics`; scores computed from the log are retired entirely (ADI_GRADING_DESIGN v1.4 §5, GR-27), so there is no summary left to fix or re-derive.
 3. **Doc staleness.** `WORKER_ARCHITECTURE.md`'s `/document/analyze` section describes a retired route as current — restamp at next sprint close alongside this design's adoption.
 
-## 9. 2026-10-03 audit (recorded; partly settled since)
+## 9. Audit
+
+This audit is recorded and partly settled.
 
 A read-only audit of `recordhealth-api` at `910ae79` checked this design against the dictionary series. The record is `archive/VENDOR_AUDIT_2026-10-03.md`; it is not restated here. In short: V1 to V5 are mostly not built (ground truth is); the configuration identity holds no dictionary; five gaps and three conflicts with this design are named there. Its seven questions are open, none ruled: whether the dictionary belongs in the configuration; the tuple or `F-NEW-RY`'s opaque id; whether the prompt prints the dictionary version; whether the lock records the dictionary; whether `F-NEW-SV` is a scorer prerequisite; when the truth corpus locks; and XK's deploy order (settled in practice by the 2026-10-03 deploy, noted in the record). Follow-up work is ROADMAP `F-NEW-XQ` and `F-NEW-XR`.
 

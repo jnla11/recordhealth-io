@@ -401,7 +401,9 @@ Phase 5 is successful when one of the three tracks produces a measurable PPS gai
 
 A null result is also information: if no track produces PPS gain after a meaningful corpus, that tells us groundtruth quality or quantity is the limiting factor, not the training approach.
 
-## 7. Phase 6+ — Open
+## 7. Phase 6+
+
+This phase is open.
 
 By the time Phase 5 runs, there's real data about which track is producing gains, where ceilings are, and what the next highest-leverage work is. Committing to Phase 6+ work now would be pretending we know what the data will say. We don't yet.
 
@@ -448,7 +450,7 @@ Valuable if Record Health ever wants to publish or open-source training corpora,
 
 These aren't ADI phases but are in the shared backlog. Surface here so the ADI phase plan doesn't pretend to live in isolation.
 
-### 8.1 AUTH-2
+### 8.1 ADI console move to user JWT
 
 Migrate the ADI console from the legacy `ADI_ADMIN_KEY` bearer to user JWT. Unblocks GT-1.6c and GT-2e v3 production prompt registrations (per the original session handoff). Removes a static credential from production.
 
@@ -466,7 +468,7 @@ From the original session handoff:
 
 None of this affects ADI training media. Separate track, needs to land before TestFlight/App Store submission.
 
-### 8.3 DATA-1 (null-byte investigation)
+### 8.3 Null-byte investigation
 
 Low priority today. Promotes if Phase 1.4 bbox-edit debugging surfaces null-byte correlation with specific document features, or if the regex tuning in Phase 5 Track A reveals null-byte patterns in false positives.
 

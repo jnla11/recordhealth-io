@@ -95,7 +95,7 @@ The principle: **strictness must be proportional to what the payload feeds.** A 
 
 ---
 
-## 4. Result-payload policy — the six sites (RULED: preserve, everywhere)
+## 4. Result-payload policy — the six sites (preserve, everywhere)
 
 **Owner ruling, 2026-08-15, absolute: PRESERVE at every payload site. Nothing is thrown away.** No per-site nil-degrade, no down-coercion, no silent coercion of any kind. Every unrecognized value survives on Layer 1 with its raw string intact. The v1 "acceptable cheaper variants" (degrade column_role to nil, down-coerce certainty to `.lowConfidence`, a bare `.unknown` for set_by) are all rejected — not on cost grounds but on structural ones: a degraded or coerced value is indistinguishable in storage from a genuinely-nil or genuinely-low value, which destroys exactly the information a later interpreter needs (§5). Preservation is uniform because reversibility must be uniform.
 
@@ -198,7 +198,7 @@ This is the existing Sacred Rule #6 (`phi_token_uid` is derived infrastructure) 
 
 What the floor deliberately does not decide: dictionary schema *[v7: decided — §11.1–11.2]*, delivery channel *[v7: decided — §11.3, §11.7]*, versioning *[v7: decided — §11.2]*, caching *[v7: decided — §11.2, §11.7]*, trust and authority boundaries *[v7: decided — OR-17]*, and whether/how the dictionary drives UI copy *[v7: deferred again, deliberately — §11.10]* *[v8: decided — the dictionary holds every plain name, description and example a person or the AI reads, OR-21, §12]*. Resolved OR-4 (§10) folds the `state_class` idea into that sprint. A checklist of what the dictionary design pass must cover was handed to the owner alongside this revision. (v4: §5.3 now constrains one corner of that schema — term identity — by owner ruling; v5: OR-12 constrains a second — the dictionary's write path is human-only, and no extraction, ingest, or sync mechanism may ever author a term; everything else above stays that sprint's to design.)
 
-### 5.3 Term identity is namespace plus code — the namespace-first frame (OR-11)
+### 5.3 Term identity is namespace plus code — the namespace-first frame
 
 **Owner ruling OR-11, 2026-08-15: the vocabulary mechanism is namespace-first, with FHIR as one citizen rather than the frame.** FHIR terminology binding supplies the *pattern* — a coded value carries the system it came from, the code, and the original text (the `CodeableConcept` shape), and an "extensible" binding explicitly admits codes from outside the value set when none fits. That pattern applies universally here. FHIR's actual code systems apply only where a concept is genuinely clinical — and most of this app's vocabulary is not: job states, hold reasons, error codes, column roles, edge kinds, provenance (`set_by`), certainty, reliability tier, record categories, PHI types. Those get app-owned namespaces; PHI types in particular reference HIPAA identifiers, not FHIR. (Illustrative scheme, not final: `rh.atom.kind`, `rh.atom.subtype`, `rh.column-role`, `rh.edge.kind`, `rh.edge.source`, `rh.certainty`, `rh.phi.type`, `rh.job.state`, `rh.hold.reason`; external systems as their own namespaces: `loinc`, `snomedct`, `rxnorm`.)
 
@@ -211,7 +211,7 @@ Four invariants, recorded as decided:
 
 ---
 
-## 6. The drift-reporting path (RULED: the server must learn — dedicated beacon)
+## 6. The drift-reporting path (the server must learn — dedicated beacon)
 
 **What exists:** detection is real but goes nowhere. Unknown-vocabulary sites log and/or emit `IngestDiagnosticEvent`s into `IngestEventLog` — a device-local, encrypted, 500-event ring whose only egress is a manual share-sheet export in Settings (SettingsView.swift:450). The owner ruled that unacceptable: a device-local ring requiring manual export does not satisfy "the server learns."
 
@@ -359,7 +359,7 @@ Preservation was the right ruling; these are the costs and hazards that come wit
 
 ---
 
-## 10. Rulings, resolved (none remain open; OR-1–6 ruled and OR-7/8/9 added in v3, OR-10/11 in v4, OR-12 in v5, all 2026-08-15; OR-13/14/15/16 added in v6, 2026-08-20; OR-17/18/19/20 added in v7, 2026-08-21; OR-21 to OR-29 added in v8, 2026-10-01; OR-30 to OR-33 added in v8.1, 2026-10-01; OR-34 to OR-39 added in v8.2, 2026-10-02; OR-40 added in v8.3, 2026-10-02; OR-41 to OR-45 added in v8.4, 2026-10-02; OR-46 to OR-58 added in v8.5, 2026-10-03; OR-59 and OR-60 added in v8.6, 2026-10-03; OR-61 and OR-62 added in v8.7, 2026-10-03; OR-63 to OR-65 added in v8.8, 2026-10-03; OR-66 and OR-67 added in v8.9, 2026-10-03; OR-68 to OR-71 added in v8.10, 2026-10-04; OR-72 added in v8.11, 2026-10-04; OR-73 added in v8.13, 2026-10-05; OR-74 and OR-75 added in v8.14, 2026-10-05; OR-76 and OR-77 added in v8.15, 2026-10-05; OR-78 added in v8.16, 2026-10-05; OR-79 to OR-81 added in v8.17, 2026-10-05; OR-82 to OR-85 added in v8.19, 2026-10-05; OR-86 to OR-91 added in v8.21, 2026-10-05)
+## 10. Rulings, resolved (none remain open)
 
 | # | Question | Resolution |
 |---|---|---|
@@ -456,7 +456,7 @@ Preservation was the right ruling; these are the costs and hazards that come wit
 | OR-91 | The PHI types added on 2026-10-03 | THE PHONE LEARNS THEM, owner ruling, v8.21. "Unrecognized PHI type" and "Vehicle identifier" become known cases on the phone, ending the drift report on every upload. The three unused display files (kind display names, the six-group list, the section-kind names) are deleted in the same release. §12.10 step P1 |
 ---
 
-## 11. The dictionary: schema view, snapshot, delivery (v7)
+## 11. The dictionary: schema view, snapshot, delivery
 
 ### 11.1 The dictionary is what shipped
 
@@ -468,7 +468,7 @@ Curation stays SQL-only (owner ruling, 2026-08-21): the one-tap promote-from-mis
 
 *[v8: the term fields below are superseded by §12.2 — every term also carries description, example, group and order, groups and section kinds are namespaces of their own (OR-22, OR-23), and "display" is the term's plain name, filled for every term (OR-28). The snapshot as written here carried no grouping. The version, immutability and caching rules in this paragraph stand.]* On every curation act the dictionary's version increments (monotonic integer) and the server generates an immutable snapshot: a compact document carrying version, namespaces, terms as (namespace, code, live/retired status, display, PHI default, multi-code mappings per OR-11's LOINC/SNOMED/RxNorm capacity), and per-surface closed/open declarations (provider subtypes stay open by construction). A version's content never changes; append-only at the version grain. All consumers read snapshots, never the table. The hot ingest path reads a per-isolate cached snapshot: zero database round trips per ingest.
 
-### 11.3 The topology seam — ruled: Cloudflare KV (owner, 2026-08-21)
+### 11.3 The topology seam — Cloudflare KV
 
 `vocabulary_terms` lives in the ADI group; the ingest DO binds only the user-flow group; the snapshot must live where all consumers reach. Ruled home: **Cloudflare KV** — versioned immutable blobs are its natural shape, cheap global reads, one new binding. Rejected alternatives, for the record: a snapshot table in the user-flow databases (all-Neon, but adds a cross-group write to the promotion loop) and an R2 object per version (same platform as ingest park, heavier read).
 
@@ -483,7 +483,9 @@ Curation stays SQL-only (owner ruling, 2026-08-21): the one-tap promote-from-mis
 
 At the door: observe-never-gate stands everywhere it stands today. At the source: the extraction schema physically closes closed vocabularies. Absent certainty remains representable and remains drift (OR-16). The misfire log's before/after around the extractor-schema phase is the posture's measurement.
 
-### 11.6 The copy ledger (supersedes §5.0's four-copy count as current state, keeps it as history)
+### 11.6 The copy ledger
+
+This ledger supersedes §5.0's four-copy count, which is kept as history.
 
 *[v8: superseded as current state by §12.10's build order, which moves one set at a time into the dictionary and deletes its copies in the same step. Item (2) in particular is superseded by OR-27: the Worker's in-code sets are not kept as bootstrap; they are deleted (W2). The 2026-10-01 audit also found copies this ledger did not count: display names, groups and plain-name code on the phone and in the console, the AI prompts' hand-written kind descriptions, and section-kind lists in three places.]* Current copies and their scheduled retirement: (1) compiled Swift vocabulary, retired as gate by Phase 4; (2) Worker in-code sets, retired to bootstrap fallback by Phase 1; (3) ADI console lists, retired by Phase 3; (4) extractor prompt/schema vocabulary, retired by Phase 2; (5) `vocabulary_terms` plus snapshots, the surviving authority and its derived views. The Postgres enum type from §5.0's original count is already gone (v6 baseline).
 
@@ -508,19 +510,19 @@ One structural app release enables all of it; after that release, receiving new 
 
 Phases 2 and 3 are order-swappable.
 
-### 11.9 Known warts carried (v7 observations, not v6 amendments)
+### 11.9 Known warts carried
 
 - The shipped misfire dedup index omits `source`, so cross-source sightings of the same class merge under the first filer. Fix rides the next misfire migration; F-item until then.
 - `extractor_version` carries the pipeline stamp until a real per-vendor version exists.
 - ADI feeder rows carry a null extractor identity because that wire carries none.
 
-### 11.10 Out of scope for v7
+### 11.10 Out of scope
 
 Misfire retention and caps (parked with L7's retention sweeper, §9 item 12); L7 itself (INGEST_LIVENESS_DESIGN §4 remains authority; the misfire NCC panel rides that build); per-user vocabulary in the reserved `user.*` namespace (boundary exists, feature undesigned); ~~UI copy driven by the dictionary (deferred again, deliberately).~~ *[v8: superseded by OR-21 and OR-28 — plain names, descriptions and examples are dictionary text, drafted by Claude Code and approved by the owner (§12). Ingest status copy is not dictionary text and stays with F-NEW-MV.]*
 
 ---
 
-## 12. One home for what a term says (v8)
+## 12. One home for what a term says
 
 Owner rulings of 2026-10-01 (OR-21 to OR-29, §10) and the plan from that day's dictionary sweep audit (read only, `recordhealth-api` and `RecordHealth_App`), with the later rulings OR-30 to OR-58. D1, C1, W1, W2, XK, XL and XS are built and deployed (§12.10); the rest is not built.
 
@@ -605,7 +607,9 @@ Shipped in the W2 build, 2026-10-03 (§12.10).
 
 All text is drafted by Claude Code from existing sources (the console's group list and hints, the phone's display code, the prompts' kind descriptions, the section-kind label tables) and approved by the owner on a readable page before it enters the dictionary: staging first, then production (OR-28). Nothing is hand-edited in a database. The approved text was published as dictionary version 7 (2026-10-02, staging then production; 160 rows, 153 live, 12 namespaces). From then on the dictionary is the text's one home: `archive/DICTIONARY_TEXT_DRAFT_2026-12-28.md` is historical and is not edited again. A later text change is a dictionary edit, approved by the owner, published as the next version.
 
-### 12.9 `phi_default` waits for the phone [v8.21: the fault is live since the version 10 publish; fixed by OR-86.]
+### 12.9 `phi_default` waits for the phone
+
+The decode fault described here went live with the version 10 publish; its fix is OR-86.
 
 *[v8.10: superseded by OR-70. `phi_default` is filled in version 10, drafted from today's `PHI_ELIGIBLE_KINDS` (historical `archive/DICTIONARY_V10_DRAFT.md` §1). The phone takes version 10 when P1 ships; until then it keeps version 9, so the decode fault below stays a P1 item. The text that follows is the v8 reasoning, kept as history.]*
 
@@ -649,7 +653,7 @@ Each piece moves one set into the dictionary and deletes its copies in the same 
 
 ROADMAP F-items: none remain. `F-NEW-WZ`, `F-NEW-XB`, `F-NEW-XC`, `F-NEW-QS` and `F-NEW-YC` shipped with P1 (2026-10-05) and are dropped. Resolved and dropped: `F-NEW-WT` and `F-NEW-WY` (D1, C1, 2026-10-02); `F-NEW-WU`, `F-NEW-WV`, `F-NEW-XK`, `F-NEW-XL`, `F-NEW-XS` and `F-NEW-XT` (2026-10-03); `F-NEW-XJ` (by OR-80), `F-NEW-WW`, `F-NEW-XA`, `F-NEW-XH`, `F-NEW-XI`, `F-NEW-XU`, `F-NEW-XV` and `F-NEW-WX` (2026-10-05; `F-NEW-XI`'s remaining scope is in `F-NEW-XY`). `F-NEW-XW` (piece g) follows VENDOR_ABSTRACTION_DESIGN.md V2. The ingest fidelity series that takes coverage, LlamaExtract's missing fields and the routing redesign is ROADMAP `F-NEW-XX` to `F-NEW-XZ`.
 
-### 12.11 Reliability splits (OR-30)
+### 12.11 Reliability splits
 
 [v8.21: OR-87, OR-88, OR-90.]
 
@@ -673,7 +677,7 @@ The phone parts ride P1. The Worker parts ride whichever build piece fits. *[v8.
 
 *[v8.16, OR-78 (2026-10-05):]* An AI's self-assigned confidence is a record, not a measure: each reader's raw number is kept on its facts as `ai_confidence`, nothing decides on it, a missing score stays empty, reliability is removed everywhere and there are no high, medium or low buckets, so the `rh.extraction-confidence` terms leave version 10. The phone shows every fact with no confidence note, and buckets are revisited only after the bakeoff, against ground truth.
 
-### 12.12 Subtype, PHI type, date role and column role text (OR-37 to OR-39)
+### 12.12 Subtype, PHI type, date role and column role text
 
 Owner rulings of 2026-10-02 on the rest of the dictionary text. The text itself is in the dictionary, version 7 (the draft it was approved in, `archive/DICTIONARY_TEXT_DRAFT_2026-12-28.md`, is historical); this section points at it and records what the rulings change in the build.
 

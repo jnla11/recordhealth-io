@@ -142,7 +142,7 @@ Registry discipline, mechanical, not advisory: the registry is the source the ge
 
 ---
 
-## 3. Two homes, one shape (RL-3)
+## 3. Two homes, one shape
 
 **Package home.** The core's `relationships` array holds what the pipeline asserted about this document. The amendment log holds what a reviewer asserted, withdrew, or judged about this document. Both are sealed under `package_hash` (R15). Nothing in a package refers to anything outside it.
 
@@ -159,7 +159,7 @@ The walker's log write is decided by DIFF and nothing else: an identical triple 
 
 ---
 
-## 4. Asserted and inferred (RL-4, RL-5)
+## 4. Asserted and inferred
 
 **Asserted** entries come from an author with standing: the pipeline deterministically (a row under its header), the walker deterministically (a date next to a result), a reviewer through the console, or the user confirming a keystone question. They have no confidence field; they are true until superseded.
 
@@ -183,7 +183,7 @@ Author values and what they may do: `pipeline` asserts package-home kinds determ
 
 ---
 
-## 6. People and roles (RL-6)
+## 6. People and roles
 
 Three layers. The name atom, PHI, in the package with its token. A person entity at patient level, with the names it has been seen under as aliases, the same raw-observed-strings-with-keys-re-derived pattern `PatientProfile.confirmedAliases` uses; the patient is the first person. Role relationships: `has_role` from a person to a document or interaction, the role carried on the entry (`patient`, `treating_provider`, `ordering_provider`, `performing_technician`, `interpreting_provider`, `facility`), roles per document because one doctor orders on Tuesday and treats on Thursday.
 
@@ -211,7 +211,7 @@ Three, all rebuildable, none a source of truth:
 - **The patient relationship index** unions every package's `relationships` array, each package's folded amendment log, and the patient store, and is what queries walk. It is rebuilt from those three sources, the same rule ContextStore lives under. It lives on the phone, which is what lets the anonymized AI query walk the graph locally and send tokens out.
 - **The inference engine** (§4) reads the index and writes inferred entries to the patient store. Its own design is a later doc; this doc fixes its inputs, outputs, and standing.
 
-### 8.1 Phone-side shapes and their disposition (R1a, 2026-09-05)
+### 8.1 Phone-side shapes and their disposition (R1a)
 
 The inventory found eleven relationship shapes on the phone beside AtomEdge. Each is dispositioned here so none survives as an undeclared parallel definition (RL-10).
 
@@ -235,7 +235,7 @@ Longitudinal queries are walks over the index filtered on any entry field: kind,
 
 ---
 
-## 9. FHIR mapping (RL-8)
+## 9. FHIR mapping
 
 Each registry row carries `fhir: { element, direction }`. `same` means the FHIR reference sits on the source (dates on the Observation). `inverse` means FHIR lists members on the container (`hasMember`, `section.entry`), so export gathers every entry of that kind by target and writes the list on the target's resource; import walks the list and writes one entry per member. `flatten` means FHIR has no relationship at all (Address is an embedded datatype): export folds the parts into the anchor's datatype; import splits them back into atoms plus entries. `null` means no FHIR counterpart; the kind stays internal.
 
@@ -243,7 +243,7 @@ Export carries asserted entries only unless a kind's `consumer_policy` allows la
 
 ---
 
-## 10. Stable identity (RL-7, ruled 2026-09-05)
+## 10. Stable identity
 
 **What the R1b audit found.** Section ids are minted once per parse (`buildSectionsFromCodex`, one caller, `processParse`) and written to the parse-generation sections shard; assembly, repair, retry adoption, the phone's decode and rebuild, the ADI projection, and the archive all reuse that id. Repair selects failed sections by id and republishes the same array with new inventories. The only event that mints new section ids is a new parse, which also regroups lines (F-NEW-RH), so no scheme survives it. The real gaps were two: section verdicts and the ADI projection addressed sections by array position (ordinal) instead of the uuid that already existed, with no endpoint check in the write route; and table ids were wrong (parse-side embeds the phone's record id, a cross-package identity inside a package-scoped object; extract-side is a bare counter that recurs in every package).
 

@@ -42,7 +42,7 @@ When handling two states of the same data (legacy + current, pre-fix + post-fix)
 
 ### 6. PHI token UIDs are deterministic infrastructure
 
-`phi_token_uid` is **minted by the Worker; the phone only reads it.** The ingest job serves it on each PHI atom; `POST /v1/phi/mint` mints it for loose facts (Apple Health facts, registry names). The phone never derives a token. **One placeholder grammar everywhere: `{{PHI:<phi_type>:<uid>}}`** (`PHIPlaceholder`), with the exact `phi_type` the core carries: never folded into a token type, never case-changed, no `{{PHI:DATE:dateN}}`. The AI never proposes a uid. `PHITokenVault` is a device-global reverse cache, not authoritative. Derivation and the mint: `recordhealth-api/docs/WORKER_ARCHITECTURE.md` § PHI tokens (OR-18) — the one derivation, the ingest mint, the shared store, the mint endpoint, the ADI mark.
+`phi_token_uid` is **minted by the Worker; the phone only reads it.** The ingest job serves it on each PHI atom; `POST /v1/phi/mint` mints it for loose facts (Apple Health facts, registry names). The phone never derives a token. **One placeholder grammar everywhere: `{{PHI:<phi_type>:<uid>}}`** (`PHIPlaceholder`), with the exact `phi_type` the core carries: never folded into a token type, never case-changed, no `{{PHI:DATE:dateN}}`. The AI never proposes a uid. `PHITokenVault` is a device-global reverse cache, not authoritative. Derivation and the mint: `recordhealth-api/docs/WORKER_ARCHITECTURE.md` § PHI tokens — the one derivation, the ingest mint, the shared store, the mint endpoint, the ADI mark.
 
 ### 7. Append-only patterns where they fit
 

@@ -70,7 +70,7 @@ indexer_version       : string      provenance of the tier that minted this inte
 
 **Device persistence:** `Documents/records/{recordId}.interactions.enc`, unchanged from v1. **Server persistence:** unchanged from v1 (§A.3 table below, extended with the registry-section row).
 
-### A.1a Registry Section (new in v2)
+### A.1a Registry Section
 
 A registry — an encounter list, a problem list, a medications table — is a first-class structural concept, not a specialization of "table" or "narrative." It is identified once per document (§B.1, §B.2) and its rows are the source of both the Tier 1 interaction index and complaint-layer seeding (§C.2b).
 
@@ -204,7 +204,7 @@ When no `encounterList` registry is detected, the whole document defaults to **o
 
 **Split proposal.** The same Bedrock call class as §B.2 (or a variant prompt — implementation shape) may propose that the one-off document actually contains more than one touchpoint (e.g., a combined lab+imaging PDF with no summarizing registry). **This proposal is Layer 3 territory and requires the keystone confirmation** — see §0's supersession note for why: nothing on the page asserts the split the way a registry row does, so it is model inference indistinguishable in kind from event-grouping. It reuses §C.3/§C.4's machinery verbatim (schema, 0.7 floor, one-per-session throttle) applied to a splitter's proposal instead of a clusterer's. Until confirmed, the document renders as the ungated default: one interaction, whole-document span, `origin = tier3WholeDocument`. On confirmation, the members promote to `origin = tier3SplitProposal` with page-range-derived spans.
 
-### B.4 Salvaged signals and hazards (from v1 §B.1–B.2, still true)
+### B.4 Salvaged signals and hazards
 
 v1's date-clustering signal table and hazards remain accurate observations about the artifact; they no longer run as a universal primary pass, but they are exactly the material Tier 2's attachment judgment and Tier 3's fallback splitter need.
 
@@ -236,7 +236,7 @@ Server-side, inside `IngestDO.assemble()`, same class as `buildSectionsFromCodex
 3. **Tier 3** (salvaged deterministic splitter, §B.3) runs iff Tier 1 found no registry — produces the one-off default and, on confirmation, the split.
 4. **§E's per-interaction `runRecordSummary`** runs last, over whichever interactions ended up body-documented (Tier 1+2's attached interactions, or Tier 3's document/split spans).
 
-### B.6 Detector miss → flag-and-repass (ruled Q9, 2026-07-26)
+### B.6 Detector miss → flag-and-repass
 
 Supersedes v2's open-question-9 recommendation (log for pattern-tuning and simply proceed) — the ruling keeps the proceed half and adds a bounded repair loop:
 
@@ -263,13 +263,13 @@ Supersedes v2's open-question-9 recommendation (log for pattern-tuning and simpl
 | Coherence verification + question phrasing (events, and Tier 3 splits) | one Bedrock call via the **tokenized path** | ruled in F-NEW-MF scope; chat-class Layer 3 call |
 | Confirmation UI | device, root-attached modal FIFO host | system-initiated modal per the coexistence rule |
 
-### C.2 Device-side candidate clustering (deterministic) — unchanged from v1
+### C.2 Device-side candidate clustering (deterministic)
 
 Runs after ingest completes and Layer 2 rebuilds. Groups interactions by affinity (date proximity, shared providers, shared facility, record-category kinship); emits candidate clusters with a cohesion score; sub-floor or single-member clusters are dropped before Bedrock ever sees them. Not repeated in full here — see v1's reasoning (git history), unchanged.
 
 **One addition in v2:** Tier 1 index-only interactions participate in this clustering on equal footing with body-documented ones. Their date/provider/department fields are printed facts, arguably a cleaner affinity signal than anything derived, since there's no extraction step between them and the source.
 
-### C.2b Registry-seeded complaint candidates (new in v2)
+### C.2b Registry-seeded complaint candidates
 
 A second, independent source of Event candidates, alongside §C.2's affinity clustering — grounded directly in the document's own diagnosis and problem registries rather than derived from interaction metadata.
 
@@ -291,15 +291,15 @@ Unchanged in shape from v1, extended with the seed-source tag from §C.2b:
 
 The model verifies the candidate makes clinical sense as one course of care and phrases the question; for `registryDiagnosis`/`registryProblemList` seeds, `proposed_title` arrives pre-filled and the model's job narrows to coherence-check + question phrasing only. It may not add or remove members in either case — a response proposing membership edits is `coherent: false` (fail-closed), unchanged from v1.
 
-### C.4 Question UX and thresholds — ruled
+### C.4 Question UX and thresholds
 
 Phrasing, actions (Group/No/Not now), the 0.7 confidence floor, the one-question-per-session throttle, and the tombstone semantics are unchanged from v1 and now **ruled (Q2, 2026-07-26)** for everything the floor governs: event/complaint grouping and Tier 3 split proposals (§B.3). The 0.7 value is an explicit starting dial, expected to tune against real use — not a derived constant. Phrasing may differ by `seed_source` — a registry-seeded question can cite the source directly ("Your visit-diagnoses list shows 'Internal derangement of left shoulder' on three dates — group these?") rather than describing derived affinity — but this is copy, not a mechanism change.
 
-### C.5 Failure posture — unchanged from v1, now shared with §B.2/§B.3
+### C.5 Failure posture — shared with §B.2/§B.3
 
 Bedrock failure or malformed JSON: discard, retry at next natural trigger. Never a visible error. This posture is now shared by three call sites (event coherence, Tier 2 attachment, Tier 3 split proposal) rather than one.
 
-### C.6 Membership granularity (ruled 2026-07-26, the Q4 addendum)
+### C.6 Membership granularity
 
 Complaint membership edges exist at **every granularity** — document, interaction, section, and individual atom (§A.2's `target_kind`). A complaint's citation list can therefore reference a single lab value inside a panel whose panel-level membership belongs elsewhere — the owner's example: one lipid line speaking to a blood-pressure complaint out of a general-screening panel. Confirmation doctrine is unchanged by granularity: whatever the level, a membership edge is a Layer 3 proposal until keystone-confirmed, and §G's citation chain resolves each edge at its own level (an atom-level edge cites that atom's source region directly).
 
@@ -334,7 +334,7 @@ This is complementary to, not duplicative of, the existing metering-gate work (a
 
 ---
 
-## F. VisitContext (F-NEW-MH ruling)
+## F. VisitContext
 
 Unchanged from v1 in full — **Ruling: DELETE.** Nothing in the registry-first amendment touches this; the reasoning (VisitContext superseded as a signal, cohabitation with `record_type`, its one real concept surviving as Event) is orthogonal to how interactions get indexed. Timing unchanged: Phase 1's opening cleanup commit.
 
@@ -344,15 +344,15 @@ Unchanged from v1 in full — **Ruling: DELETE.** Nothing in the registry-first 
 
 The Event detail page. Deterministic rendering — **no AI call in the render path.** §G.1–G.3 are unchanged from v1 in doctrine and mechanism, with one dereference-chain update and one new subsection.
 
-### G.1 Data consumed (from §A) — dereference chain updated
+### G.1 Data consumed (from §A) — dereference chain
 
 `Event → members[] → Interaction (anchor_date, record_type/printed_type, provider_atom_ids, facility_atom_id, summary_bullets) → Layer 2 atoms via attached_section_ids membership (registryIndex origin, §A.1) or page containment (tier3 origins) → Layer 1 → source`. For index-only interactions, the chain terminates one hop earlier: `Interaction → RegistryEntry.source_region → source` — no atom hop, because the fact *is* the printed row, not an extraction from it. Membership edges finer than interaction-granular (§C.6, ruled 2026-07-26) enter the same chain at their own level — a section-level edge starts at the section, an atom-level edge at the atom, each citing its own source region directly. Every rendered fragment is still one dereference chain from a tappable source region, by every path.
 
-### G.2–G.3 The rendering contract, placement — unchanged from v1
+### G.2–G.3 The rendering contract, placement
 
 Connective-grammar-free templates, visible gap markers, no cross-record synthesis, pure Layer 3 view logic with no new persistence. Not repeated here.
 
-### G.4 Synthesis rendering target (owner vision, 2026-07-25 — design, not implementation)
+### G.4 Synthesis rendering target (owner vision; design, not implementation)
 
 The target shape, stated by the owner: **top-level complaint/diagnosis → stitched-fact summary → enumerated list of every supporting record → citations that deep-link into the source document with the cited region highlighted.**
 
@@ -371,11 +371,11 @@ Both are scoped as Phase 3 additions (§H) once the Event detail page exists to 
 
 ## H. Migration and phasing
 
-### H.1 Existing device records when this ships — unchanged from v1
+### H.1 Existing device records when this ships
 
 Sacred rule 3, no migration code. No sidecar ⇒ one implicit interaction (now specifically `origin = tier3WholeDocument`, for terminology consistency with v2's field). Per-interaction splitting/registry-indexing for old multi-encounter records: reingest only. `EventStore` starts empty everywhere; first keystone questions fire from the retroactive pass on first post-ship launch. Wipe gates extend to `registrySections.enc` alongside the existing `interactions.enc` and `events.enc`.
 
-### H.2 Phased sprints — the v1 ship line stands through v3: **ships at Phases 1–3, unchanged.** What each phase contains changes; the shipping boundary does not.
+### H.2 Phased sprints — the ship line: **ships at Phases 1–3.** What each phase contains changes; the shipping boundary does not.
 
 **Phase 1 — Indexing (api repo, no UI).** Grown from v1's single-mechanism Phase 1 into three tiers; **split ruled (Q10, 2026-07-26): 1a/1b stands, detector on probation:**
 
