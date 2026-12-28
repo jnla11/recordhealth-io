@@ -452,6 +452,8 @@ These aren't ADI phases but are in the shared backlog. Surface here so the ADI p
 
 ### 8.1 ADI console move to user JWT
 
+Work items: AUTH-2.
+
 Migrate the ADI console from the legacy `ADI_ADMIN_KEY` bearer to user JWT. Unblocks GT-1.6c and GT-2e v3 production prompt registrations (per the original session handoff). Removes a static credential from production.
 
 Can land any time between Phase 2 and Phase 3. Its own handoff doc already exists in the session handoff series.
@@ -469,6 +471,8 @@ From the original session handoff:
 None of this affects ADI training media. Separate track, needs to land before TestFlight/App Store submission.
 
 ### 8.3 Null-byte investigation
+
+Work items: DATA-1.
 
 Low priority today. Promotes if Phase 1.4 bbox-edit debugging surfaces null-byte correlation with specific document features, or if the regex tuning in Phase 5 Track A reveals null-byte patterns in false positives.
 

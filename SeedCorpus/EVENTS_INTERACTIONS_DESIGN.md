@@ -301,6 +301,8 @@ Bedrock failure or malformed JSON: discard, retry at next natural trigger. Never
 
 ### C.6 Membership granularity
 
+Rulings: ruled 2026-07-26.
+
 Complaint membership edges exist at **every granularity** — document, interaction, section, and individual atom (§A.2's `target_kind`). A complaint's citation list can therefore reference a single lab value inside a panel whose panel-level membership belongs elsewhere — the owner's example: one lipid line speaking to a blood-pressure complaint out of a general-screening panel. Confirmation doctrine is unchanged by granularity: whatever the level, a membership edge is a Layer 3 proposal until keystone-confirmed, and §G's citation chain resolves each edge at its own level (an atom-level edge cites that atom's source region directly).
 
 ---
@@ -335,6 +337,8 @@ This is complementary to, not duplicative of, the existing metering-gate work (a
 ---
 
 ## F. VisitContext
+
+Work items: F-NEW-MH.
 
 Unchanged from v1 in full — **Ruling: DELETE.** Nothing in the registry-first amendment touches this; the reasoning (VisitContext superseded as a signal, cohabitation with `record_type`, its one real concept surviving as Event) is orthogonal to how interactions get indexed. Timing unchanged: Phase 1's opening cleanup commit.
 

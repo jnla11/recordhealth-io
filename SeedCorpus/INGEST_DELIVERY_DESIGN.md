@@ -185,6 +185,8 @@ Dependencies: P1 ∥ P0; P2 → P3 → P4; P5 gates only the L7 retention arm; P
 
 ## 9A. Amendment (owner rulings)
 
+Rulings: 2026-08-11 (owner rulings).
+
 **Terminology ruling:** going forward, anything visible to the user (what §3's table and §9 call a "visible" push) is a **UI banner**; the silent, no-UI path (`content-available`, silent push) is a **background update**. Both terms supersede "visible/silent push" wherever they appear above.
 
 1. **No UI banners in v1.** Every UI-banner-producing mechanism designed above is DEAD for v1: the nudge ladder (§4 leg 1's alarm ladder, and ruling §9.1's T₁/spacing/N numbers), the `failed_final` push (§9.3), the permission-prompt placement question (§9.4 — moot, nothing prompts for a UI banner in v1), and the push copy (§9.12 — moot, no copy ships). §3's event table's "Visible" rows are dead for v1; §7's "not in this design" list should be read as if UI-banner rows never fire.

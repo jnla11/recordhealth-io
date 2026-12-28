@@ -63,6 +63,8 @@ Behind them: GR-69 (checks live on screen, the normalized value shown beside the
 
 ## 2. What exists today (the date audit)
 
+Rulings: GR-77.
+
 *Re-audited 2026-10-18; see ADI_GRADING_DESIGN.md §10 step 7a audit record for what changed.*
 
 Read from the code to describe it, not to design around it. Named by file, never by line.
@@ -83,6 +85,8 @@ Read from the code to describe it, not to design around it. Named by file, never
 
 ## 3. The normalized form
 
+Rulings: GR-90.
+
 The normalized date is a string in one of these shapes, and its length is its precision:
 
 - `2024`
@@ -98,6 +102,8 @@ Nothing is padded. A text that names a month and a year produces `2024-03` and n
 **The phone's value type (GR-96).** A Swift `Date` cannot hold a partial date without inventing the rest, so the phone's `.dateAtom(role:date:)` payload takes a value that carries exactly the components the normalized string names (year, optional month, optional day, optional time, optional offset), with an ordering over it. Sorting: lexical order of the normalized string sorts dates of one shape correctly, and a partial sorts before every fuller form of the same span (`2024` before `2024-03` before `2024-03-01`); across shapes the comparison is at the coarser precision, and an instant with an offset is compared as a day in its own offset. A longitudinal view places a partial at the start of its span and draws it as a span, never as a day. Matching (dedup, the walker's date edges) compares at the coarser precision as well. The record-level `serviceDate` and `reportDate` on `RecordV2` are out of scope here until the owner says otherwise; they are system-held dates today. *Annotated 2026-10-18: duplicate removal never merges dates printed at different places (GR-334), so the "Matching (dedup, ...)" sentence does not apply across places. The last sentence, that record dates are out of scope, is superseded by GR-337: they hold the normalized form.*
 
 ## 4. Reading text
+
+Rulings: GR-87.
 
 A date fact's text is read whole: trimmed, ordinals stripped, month names read in any case, and the whole must be one date or one date-time. The reader recognizes:
 
@@ -138,6 +144,8 @@ How the rules reach the console: the one shared rule file is served by the Worke
 
 ## 6. The vendor's date and ours
 
+Rulings: GR-85.
+
 There is no comparison between the vendor's date and ours, and no amber box for a disagreement (GR-92).
 
 **What the import keeps.** The vendor's value goes on the fact as its own field (GR-104 names it), exactly as the vendor returned it, alongside the text the pointer resolves to. Nothing is discarded, and nothing reads it to decide anything about the fact: not the fact's state, not its normalized date, not the lock.
@@ -153,6 +161,8 @@ There is no comparison between the vendor's date and ours, and no amber box for 
 **Dedup.** `src/ingest-dedup.mjs` merges a narrative date with an extract date on the same calendar day. Under this design it compares normalized dates at the coarser precision (§3) instead of its own reading of the text. That is dedup's matching and has nothing to do with the vendor's value. *Annotated 2026-10-18: duplicate removal never merges dates printed at different places (GR-334); the same date text printed elsewhere is its own atom.*
 
 ## 7. Display
+
+Rulings: GR-91.
 
 A date that arrived as text is shown as its text, exactly as written, wherever the fact is shown: the console's list row and panel, the phone's tap-to-source, any view that shows the fact itself. The normalized date is shown beside it where the reviewer is checking it (GR-69) and is what every derived view sorts and plots by (GR-87).
 

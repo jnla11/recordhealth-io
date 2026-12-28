@@ -470,6 +470,8 @@ Curation stays SQL-only (owner ruling, 2026-08-21): the one-tap promote-from-mis
 
 ### 11.3 The topology seam — Cloudflare KV
 
+Rulings: ruled: Cloudflare KV (owner, 2026-08-21).
+
 `vocabulary_terms` lives in the ADI group; the ingest DO binds only the user-flow group; the snapshot must live where all consumers reach. Ruled home: **Cloudflare KV** — versioned immutable blobs are its natural shape, cheap global reads, one new binding. Rejected alternatives, for the record: a snapshot table in the user-flow databases (all-Neon, but adds a cross-group write to the promotion loop) and an R2 object per version (same platform as ingest park, heavier read).
 
 ### 11.4 Consumers and what each retires
@@ -654,6 +656,8 @@ Each piece moves one set into the dictionary and deletes its copies in the same 
 ROADMAP F-items: none remain. `F-NEW-WZ`, `F-NEW-XB`, `F-NEW-XC`, `F-NEW-QS` and `F-NEW-YC` shipped with P1 (2026-10-05) and are dropped. Resolved and dropped: `F-NEW-WT` and `F-NEW-WY` (D1, C1, 2026-10-02); `F-NEW-WU`, `F-NEW-WV`, `F-NEW-XK`, `F-NEW-XL`, `F-NEW-XS` and `F-NEW-XT` (2026-10-03); `F-NEW-XJ` (by OR-80), `F-NEW-WW`, `F-NEW-XA`, `F-NEW-XH`, `F-NEW-XI`, `F-NEW-XU`, `F-NEW-XV` and `F-NEW-WX` (2026-10-05; `F-NEW-XI`'s remaining scope is in `F-NEW-XY`). `F-NEW-XW` (piece g) follows VENDOR_ABSTRACTION_DESIGN.md V2. The ingest fidelity series that takes coverage, LlamaExtract's missing fields and the routing redesign is ROADMAP `F-NEW-XX` to `F-NEW-XZ`.
 
 ### 12.11 Reliability splits
+
+Rulings: OR-30.
 
 [v8.21: OR-87, OR-88, OR-90.]
 

@@ -161,6 +161,8 @@ The walker's log write is decided by DIFF and nothing else: an identical triple 
 
 ## 4. Asserted and inferred
 
+Rulings: RL-4; RL-5.
+
 **Asserted** entries come from an author with standing: the pipeline deterministically (a row under its header), the walker deterministically (a date next to a result), a reviewer through the console, or the user confirming a keystone question. They have no confidence field; they are true until superseded.
 
 **Inferred** entries come from the inference engine, a derived layer on the phone that reads atoms, codes, dates, and asserted relationships, and proposes relationships the pipeline could not see because the evidence spans documents. Each carries `confidence`, non-empty `evidence`, and `inferred_by`. Consumers read `status`: a summary, a query, an export, or a keystone prompt uses an inferred entry only as its kind's `consumer_policy` allows, and shows it as inferred when it shows it at all.
@@ -184,6 +186,8 @@ Author values and what they may do: `pipeline` asserts package-home kinds determ
 ---
 
 ## 6. People and roles
+
+Rulings: RL-6.
 
 Three layers. The name atom, PHI, in the package with its token. A person entity at patient level, with the names it has been seen under as aliases, the same raw-observed-strings-with-keys-re-derived pattern `PatientProfile.confirmedAliases` uses; the patient is the first person. Role relationships: `has_role` from a person to a document or interaction, the role carried on the entry (`patient`, `treating_provider`, `ordering_provider`, `performing_technician`, `interpreting_provider`, `facility`), roles per document because one doctor orders on Tuesday and treats on Thursday.
 
@@ -237,6 +241,8 @@ Longitudinal queries are walks over the index filtered on any entry field: kind,
 
 ## 9. FHIR mapping
 
+Rulings: RL-8.
+
 Each registry row carries `fhir: { element, direction }`. `same` means the FHIR reference sits on the source (dates on the Observation). `inverse` means FHIR lists members on the container (`hasMember`, `section.entry`), so export gathers every entry of that kind by target and writes the list on the target's resource; import walks the list and writes one entry per member. `flatten` means FHIR has no relationship at all (Address is an embedded datatype): export folds the parts into the anchor's datatype; import splits them back into atoms plus entries. `null` means no FHIR counterpart; the kind stays internal.
 
 Export carries asserted entries only unless a kind's `consumer_policy` allows labeled inferred entries, and no FHIR profile has a slot for "inferred," so in practice inferred never exports. Relationships are the small part of a FHIR export; atom kinds already map one-to-one to resource types (DATA_MODEL §3.4), and payloads to `Observation.value`, `kt_coding` to `CodeableConcept`, sections to `Composition`, and people to `Patient` and `Practitioner` are each their own audit. This doc makes the relationship part a table lookup and nothing more.
@@ -244,6 +250,8 @@ Export carries asserted entries only unless a kind's `consumer_policy` allows la
 ---
 
 ## 10. Stable identity
+
+Rulings: RL-7.
 
 **What the R1b audit found.** Section ids are minted once per parse (`buildSectionsFromCodex`, one caller, `processParse`) and written to the parse-generation sections shard; assembly, repair, retry adoption, the phone's decode and rebuild, the ADI projection, and the archive all reuse that id. Repair selects failed sections by id and republishes the same array with new inventories. The only event that mints new section ids is a new parse, which also regroups lines (F-NEW-RH), so no scheme survives it. The real gaps were two: section verdicts and the ADI projection addressed sections by array position (ordinal) instead of the uuid that already existed, with no endpoint check in the write route; and table ids were wrong (parse-side embeds the phone's record id, a cross-package identity inside a package-scoped object; extract-side is a bare counter that recurs in every package).
 

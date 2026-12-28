@@ -1286,6 +1286,8 @@ The reviewer's "Withdraw" on their own creation is gone: the X is the delete for
 
 ## 3. Delete: no reasons for now
 
+Rulings: GR-18.
+
 The GR-13 "Are you sure you want to delete?" dialog is Cancel and Delete only. No reason list is shown or collected; `grading_vocabularies.delete_reasons`, every code in it (`not_in_document`, `not_a_fact`, `duplicate`, `fragment`, `no_fitting_kind`, `not_related`, `other`), and the `fp_*` taxonomy (`F-NEW-TC`) are removed from the design entirely, not just deferred. Older `fp_*` entries fold as `rejected`. *GR-230, GR-273 (2026-10-14): a section's delete dialog also says what moves and which checkmarks the delete clears, for example "Clears the checkmark on Discharge"; it collects no reason.* *GR-277 (2026-10-14): a page receiving the facts or sub-sections is not named among the cleared checkmarks: a page carries none.*
 
 A delete is visible after the fact, not silent: the object sits in the Deleted group with a Restore control (GR-49). *Superseded by GR-576 (2026-11-21): for facts and links; a deleted section leaves the Deleted group and is back only by Undo.*
@@ -1300,6 +1302,8 @@ These are progress counts. They are not scores and nothing derives a score from 
 
 ## 5. Derived error classes
 
+Rulings: GR-27.
+
 Retired: counting the reviewer's log entries as a score was inverted. Scoring is truth-versus-candidate: the corrected package is the ground truth (PACKAGE_DESIGN §7), and the bakeoff scorer (VENDOR_ABSTRACTION_DESIGN §4.1) compares any candidate package against it; GR-6 retires with this section. The review console shows reviewer progress (vetted N of M, entries since lock, lock state), never scores; the lock stores progress, not scores. Scorer spec pass owed in VENDOR_ABSTRACTION_DESIGN §4.1 (ROADMAP F-NEW-TT).
 
 The owner's own statement of the model, verbatim:
@@ -1313,6 +1317,8 @@ And on the axes:
 So: one record per matched or unmatched instance, carrying every known dimension; any slice is a count over those records; no instance may cite a design list to refuse an axis.
 
 ## 6. The lock and the stored corrected package
+
+Rulings: GR-16.
 
 **6.0 Per save, and at lock (GR-39).** Two things happen at two different moments and neither replaces the other. Every save appends one entry, bumps the amendment version and the package checksum: that is the save's whole visible effect, and it is what the re-read paints (GR-10). The totality step is the lock: the full rebuild from original plus log, stored once, under its own checksum (§6.1, §6.2). Re-affirmed after review 2026-09-18: a per-save version bump is not a per-save rebuild.
 

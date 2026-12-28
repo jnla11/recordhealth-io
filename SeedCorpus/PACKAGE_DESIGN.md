@@ -169,6 +169,8 @@ The original value is never copied into the amendment; `target` points at it by 
 
 ## 4. ADI storage: shape (b), a package row under the document row
 
+Rulings: R12.
+
 From the ADI package-storage audit (2026-08-27). The existing structure is kept; the package is added inside it; the atom, section, and region rows become projections.
 
 - `review_documents` stays the per-file parent: one row per source (file_hash unique), the PDF in R2 under `documents/{patient}/{record}.pdf`, uploaded_by, status.
@@ -195,6 +197,8 @@ From the ADI package-storage audit (2026-08-27). The existing structure is kept;
 ---
 
 ## 5. The schema layer
+
+Rulings: R6.
 
 The dictionary grows a second snapshot: the entity schema.
 
@@ -223,6 +227,8 @@ The standing rules still bind: the stored core is never rewritten; every per-rec
 ---
 
 ## 6. Gradeable units
+
+Rulings: R8.
 
 Derived from the schema, not hand-maintained in the console:
 
