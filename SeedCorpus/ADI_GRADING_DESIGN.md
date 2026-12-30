@@ -1,7 +1,7 @@
 # ADI Grading Design
 
 Status: design
-Last verified: 2026-12-23
+Last verified: 2026-12-30
 Version: 2
 Role: The reviewer grading surface.
 
@@ -155,7 +155,7 @@ Owns the reviewer grading surface. v1.2 §1 and §10 stand unrestated; v1.2 §4 
 
 **Owner ruling (2026-09-26, after GR-106), closing the one conflict `DATE_RULES_DESIGN.md` §11 had open for the owner. Recorded in the owner's register, next free number.**
 
-- GR-107. Storing `date_normalized`, `date_vendor` and `date_vendor_normalized` on the core atom (GR-104) does not break sacred rule 8 (`RecordHealth_App/CLAUDE.md`: a storage atom never holds an AI-restated value), since none of the three is used as the fact's text. The normalized date is a fixed-rule derivation of the printed text, and the vendor's value is its graded answer, kept as scoring signal and read by nothing for the date. `DATE_RULES_DESIGN.md` §8 stands as written; its §11 holds no open conflict now.
+- GR-107. Storing `date_normalized`, `date_vendor` and `date_vendor_normalized` on the core atom (GR-104) does not break sacred rule 8 (`../CLAUDE.md`, the outer folder's rule file: a storage atom never holds an AI-restated value), since none of the three is used as the fact's text. The normalized date is a fixed-rule derivation of the printed text, and the vendor's value is its graded answer, kept as scoring signal and read by nothing for the date. `DATE_RULES_DESIGN.md` §8 stands as written; its §11 holds no open conflict now.
 
 **Owner rulings (2026-09-28), closing the twelve OPEN items of §10 step 7's build plan. Recorded in the owner's register, next free numbers.**
 

@@ -1,7 +1,7 @@
 # Relationship Design
 
 Status: design
-Last verified: 2026-12-04
+Last verified: 2026-12-30
 Version: 2
 Role: The relationship model: how a relationship between two things is recorded, declared, authored, inferred, graded, indexed and exported.
 
@@ -177,7 +177,7 @@ Rulings: RL-4; RL-5.
 
 ## 5. Authors and the sacred rule
 
-Sacred rule 8 ("AI never proposes edges") is restated for both repos' CLAUDE.md as:
+Sacred rule 8 ("AI never proposes edges") is restated in `../CLAUDE.md` (the outer folder's rule file) as:
 
 > Relationships are entries in the relationship list, declared in the registry, never fields on an entity. AI never asserts a relationship. It may infer one with confidence and evidence; no consumer treats an inferred relationship as fact; a person's confirmation is what makes it asserted. `RELATIONSHIP_DESIGN.md` owns the model; point, do not restate.
 

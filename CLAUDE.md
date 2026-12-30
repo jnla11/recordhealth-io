@@ -92,3 +92,21 @@ Push is a fixed step after every verified deploy and at every sprint close, neve
 ### 13. SQL
 
 Claude Code MAY run read-only Neon queries (SELECT only) directly, for diagnostics and audits. Schema migrations run only through `recordhealth-api/scripts/apply-migration.mjs`, executed by Claude Code on the owner's explicit instruction in the session, staging before production where both exist (`seed` and `kt` have production only). An authorization never carries forward to a later session or to a database it was not given for. Claude Code MUST NEVER run any other write against Neon: no INSERT, UPDATE, DELETE or DDL through throwaway code, the browser editor, or any path other than the runner.
+
+## Docs in this folder
+
+- `SeedCorpus/ADI_GRADING_DESIGN.md` — the reviewer grading surface
+- `SeedCorpus/DATE_RULES_DESIGN.md` — the date rules: how a date is read from text, normalized and displayed, how the vendor's date is kept beside ours, where the one rule set lives, and what the date role requires
+- `SeedCorpus/EVENTS_INTERACTIONS_DESIGN.md` — events and interactions: how a document is split into interactions, how events are proposed, and how the user confirms them
+- `SeedCorpus/INGEST_DELIVERY_DESIGN.md` — how ingest results reach the phone: the architecture, the invariants and the phase boundaries
+- `SeedCorpus/INGEST_LIVENESS_DESIGN.md` — what the server does with an ingest job: liveness, retries, holds, spend and observability
+- `SeedCorpus/INGEST_VOCABULARY_DESIGN.md` — what the app does with a server-supplied string it has never seen, and the server-owned vocabulary dictionary
+- `SeedCorpus/LAYER2_LIVENESS_DESIGN.md` — the liveness of the phone's derived layers and the phone-to-server error channel
+- `SeedCorpus/PACKAGE_DESIGN.md` — the document package, the full container of everything the pipeline makes from one ingest of one document
+- `SeedCorpus/PHASE_ROADMAP.md` — a sketch of ADI Phases 2 to 6 and later, enough to plan against and not enough to implement against
+- `SeedCorpus/PLUMBING_FIX.md` — an inventory of known debt in how source regions, OCR blocks and atom spans flow between iOS, the Worker and the ADI console
+- `SeedCorpus/PROMPT_ID_REGISTRY.md` — the authoritative registry of every system prompt in Record Health
+- `SeedCorpus/RELATIONSHIP_DESIGN.md` — the relationship model: how a relationship between two things is recorded, declared, authored, inferred, graded, indexed and exported
+- `SeedCorpus/TRAINING_MEDIA_DESIGN.md` — what the ADI must capture to produce training media for prompt re-engineering, iOS regex tuning and custom LLM fine-tuning
+- `SeedCorpus/VENDOR_ABSTRACTION_DESIGN.md` — swappable parse vendors and AI providers, and the bakeoff harness that compares them
+- `REACT_MIGRATION_SCOPE.md` — an exploratory scoping note on moving the phone app from Swift to one shared codebase for iPhone, Android, web and desktop; nothing in it is decided

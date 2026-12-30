@@ -1,7 +1,7 @@
 # ADI Phase Roadmap, Phase 2 Onward
 
 Status: design
-Last verified: 2026-04-22
+Last verified: 2026-12-30
 Version: 1
 Role: A sketch of ADI Phases 2 to 6 and later, enough to plan against and not enough to implement against.
 
@@ -515,12 +515,12 @@ Versions are cheap. Locking the plan isn't.
 
 ## 11. References
 
-- `SeedCorpus/TRAINING_MEDIA_DESIGN.md` v0.2 — authoritative for training media schema and the three improvement tracks
-- `SeedCorpus/archive/PHASE_1_DESIGN_2026-12-28.md` — authoritative for Phase 1 detailed spec
-- `RecordHealth_App/docs/DATABASE_LAYOUT.md` — DB topology reference
-- `SeedCorpus/archive/GRADING_TOOL_DESIGN_2026-12-28.md` — historical ADI console design decisions
-- `SeedCorpus/archive/CLINICAL_SHAPE_DESIGN_2026-12-28.md` — canonical_codes, attestation model, entity kind definitions
-- `SeedCorpus/archive/SERVER_INFRASTRUCTURE_2026-12-28.md` — Worker + Neon + R2 infrastructure reference
+- `TRAINING_MEDIA_DESIGN.md` v0.2 — authoritative for training media schema and the three improvement tracks
+- `archive/PHASE_1_DESIGN_2026-12-28.md` (historical) — Phase 1 detailed spec
+- `../RecordHealth_App/docs/DATABASE_LAYOUT.md` — DB topology reference
+- `archive/GRADING_TOOL_DESIGN_2026-12-28.md` (historical) — ADI console design decisions
+- `archive/CLINICAL_SHAPE_DESIGN_2026-12-28.md` (historical) — canonical_codes, attestation model, entity kind definitions
+- `archive/SERVER_INFRASTRUCTURE_2026-12-28.md` (historical) — Worker + Neon + R2 infrastructure reference
 
 ---
 
