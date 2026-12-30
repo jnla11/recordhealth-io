@@ -95,6 +95,8 @@ Initial registry (v1). Kinds the pipeline emits today, registered as they are; k
 
 **The three date kinds are PACKAGE-home and `cardinality: many` (R3-1 and audit ruling 42, ruled 2026-09-07).** A walker date row joins two atom ids inside ONE document, and RL-3 already says where such a fact lives; `authoring: ["walker"]` is a third authoring role, and it does not make those kinds reviewer-authorable (the ADI's filter reads `reviewer`). `many` because a result with two collection dates on the page produces two rows: the walker writes every row it finds and the phone resolves on READ by `priority` then same-page proximity. Resolving at write time was a silent drop of a real observation.
 
+### The registered kinds
+
 Regenerated 2026-12-08 from the registry (recordhealth-api src/result-schema.mjs, SCHEMA_VERSION 72).
 
 | kind | source → target | card. | home | emitted_by | authoring | inferable | fhir | display | priority | note |
@@ -133,6 +135,8 @@ Regenerated 2026-12-08 from the registry (recordhealth-api src/result-schema.mjs
 *Annotated 2026-11-06: GR-449 adds three kinds (sample, method, fasting); GR-450 and GR-451 rule that a condition or date printed once over a table is linked once to the table and reaches each row through the chain, a row's own entry winning. This changes the per-result date rows of R3-1 and ruling 42; the phone rework is ROADMAP F-NEW-ACQ. ADI_GRADING_DESIGN.md owns the rulings. Shipped 2026-11-07 on the server (api 1c8ca4f, aec9ee6): the three rows above; the resolver with row-over-table precedence is in grading rules; ADI_GRADING_DESIGN.md GR-458 adds the endpoint refusal.*
 
 `inferable`, `confirm_at`, `consumer_policy`, and `adi_visible` per kind are proposed values pending the inference sprint's own design; the columns are ruled, the numbers are not. The published registry carries a `proposed` marker on those columns so no reader takes a proposed number as final (R2 ruling I-10).
+
+### Unregistered kinds, the entry shape and registry discipline
 
 **Not registered (R2 ruling I-1, 2026-09-05):** `SectionRef`'s five sub-kinds (requester, basedOn, performer, subject, encounter). The live Worker emits none; the only producer is a dead Section Pass v3 prompt; no consumer reads them; the phone type retires at R3. Registering kinds for a shape that is itself being retired is scaffolding. When a real emitter of section references exists, its kinds register then, under their own design.
 

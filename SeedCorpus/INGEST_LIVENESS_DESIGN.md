@@ -237,6 +237,8 @@ Who moves a failed job back, by failure class:
 
 **Dispatch-time (Site A) amendment (owner ruling 2026-07-31, shipped in rung 3b):** the table's mover/mechanism rows govern post-claim/mid-flight failures only. At dispatch, ALL classes hold rather than auto-retry — vendor_billing / spend_cap / vendor_fault / our_timeout → ERROR hold; vendor_auth → ADMINISTRATIVE hold (a revoked credential cannot self-heal). Code-level detail: `../recordhealth-api/docs/INGEST_ARCHITECTURE.md` § The hold model + the failed-state split (liveness rung 3b). **[Superseded for every class outside the three exceptions: 2026-10-23 amendment below, and its second set point 1.]**
 
+### The timeout and vendor retry ladder
+
 > **Amendment (owner ruling, 2026-10-23) — a slow vendor must never stop a job: the timeout/vendor retry ladder.** Prompted by a staging incident. A LlamaCloud slow patch of a few minutes made an upload and a result download each exceed their 30s step budget. The upload timeout at dispatch parked as a Site A hold (the amendment directly above); holds take no retry schedule; the released job's result fetch then timed out twice within 58s, tripped the job-level signature stop (bound 2, below), and landed in an ERROR hold whose only releasers (version change, owner) were never built. The document has been dead since. The owner rules this a design failure. Six points:
 >
 > 1. **One ladder, at dispatch and mid-flight alike.** Timeouts and vendor failures retry on one schedule: 15s, 30s, 1m, 3m, 10m, 15m, 30m, 1h, 2h, 4h, 8h, 12h — twelve rungs, roughly 28 hours end to end. This applies to every hold or failure caused by a timeout or a vendor problem, wherever it occurs.
@@ -267,6 +269,8 @@ Who moves a failed job back, by failure class:
 >
 > **Owner ruling 2026-10-23 (same day):** all fourteen recommendations above are accepted as written. Each question is marked ruled in place; the recommendations are now the design for timeout/vendor causes. In particular: ladder rungs draw no epoch (1); a rung polls or adopts the captured vendor job id before any new submit, so the ~2 billed-submit cap and the credit ceiling stand (2, 3); the ladder classes are our_timeout, vendor_fault, unknown_crash — billing/auth stay with the breaker, and breaker parks are released by the probe alone (4, 5); the phone sees `state: "running"` with the "processing delayed, no action needed" meaning plus `retry_at` (6); a user retry poke dispatches the next rung at once without resetting the ladder position (7); the 15-minute admission cooldown stays for a phone resubmit of the same bytes (8); every rung restarts § A. Document retention's 5-day window (9); the ladder-exhausted hold is ADMINISTRATIVE (10); ../recordhealth-api/docs/INGEST_ARCHITECTURE.md's no-schedule rule and `MAX_AUTO_RETRIES = 4` are amended in the implementing commit, backstop raised to the ladder length for ladder classes (11); the error feed is an `error_events` row at every stop and every duplicate fold (12); back-filled jobs run the artifact check first and adopt a captured vendor job id whose result still exists even when our bytes are gone (13); a `/dispatch` POST timeout rides the ladder, a throw or non-JSON body does not (14). No question remains open. **[Second set, same day, next block: answer 10 and point 4's exhaustion clause superseded; 4 stands; 6, 7/8 and 13 refined; the ladder's scope widened.]**
 
+### Ladder scope, exceptions and spend stops
+
 > **Owner rulings 2026-10-23 (second set) — scope, no exhaustion stop, the phone, the retry tap, the paid-request limit, back-fill.** Issued the same day as the fourteen-question ruling above, after it. Where this block and anything above disagree, this block governs; the superseded items above carry a pointer here. Eight points:
 >
 > 1. **Scope of the ladder.** EVERY failure rides the ladder, whatever the cause — `coordinator_loss` and any other automatic-retry class included — with exactly three exceptions that keep their own rules: (a) `document_fault` (the vendor says the document itself is unreadable); (b) the paid-request limit (point 5); (c) `vendor_billing` and `vendor_auth`, which stay with the vendor breaker (answer 4 stands). This widens answer 4's class list (`our_timeout`, `vendor_fault`, `unknown_crash`) to every class outside the three exceptions; the § B. Failed is no longer terminal-dead table's first row and the Site A amendment are superseded for every class the ladder now carries. **[Narrowed 2026-10-23 (third set), point 3: a failure the classifier attributes to our own code is a fourth exception.]**
@@ -294,6 +298,8 @@ Who moves a failed job back, by failure class:
 > 4. **The per-document LlamaCloud credit ceiling** (§ 2. Retry and spend policy: pages × rate × submit cap × safety factor) is treated exactly like the paid-request limit (second set, point 5): first collect any finished paid result; otherwise stop on an ADMINISTRATIVE hold, alert the owner, and continue only on the owner's explicit OK from the console (which resets the epoch count, existing rule). This rules the question the second set left open ("Contradictions requiring owner ruling" and the note on § B2. The hold model — two kinds, both loud's `spend_cap` row). For this ceiling it supersedes the 2026-07-31 ERROR-kind placement of `spend_cap`; the Bedrock placeholder ceiling, which only observes until F-NEW-MX (§ 2. Retry and spend policy), is untouched. **[2026-10-24 second set: the ceiling sums on the paid-request counter's found-jobs basis (point 4); the owner OK writes one allowance row (point 5); `spend_cap` leaves `COOLDOWN_CLASSES` (point 10).]** **[2026-10-24 fourth set, point 2: while held, the phone shows the "We're on it" held copy.]** **[2026-10-25, point 3: in parallel mode an extract refused at dispatch by this gate holds the job, as in chain mode.]**
 >
 > Companion changes: § B2. The hold model — two kinds, both loud's placement table (the ladder row's exceptions and clock; the signature-stop row's population and releaser; the paid-request-limit row's collect-first mechanism; the `spend_cap` row split into the LlamaCloud credit ceiling and the Bedrock placeholder), pointers at the second set's points 1 and 5 and its named consequence, at § B. Failed is no longer terminal-dead's table, at § B2. The hold model — two kinds, both loud's and § B3. The hold releaser's 2026-10-23 amendments and at § A. Document retention's lifecycle-rule paragraph; "Contradictions requiring owner ruling" and "Open rulings" updated. Nothing in this block rewrites prior prose.
+
+### Vendor re-sends, lookups and result verification
 
 > **Owner rulings 2026-10-24 — the vendor's re-send behavior, the lookup before any re-send, what the paid-request counter counts, unlabeled failures, alerts on the ladder, the dead backstops.** Issued the day after the three 2026-10-23 sets above. Where this block and anything above disagree, this block governs; the superseded or refined items above carry a pointer here. Six points, then one list of what stands ruled and still to build:
 >
@@ -344,6 +350,8 @@ Who moves a failed job back, by failure class:
 >
 > Companion changes: pointers at the second set 2026-10-23's points 5 and 6, at the third set 2026-10-23's points 2 and 4, and at the 2026-10-24 second set's points 6 and 7. Nothing in this block rewrites prior prose.
 
+### Our own faults, the storage cap and job records
+
 > **Owner rulings 2026-10-25 — the `our_fault` delay, adopt-only at the storage cap, the extract spend gate in parallel mode.** Issued the day after the four 2026-10-24 blocks above. Where this block and anything above disagree, this block governs; the refined items above carry a pointer here. Three points:
 >
 > 1. **The `our_fault` automatic re-entry delay is 15 seconds** — one re-entry (the 2026-10-24 second set, point 1). Closes Open rulings item 9.
@@ -385,6 +393,8 @@ Who moves a failed job back, by failure class:
 > 7. **The extract version is pinned to a date, never "latest";** changing it is a deliberate config change with an `EXTRACT_CONFIG_VERSION` bump. The extract twin of the 2026-10-24 second set's point 9 (the parse reader version).
 >
 > Companion changes: pointers at the 2026-10-25 (third set) points 3 and 5; "Contradictions requiring owner ruling" and "Open rulings" updated (item 10 closed). Nothing in this block rewrites prior prose.
+
+### Held repair lines, Needs Attention and real vendor cost
 
 > **Owner rulings 2026-10-26 — a repair crash from our own code holds the repair line.** Issued the day after the four 2026-10-25 blocks above. Where this block and anything above disagree, this block governs; the refined items above carry a pointer here. Seven points:
 >
@@ -430,6 +440,8 @@ Who moves a failed job back, by failure class:
 >
 > Companion changes: pointers at the 2026-10-26 (second set) points B and C; "Contradictions requiring owner ruling" updated. Nothing in this block rewrites prior prose.
 
+
+### The stopping model and its three bounds
 
 **The stopping model — one model, three orthogonal bounds, every stop loud (rulings 3 and 4).** The ceiling is **4**, and it is not a flat counter; the three bounds measure different things and every one of them terminates in a hold a human sees, never a silent countdown to death:
 
