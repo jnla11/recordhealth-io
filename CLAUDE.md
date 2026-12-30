@@ -30,7 +30,7 @@ Treat all data as wipeable. No migration code, no rollback safety nets, no schem
 
 This rule covers on-device data only. Server schema migrations, run through the Worker's migration runner, are a separate matter (rule 13).
 
-*Annotated 2026-11-03 (owner ruling): the one planned wipe and re-ingest is the last; after it no update may wipe or strip user data, and every change rebuilds from stored originals or ships a step that converts the old data. See `RecordHealth_App/docs/ROADMAP.md`, the ordered path's wipe step.*
+*Annotated 2026-11-03 (owner ruling): the one planned wipe and re-ingest is the last; after it no update may wipe or strip user data, and every change rebuilds from stored originals or ships a step that converts the old data. See `RecordHealth_App/docs/ROADMAP.md` § Current series and its goals, the ordered path's wipe step.*
 
 ### 4. Audit-before-architecting
 
@@ -51,11 +51,11 @@ When handling two states of the same data (legacy + current, pre-fix + post-fix)
 **Named carve-outs:**
 
 1. `clearPHI` (on both stores) — touches classification flags about a span (`isPhi`, `phiType`, `phiTokenUid`), never the span's value. Idempotent.
-2. `SegmentedFactStore.replaceAtoms(forSourceDocument:with:)` — a re-emission over a document that already has atoms would compound rather than replace, so it replaces in one write, after the build succeeded. Scoped to one source document; its caller is in `RecordHealth_App/docs/ARCHITECTURE.md` §3.1. Widening it beyond one document (patient-wide or global) is NOT covered and needs its own ruling.
+2. `SegmentedFactStore.replaceAtoms(forSourceDocument:with:)` — a re-emission over a document that already has atoms would compound rather than replace, so it replaces in one write, after the build succeeded. Scoped to one source document; its caller is in `RecordHealth_App/docs/ARCHITECTURE.md` § 3.1 Layer 1 — Storage. Widening it beyond one document (patient-wide or global) is NOT covered and needs its own ruling.
 
 ### 8. Storage and Interpretation are separate layers
 
-Three layers, each with its own provenance and update rules (`RecordHealth_App/docs/ARCHITECTURE.md` §2 and §3):
+Three layers, each with its own provenance and update rules (`RecordHealth_App/docs/ARCHITECTURE.md` § 2. Three-Layer Architecture and `RecordHealth_App/docs/ARCHITECTURE.md` § 3. Layer Definitions):
 
 - **Layer 1 — Storage.** `SegmentedFact` / `FHIRSourcedFact` hold source references only; the value is dereferenced from source at read time. AI output may name a span (`kind`, `is_phi`, `phi_type`), never reproduce its text. Append-only, encrypted at rest.
 - **Layer 2 — ContextLayer.** `ContextAtom`, built deterministically on-device by `ContextLayerBuilder` from Layer 1 with no AI calls; regenerable; one-hop provenance (`upstreamId`, `upstreamKind`, `originalSourceRef`).
@@ -69,7 +69,7 @@ Three layers, each with its own provenance and update rules (`RecordHealth_App/d
 4. Failure of interpretation never corrupts storage.
 5. Reviewer corrections are storage-layer corrections by default. Reviewer adjusts spans, labels, or links. Reviewer never restates values.
 
-**Why:** `RecordHealth_App/docs/archive/FAIL_PROVENANCE_RESTATEMENT.md`.
+**Why:** `RecordHealth_App/docs/archive/FAIL_PROVENANCE_RESTATEMENT.md` (historical).
 
 ### 9. Questions are doc-verifiable queries
 
@@ -87,7 +87,7 @@ Push is a fixed step after every verified deploy and at every sprint close, neve
 
 ### 12. Relationships
 
-**Relationships are entries in the relationship list, declared in the registry, never fields on an entity. AI never asserts a relationship. It may infer one with confidence and evidence; no consumer treats an inferred relationship as fact; a person's confirmation is what makes it asserted. `RELATIONSHIP_DESIGN.md` owns the model; point, do not restate.** (verbatim, `SeedCorpus/RELATIONSHIP_DESIGN.md` §5)
+**Relationships are entries in the relationship list, declared in the registry, never fields on an entity. AI never asserts a relationship. It may infer one with confidence and evidence; no consumer treats an inferred relationship as fact; a person's confirmation is what makes it asserted. `SeedCorpus/RELATIONSHIP_DESIGN.md` owns the model; point, do not restate.** (verbatim, `SeedCorpus/RELATIONSHIP_DESIGN.md` § 5. Authors and the sacred rule)
 
 ### 13. SQL
 

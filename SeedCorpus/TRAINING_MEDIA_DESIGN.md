@@ -1,7 +1,7 @@
 # Training Media Design
 
 Status: design
-Last verified: 2026-04-21
+Last verified: 2026-12-30
 Version: 1
 Role: What the ADI must capture to produce training media for prompt re-engineering, iOS regex tuning and custom LLM fine-tuning.
 
@@ -18,7 +18,7 @@ The ADI's entire purpose is to produce optimized training media that compares gr
 **Groundtruth** is the answer — "this document contains atom X at location Y with code Z."
 
 **Training media** is the answer *plus* the delta *plus* the reasoning. Specifically:
-- The pipeline's original output (Layer 1, pre-grading) — captured *per layer* of the pipeline, see §3
+- The pipeline's original output (Layer 1, pre-grading) — captured *per layer* of the pipeline, see § 3. Target architecture and what training media is for
 - The locked corrected answer (Layer 3, post-grading)
 - The delta between them (the *learning signal*)
 - The reviewer's reasoning, where captured
@@ -64,15 +64,15 @@ The target ingest architecture is a three-stage pipeline, two stages of which ar
 
 ### 3.2 The three improvement tracks training media must support
 
-Training media captured in the ADI feeds three concurrent improvement workflows. Schema decisions in §6 are made to support all three first-class, not to optimize one at the expense of the others.
+Training media captured in the ADI feeds three concurrent improvement workflows. Schema decisions in § 6. Proposed training media schema are made to support all three first-class, not to optimize one at the expense of the others.
 
 **Track A — iOS regex layer tuning.** The regex layer is currently emitting near-noise. Reviewer corrections that would have been catchable by a better regex rule are signal for this track. Cheapest to iterate; no model retraining required; shipped via app updates.
 
 **Track B — BioMistral prompt engineering.** Standalone improvement path: distill reviewer corrections into prompt updates, register a new `pass2_extraction@vN+1`, A/B against current. No GPU time required. Fastest iteration cycle of the three.
 
-**Track C — BioMistral fine-tuning.** LoRA fine-tune (or full-param if scaled) on the AWS BAA instance. Highest ceiling, slowest iteration. Same training media schema feeds it via per-atom token-classification or instruction-tuning conversion (§10).
+**Track C — BioMistral fine-tuning.** LoRA fine-tune (or full-param if scaled) on the AWS BAA instance. Highest ceiling, slowest iteration. Same training media schema feeds it via per-atom token-classification or instruction-tuning conversion (§ 10. Feeding training media to downstream training pipelines).
 
-Same captured training media, three exports, three improvement loops. The bake-off Jason mentioned earlier is not just "BioMistral fine-tune vs. prompt eng" — it's all three tracks running in parallel, with PPS (§9) telling us which track is producing the biggest gains per unit reviewer-hour invested.
+Same captured training media, three exports, three improvement loops. The bake-off Jason mentioned earlier is not just "BioMistral fine-tune vs. prompt eng" — it's all three tracks running in parallel, with PPS (§ 9. Promotion gate metric proposal) telling us which track is producing the biggest gains per unit reviewer-hour invested.
 
 ## 4. How the field does this in 2026
 
@@ -332,7 +332,7 @@ The reviewer is not asked to code every atom, write every rationale, or annotate
 
 ## 8. Annotation guidelines as training media
 
-Per §4.2 and §4.3, annotation guidelines — the written definitions and edge-case rules for each entity kind — measurably improve both human annotation consistency and LLM few-shot/fine-tuning performance when embedded in prompts.
+Per § 4.2 Instruction tuning — the dominant fine-tuning shape for LLMs and § 4.3 Negative examples are not optional, annotation guidelines — the written definitions and edge-case rules for each entity kind — measurably improve both human annotation consistency and LLM few-shot/fine-tuning performance when embedded in prompts.
 
 Record Health doesn't have a written annotation guidelines document today. What's implicit in the Pass 2 prompt is an informal definition; what's implicit in Jason's head is more nuanced. **Producing `ANNOTATION_GUIDELINES.md` is itself a training media deliverable** and should be a Phase 0.5 sprint before heavy reviewer work begins.
 
@@ -368,7 +368,7 @@ Computed over the held-out evaluation subset of training media (say, 20% split).
 
 **Minimum corpus size to apply the gate:** 200 locked documents (held out: 40). Below that, sample variance dominates and the gate is noise.
 
-**Per-track attribution:** PPS is computed on the BioMistral output, but the *cause* of a PPS bump is attributed to whichever track's change preceded it. If a Track A regex change ships and PPS holds steady, the regex change is neutral. If a Track B prompt update ships and PPS jumps, prompt eng is winning. Standard A/B discipline; the per-layer pipeline_snapshot in §6 makes this attribution clean.
+**Per-track attribution:** PPS is computed on the BioMistral output, but the *cause* of a PPS bump is attributed to whichever track's change preceded it. If a Track A regex change ships and PPS holds steady, the regex change is neutral. If a Track B prompt update ships and PPS jumps, prompt eng is winning. Standard A/B discipline; the per-layer pipeline_snapshot in § 6. Proposed training media schema makes this attribution clean.
 
 ## 10. Feeding training media to downstream training pipelines
 
@@ -420,7 +420,7 @@ For instruction-tuning instead of token-classification, use:
 }
 ```
 
-Note the instruction includes regex output as context — matching the production architecture from §3.1.
+Note the instruction includes regex output as context — matching the production architecture from § 3.1 The pipeline being trained.
 
 ### 10.4 Optional later: layout-aware fine-tune
 
@@ -433,13 +433,13 @@ Concrete list of schema and pipeline changes implied by the above. This is the P
 1. **Add `char_offset_start` / `char_offset_end`** columns to `source_regions` (or equivalent; design during Phase 1 audit). Backfill from OCR text reconstruction where possible.
 2. **Capture `ios_regex_output` per document.** New JSONB column on `review_documents`, populated by `DocumentTransitService` at submit time. Includes `regex_version` for stamping.
 3. **Add `rationale` column** to `grading_submissions` (table dropped) atom entries and PHI verdicts. Nullable.
-4. **Add `negative_space` table or JSONB column** to `grading_submissions` (table dropped). Shape per §6. Highest leverage of any schema change.
+4. **Add `negative_space` table or JSONB column** to `grading_submissions` (table dropped). Shape per § 6. Proposed training media schema. Highest leverage of any schema change.
 5. **Add `bbox_edit_history` column** to `source_regions` or `grading_submissions` (table dropped). Populated by Phase 3 UI.
 6. **Add `guidelines_version` column** to `grading_sessions`. Default to v0.1 once guidelines doc exists.
 7. **Add `patient_context_confirmed` JSONB column** to `grading_sessions`. Populated by Phase 4 UI.
-8. **Add `sequence_index` column** to `data_atoms`. Preserves linear document order. Needed for sequence-aware training and for the §9 sequence accuracy metric.
+8. **Add `sequence_index` column** to `data_atoms`. Preserves linear document order. Needed for sequence-aware training and for the § 9. Promotion gate metric proposal sequence accuracy metric.
 9. **Write `ANNOTATION_GUIDELINES.md` v0.1.** Phase 0.5 sprint — before heavy reviewer use.
-10. **Spec the training media export endpoint.** `GET /v1/admin/training-media/export?from=YYYY-MM-DD&track=A|B|C` — produces the schema in §6 from joined data. Track filter slices the export to what each improvement loop needs.
+10. **Spec the training media export endpoint.** `GET /v1/admin/training-media/export?from=YYYY-MM-DD&track=A|B|C` — produces the schema in § 6. Proposed training media schema from joined data. Track filter slices the export to what each improvement loop needs.
 
 ## 12. Open questions
 
@@ -461,11 +461,11 @@ Phases the rest of the ADI arc maps to, given this design:
 - **Phase 2** — AI ontology + code-level grading integration inside drill-down. Wire `/v1/admin/lookup` (2026-10-06: unused, kept for canonical codes, F-NEW-XM). Persist code verdicts.
 - **Phase 3** — Bounding-box edit (cancel/modify/add) with state history capture.
 - **Phase 4** — Patient profile tab + cold-start frequency detection. Populate `patient_context_confirmed`.
-- **Phase 5** — Negative-space annotation mode + reason capture. The UI surface for §6's `negative_space` array.
+- **Phase 5** — Negative-space annotation mode + reason capture. The UI surface for § 6. Proposed training media schema's `negative_space` array.
 - **Phase 6** — Training media export endpoint with track filtering. End-to-end smoke test: ingest → grade → lock → export → (round-trip through one of the three improvement tracks).
 - **Phase 7+** (future, not committed) — Cross-model parallel inference and disagreement-routing UI. BioMistral runs alongside Bedrock during the transition; ADI surfaces disagreement-heavy documents as high-priority for grading. Both a training-throughput multiplier and (eventually) a Bedrock-drift metric.
 
-Phase 6 is also where promotion gate (§9) becomes live — first measurable pipeline version bump happens when Phase 6's export feeds a Track A regex revision, a Track B prompt update, or a Track C BioMistral fine-tune.
+Phase 6 is also where promotion gate (§ 9. Promotion gate metric proposal) becomes live — first measurable pipeline version bump happens when Phase 6's export feeds a Track A regex revision, a Track B prompt update, or a Track C BioMistral fine-tune.
 
 ## 14. References
 

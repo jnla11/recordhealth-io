@@ -1,6 +1,6 @@
 # Record Health: React Migration Scope
 Status: exploratory. Nothing in this doc is decided. No owner rulings exist on this topic.
-Last verified: 2026-11-12
+Last verified: 2026-12-30
 
 > Captures a big-picture scoping conversation on 2026-11-12 about moving the phone app from Swift to a shared codebase that could feed iPhone, Android, web, desktop and an intranet version. Written so the topic can be picked up later. Chat project copy only; not filed in any repo.
 
@@ -96,9 +96,9 @@ Sum is at most about 12,500 lines before removing overlap. Also counted as Apple
 It can go piece by piece with the iPhone app working throughout. The date rules file is the precedent: shared JavaScript that the Swift app loads and runs.
 
 - **Logic first:** move one logic module at a time into shared code the Swift app calls, then delete the Swift version. Screens and platform pieces move last.
-- **Good first candidates:** patient name and birth-date matching, retry timing and import decision rules, the parsers that build lab values, medications and vitals. These are described in `ARCHITECTURE.md` as pure decision logic with their own tests.
+- **Good first candidates:** patient name and birth-date matching, retry timing and import decision rules, the parsers that build lab values, medications and vitals. These are described in `RecordHealth_App/docs/ARCHITECTURE.md` as pure decision logic with their own tests.
 - **Does not move in modules:** encrypted storage, locked-phone handling, the platform pieces.
-- **Must respect the no-cohabitation principle** (`ARCHITECTURE.md` section 1): each Swift module is deleted when its shared twin lands. No running both as a safety net.
+- **Must respect the no-cohabitation principle** (`RecordHealth_App/docs/ARCHITECTURE.md` § 1. Architectural Principles): each Swift module is deleted when its shared twin lands. No running both as a safety net.
 - **Costs:** connector plumbing that is thrown away at the end; two languages to debug during the transition; tangled files such as the import pipeline must be pulled apart before they can move.
 
 ---
@@ -133,7 +133,7 @@ Costs: the native core is built per platform; display, search and sort by name g
 - Outside packages need an inventory, vetting, scanning and pinned versions.
 - Over-the-air updates need a written release process.
 - An intranet version run by an organization puts records on their systems, but enterprise buyers will ask for the owner's SOC 2 first.
-- Selling to clinics or health systems would likely make the company a business associate under HIPAA. `ARCHITECTURE.md` states it is not a covered entity today.
+- Selling to clinics or health systems would likely make the company a business associate under HIPAA. `RecordHealth_App/docs/ARCHITECTURE.md` states it is not a covered entity today.
 - A one-person company must show substitute controls for change review and access. Neither route changes that.
 
 ---
@@ -172,4 +172,4 @@ Proposed order: decisions 2 and 3 first, because they carry the privacy and comp
 
 - React Native 0.86 release notes (latest stable as of June 2026): https://reactnative.dev/blog/2026/06/11/react-native-0.86
 - The State of React Native in 2026: https://ditto.com/blog/the-state-of-react-native-in-2026
-- `ARCHITECTURE.md` (Last verified 2026-11-10) for all statements about the current app.
+- `RecordHealth_App/docs/ARCHITECTURE.md` (Last verified 2026-11-10) for all statements about the current app.
