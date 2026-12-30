@@ -59,7 +59,7 @@ Also lands the AI-assisted kind suggestion deferred from Phase 1 — a narrow cl
 
 - AI-suggested codes have `attestation: ai_suggested` until a reviewer touches them. Only codes with `attestation: reviewer_assessed`, `source_document`, or `fhir_import` count as ground truth for F1 (per archive/CLINICAL_SHAPE_DESIGN_2026-12-28 §7.3).
 - Append-only amendments: a reviewer correction creates a new code entry with `supersedes_id`, never overwrites. Original AI suggestion preserved permanently.
-- No PATCH to `data_atoms.canonical_codes` from Phase 2. All code verdicts flow through `grading_submissions`, preserving L1↔L3 delta for training.
+- No PATCH to `data_atoms.canonical_codes` from Phase 2. All code verdicts flow through the package's amendment log (`grading_submissions` is dropped), preserving L1↔L3 delta for training.
 
 ### 3.5 Dependencies
 
@@ -142,8 +142,9 @@ Scope includes:
 - Read-only drill-down into the prior grading state (atoms,
   verdicts, corrections, rationale, bbox edits)
 - Ability to create an amendment — a new grading submission
-  that supersedes the prior one. Since `grading_submissions`
-  is append-only, amendments are new rows with a reference
+  that supersedes the prior one. `grading_submissions` is
+  dropped; the package's amendment log, which replaced it,
+  is append-only, so amendments are new rows with a reference
   back to the superseded submission.
 - UI to distinguish "original submission" from "amended by
   reviewer" state at the document level
@@ -165,7 +166,8 @@ Architectural questions to resolve in detail design:
 Why Phase 2: not required for initial grading throughput;
 surfaces once reviewers have grading history worth
 re-examining. Touches document list UI, drill-down state,
-grading_submissions semantics, and training media export
+grading submission semantics (the `grading_submissions` table is
+dropped), and training media export
 filter logic. Meaningful scope.
 
 Context for this addition (2026-04-22): Surfaced during
@@ -276,7 +278,7 @@ This directly attacks Jason's observed failure mode where the pipeline treats se
 - Labels from a closed vocabulary: `form_field_header`, `section_title`, `template_boilerplate`, `decorative`, `redacted`, `legal_notice`, `footer`, `other` — closed list keeps training signal crisp; `other` as escape hatch
 - `was_extracted_as` attribution: reviewer specifies which layer(s) produced the false positive — ios_regex, biomistral, both
 - Optional rationale, one line
-- Persistence: `negative_space` JSONB on `grading_submissions` (per TRAINING_MEDIA_DESIGN §11 item 4)
+- Persistence: `negative_space` JSONB, planned for `grading_submissions`, which is dropped (per TRAINING_MEDIA_DESIGN §11 item 4)
 - Locked-document mode: read-only display of prior negative-space annotations
 - Overlay rendering: negative-space regions render on PDF overlay with a visually distinct stroke (dashed gray or similar — must not be confused with atom rects or PHI rects)
 
@@ -288,7 +290,7 @@ This directly attacks Jason's observed failure mode where the pipeline treats se
 
 ### 5.4 Sacred rules
 
-- Negative-space annotations are first-class training signal, not verdict metadata. They live in their own JSONB array in `grading_submissions`, not as side effects of atom verdicts.
+- Negative-space annotations are first-class training signal, not verdict metadata. They live in their own JSONB array (planned for `grading_submissions`, which is dropped), not as side effects of atom verdicts.
 - Append-only per the established pattern. A reviewer amending a negative-space annotation creates a new one with `supersedes_id`.
 - Attribution is required: a negative-space annotation without `was_extracted_as` is incomplete and shouldn't enter the training export.
 

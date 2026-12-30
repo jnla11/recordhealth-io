@@ -135,11 +135,11 @@ What the ADI captures right now, per the GT-2 handoff audit:
 | Entity spans (kind + value) | `data_atoms` | ✓ |
 | Spatial provenance (bounding boxes) | `source_regions` | ✓ |
 | Entity ↔ region links | `atom_region_links` | ✓ |
-| PHI spatial provenance | `review_phi_detections` | ✓ |
-| Verdicts (confirm / correct / reject) | `grading_submissions.verdicts` | ✓ |
-| PHI verdicts | `grading_submissions.phi_verdicts` | ✓ |
-| Discoveries (missed atoms) | `grading_submissions.discoveries` | ✓ |
-| PHI discoveries | `grading_submissions.phi_discoveries` | ✓ |
+| PHI spatial provenance | `review_phi_detections` (table dropped) | ✓ |
+| Verdicts (confirm / correct / reject) | `grading_submissions.verdicts` (table dropped) | ✓ |
+| PHI verdicts | `grading_submissions.phi_verdicts` (table dropped) | ✓ |
+| Discoveries (missed atoms) | `grading_submissions.discoveries` (table dropped) | ✓ |
+| PHI discoveries | `grading_submissions.phi_discoveries` (table dropped) | ✓ |
 | Prompt version used for L1 | `prompt_versions` (via pipeline_version synthesis) | Partial |
 | Ontology traces (AI-led lookup) | `ontology_traces` | ✓ (backend, UI not wired) |
 
@@ -432,9 +432,9 @@ Concrete list of schema and pipeline changes implied by the above. This is the P
 
 1. **Add `char_offset_start` / `char_offset_end`** columns to `source_regions` (or equivalent; design during Phase 1 audit). Backfill from OCR text reconstruction where possible.
 2. **Capture `ios_regex_output` per document.** New JSONB column on `review_documents`, populated by `DocumentTransitService` at submit time. Includes `regex_version` for stamping.
-3. **Add `rationale` column** to `grading_submissions` atom entries and PHI verdicts. Nullable.
-4. **Add `negative_space` table or JSONB column** to `grading_submissions`. Shape per §6. Highest leverage of any schema change.
-5. **Add `bbox_edit_history` column** to `source_regions` or `grading_submissions`. Populated by Phase 3 UI.
+3. **Add `rationale` column** to `grading_submissions` (table dropped) atom entries and PHI verdicts. Nullable.
+4. **Add `negative_space` table or JSONB column** to `grading_submissions` (table dropped). Shape per §6. Highest leverage of any schema change.
+5. **Add `bbox_edit_history` column** to `source_regions` or `grading_submissions` (table dropped). Populated by Phase 3 UI.
 6. **Add `guidelines_version` column** to `grading_sessions`. Default to v0.1 once guidelines doc exists.
 7. **Add `patient_context_confirmed` JSONB column** to `grading_sessions`. Populated by Phase 4 UI.
 8. **Add `sequence_index` column** to `data_atoms`. Preserves linear document order. Needed for sequence-aware training and for the §9 sequence accuracy metric.

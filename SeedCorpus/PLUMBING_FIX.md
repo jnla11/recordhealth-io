@@ -111,7 +111,7 @@ Three distinct data concepts deserve three distinct storage locations:
 
 - `source_regions` (exists) → potentially renamed to `ocr_blocks` to reflect actual content
 - `atom_spans` (not built) — the junction table archive/CLINICAL_SHAPE_DESIGN_2026-12-28 §6 anticipated. Rows: `{id, atom_id, page, x, y, width, height, word_rects_jsonb, value_bounds_jsonb, char_offset_start, char_offset_end, sequence_within_atom}`. M:N to atoms.
-- `grading_submissions.bbox_edit_history` (exists) — already the right shape
+- `grading_submissions.bbox_edit_history` (dropped with its table) — was already the right shape
 
 ### 5.3 What atom-level source_region JSONB becomes
 

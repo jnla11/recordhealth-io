@@ -176,7 +176,7 @@ From the ADI package-storage audit (2026-08-27). The existing structure is kept;
 - `review_documents` stays the per-file parent: one row per source (file_hash unique), the PDF in R2 under `documents/{patient}/{record}.pdf`, uploaded_by, status.
 - `document_packages` (new child): one row per package, keyed by `package_id`, carrying the manifest columns (core_hash, source_hash, configuration JSONB, schema_version, vocabulary_version, job_id, environment, package_size_bytes, amendment_version), the core in R2 under the same key scheme (`documents/{patient}/{record}/{package_id}/core.json`, sealed with the R2 sha256 option the ingest park path already uses), the tokens layer (`phi_reverse_map` moves here from the document row: it is a per-package output), and the amendments log (JSONB, append-only by handler discipline plus a trigger).
 - `data_atoms`, `source_regions`, `atom_region_links`, `knowledge_gaps` gain `package_id` and project from the package. None of their `document_id` columns is a foreign key today, so this is a repoint, not a constraint migration. `grading_submissions` is dropped (OR-12): verdicts have one home, the package's amendment log; `ADI_GRADING_DESIGN.md` §4.
-- `review_phi_detections` is retired (no longer written, still read in three places; the reads move to the tokens layer).
+- `review_phi_detections` is dropped (nothing writes or reads it; the reads moved to the tokens layer).
 
 **Projection rules the schema must state, because the audit found them living on the phone or in hardcode:**
 
@@ -402,6 +402,6 @@ No failure-record format for the ADI (exhausted jobs produce no package; a futur
 
 ## 12. Side findings filed out of this design
 
-Filed at ROADMAP 2026-08-27: F-NEW-QF, F-NEW-QG, F-NEW-QD. To file at the next ROADMAP pass: `.parsed.enc` write-only on the phone; atom_class inferred from kind instead of read; `buildAtom`'s dead `fallbackProducedAt`; DATA_MODEL §7.6 credits CellWalker as producer; ADI upload route has no request-body cap; `grading/stats` counts submissions as documents; F-NEW-AF premise stale and two grading columns exist only on Neon with no migration file; `review_phi_detections` unwritten but read in three places; token identity reconciliation across devices (§8.5).
+Filed at ROADMAP 2026-08-27: F-NEW-QF, F-NEW-QG, F-NEW-QD. To file at the next ROADMAP pass: `.parsed.enc` write-only on the phone; atom_class inferred from kind instead of read; `buildAtom`'s dead `fallbackProducedAt`; DATA_MODEL §7.6 credits CellWalker as producer; ADI upload route has no request-body cap; `grading/stats` counts submissions as documents; F-NEW-AF premise stale and two grading columns exist only on Neon with no migration file; `review_phi_detections` is dropped; token identity reconciliation across devices (§8.5).
 
 Filed sprint 5: F-NEW-QT (nearby phone-to-phone archive transfer as a key-providing door); F-NEW-QU (remote link share as a key-providing door, blocked on an R2 BAA); F-NEW-QV (an archive import cannot file a record under a patient the archive does not name); F-NEW-QW (DEBUG import screen usability: mode labels, restore confirmation, report legibility).
