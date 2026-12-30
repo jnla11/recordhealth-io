@@ -238,6 +238,8 @@ Server-side, inside `IngestDO.assemble()`, same class as `buildSectionsFromCodex
 
 ### B.6 Detector miss → flag-and-repass
 
+Rulings: ruled Q9, 2026-07-26.
+
 Supersedes v2's open-question-9 recommendation (log for pattern-tuning and simply proceed) — the ruling keeps the proceed half and adds a bounded repair loop:
 
 - **The ingest completes as-is, never rewinds mid-flight.** If Tier 2's registry identification independently flags an `encounterList` that Tier 1's deterministic detector missed, this ingest's result stands — the ordering guarantee above is never broken retroactively, and Tier 2 still never mints interactions.

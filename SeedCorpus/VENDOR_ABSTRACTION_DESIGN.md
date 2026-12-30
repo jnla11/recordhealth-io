@@ -93,6 +93,8 @@ Phase events: `vendor` id needs a `PHASE_EVENT_COLUMNS` entry, an INSERT column,
 
 ### §4.1 amended (owner rulings; Fable spec pass)
 
+Rulings: owner rulings 2026-09-17.
+
 **Ground truth is the corrected package (PACKAGE_DESIGN §7; ADI_GRADING v1.4 §6, GR-16/17).** The resolver of v1.1 is retired: it folded grading_submissions and data_atoms, which the lock's rebuild replaces. Ground truth for a source document is the newest locked corrected core for its `source_hash`, identified by `corrected_core_hash` and `rebuild_version`. Every report binds to that pair; a re-lock is a new truth version and cross-version comparison is flagged (§4.3).
 
 **A candidate is any core with the same `source_hash`,** keyed by its manifest's configuration tuple: a re-ingest package, a bakeoff run's output, or the graded package's own original core (candidate zero, the incumbent baseline, free). Nobody scores the reviewer; the reviewer makes truth.
