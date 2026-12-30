@@ -5,7 +5,7 @@ Last verified: 2026-12-30
 Version: 2
 Role: The relationship model: how a relationship between two things is recorded, declared, authored, inferred, graded, indexed and exported.
 
-Owns the relationship model for Record Health: how a relationship between two things is recorded, declared, authored, inferred, graded, indexed, and exported. One home for the definition; every other doc points here and restates nothing. Supersedes the edge mechanics in `RecordHealth_App/docs/DATA_MODEL.md` §3.3.1 (AtomEdge becomes a display projection, §8), the relationships list in `PACKAGE_DESIGN.md` §6, the edge addressing sentence in `ADI_GRADING_DESIGN.md` §3, and the link-authoring proposal audited 2026-09-05 (F-NEW-RM). `EVENTS_INTERACTIONS_DESIGN.md` keeps the semantics of events and keystone confirmation; its membership edges register here (§3). Grounded in two inventories of 2026-09-05: Worker side (43 sites, 13 test pins, 7 doc statements, no two of which agreed on shape; recordhealth-api SESSION_LOG 2026-09-05) and phone side (R1a: 92 production lines across 11 files, 19 pinning tests, 24 doc statements of which 6 are stale, and eleven relationship shapes beside AtomEdge; RecordHealth_App SESSION_LOG 2026-09-05; the disposition of each shape is §8.1).
+Owns the relationship model for Record Health: how a relationship between two things is recorded, declared, authored, inferred, graded, indexed, and exported. One home for the definition; every other doc points here and restates nothing. Supersedes the edge mechanics in `../RecordHealth_App/docs/DATA_MODEL.md` §3.3.1 (AtomEdge becomes a display projection, §8), the relationships list in `PACKAGE_DESIGN.md` §6, the edge addressing sentence in `ADI_GRADING_DESIGN.md` §3, and the link-authoring proposal audited 2026-09-05 (F-NEW-RM). `EVENTS_INTERACTIONS_DESIGN.md` keeps the semantics of events and keystone confirmation; its membership edges register here (§3). Grounded in two inventories of 2026-09-05: Worker side (43 sites, 13 test pins, 7 doc statements, no two of which agreed on shape; recordhealth-api SESSION_LOG 2026-09-05) and phone side (R1a: 92 production lines across 11 files, 19 pinning tests, 24 doc statements of which 6 are stale, and eleven relationship shapes beside AtomEdge; RecordHealth_App SESSION_LOG 2026-09-05; the disposition of each shape is §8.1).
 
 **Owner rulings, fixed points (2026-09-05):**
 
@@ -121,7 +121,7 @@ Regenerated 2026-12-08 from the registry (recordhealth-api src/result-schema.mjs
 | signed_at | atom_narrative, atom_extract, atom_form_field, atom_reviewer → atom_narrative, atom_extract, atom_form_field, atom_reviewer | many | package | walker | walker | no | Composition.attester.time, same | date_of | 4 | Phone date edge: a result → its signed dateAtom (GR-335); last on a lab result's date ladder, after report (GR-428). (proposed: inferable, confirm_at, consumer_policy, adi_visible) |
 | observed_at | atom_narrative, atom_extract, atom_form_field, atom_reviewer → atom_narrative, atom_extract, atom_form_field, atom_reviewer | many | package | walker | walker | no | Observation.effectiveDateTime, same | date_of | 2 | Phone date edge: an observation → its observed dateAtom. (proposed: inferable, confirm_at, consumer_policy, adi_visible) |
 | same_clinical_event | atom_narrative, atom_extract, atom_form_field, atom_reviewer → atom_narrative, atom_extract, atom_form_field, atom_reviewer | many | patient | walker | user | yes | null | same_as | null | Phone, existing: two atoms belong to one clinical event. (proposed: confirm_at, consumer_policy, adi_visible) |
-| member_of_event | document, interaction, section, atom_narrative, atom_extract, atom_form_field, atom_reviewer → event | many | patient | null | user | yes | null | text | null | EVENTS_INTERACTIONS §A.2 EventMembership; granularity is the source entity. Confirmation is a keystone answer. (proposed: confirm_at, consumer_policy, adi_visible) |
+| member_of_event | document, interaction, section, atom_narrative, atom_extract, atom_form_field, atom_reviewer → event | many | patient | null | user | yes | null | text | null | EVENTS_INTERACTIONS_DESIGN.md §A.2 EventMembership; granularity is the source entity. Confirmation is a keystone answer. (proposed: confirm_at, consumer_policy, adi_visible) |
 | part_of_interaction | document → interaction | one | patient | null | user | yes | DocumentReference.context.encounter, same | text | null | The fragmented-report case (§4): a document belongs to a visit. (proposed: confirm_at, consumer_policy, adi_visible, fhir) |
 | continues | document → document | one | patient | null | user | yes | DocumentReference.relatesTo, same | text | null | A report that extends another; ALSO the join between a re-parse's package and the prior package (§10) — never an id match. (proposed: confirm_at, consumer_policy, adi_visible) |
 | has_role | person → document, interaction | many | patient | null | user | yes | PractitionerRole, same | text | null | §6: the role value rides the ENTRY (`role`: patient \| treating_provider \| ordering_provider \| performing_technician \| interpreting_provider \| facility), per document. adi_visible false is RULED (§6), not proposed. The FHIR element is per role (PractitionerRole / Observation.performer / ServiceRequest.requester) and resolved by the export table, not here. (proposed: confirm_at, consumer_policy, fhir) |
@@ -177,7 +177,7 @@ Rulings: RL-4; RL-5.
 
 ## 5. Authors and the sacred rule
 
-Sacred rule 8 ("AI never proposes edges") is restated in `../CLAUDE.md` (the outer folder's rule file) as:
+Sacred rule 12 ("AI never proposes edges") is restated in `../CLAUDE.md` (the outer folder's rule file) as:
 
 > Relationships are entries in the relationship list, declared in the registry, never fields on an entity. AI never asserts a relationship. It may infer one with confidence and evidence; no consumer treats an inferred relationship as fact; a person's confirmation is what makes it asserted. `RELATIONSHIP_DESIGN.md` owns the model; point, do not restate.
 
@@ -245,7 +245,7 @@ Rulings: RL-8.
 
 Each registry row carries `fhir: { element, direction }`. `same` means the FHIR reference sits on the source (dates on the Observation). `inverse` means FHIR lists members on the container (`hasMember`, `section.entry`), so export gathers every entry of that kind by target and writes the list on the target's resource; import walks the list and writes one entry per member. `flatten` means FHIR has no relationship at all (Address is an embedded datatype): export folds the parts into the anchor's datatype; import splits them back into atoms plus entries. `null` means no FHIR counterpart; the kind stays internal.
 
-Export carries asserted entries only unless a kind's `consumer_policy` allows labeled inferred entries, and no FHIR profile has a slot for "inferred," so in practice inferred never exports. Relationships are the small part of a FHIR export; atom kinds already map one-to-one to resource types (DATA_MODEL §3.4), and payloads to `Observation.value`, `kt_coding` to `CodeableConcept`, sections to `Composition`, and people to `Patient` and `Practitioner` are each their own audit. This doc makes the relationship part a table lookup and nothing more.
+Export carries asserted entries only unless a kind's `consumer_policy` allows labeled inferred entries, and no FHIR profile has a slot for "inferred," so in practice inferred never exports. Relationships are the small part of a FHIR export; atom kinds already map one-to-one to resource types (../RecordHealth_App/docs/DATA_MODEL.md §3.4), and payloads to `Observation.value`, `kt_coding` to `CodeableConcept`, sections to `Composition`, and people to `Patient` and `Practitioner` are each their own audit. This doc makes the relationship part a table lookup and nothing more.
 
 ---
 
@@ -261,13 +261,13 @@ Rulings: RL-7.
 
 **Rejected.** Content-derived hash: reorders the minting pass to buy recomputability that no reader uses, and breaks in the same case the uuid does. `package_id:ordinal`: gives one thing two identities, and a position is lost the moment a reader filters or reorders.
 
-**Ships in R2:** amendment-target derivation for sections changes from ordinal to id; table ids become uuids; `SCHEMA_VERSION` bump; the write route verifies a section or table endpoint against the core when a batch carries one; three stale comments (`result-schema.mjs` section declaration, `package-projection.mjs` projectSections, PACKAGE_DESIGN §4 "minted per rebuild") corrected; ADI_GRADING §3's section line changes to id.
+**Ships in R2:** amendment-target derivation for sections changes from ordinal to id; table ids become uuids; `SCHEMA_VERSION` bump; the write route verifies a section or table endpoint against the core when a batch carries one; three stale comments (`result-schema.mjs` section declaration, `package-projection.mjs` projectSections, PACKAGE_DESIGN.md §4 "minted per rebuild") corrected; ADI_GRADING_DESIGN.md §3's section line changes to id.
 
 ---
 
 ## 11. Drift discipline: what makes this canon
 
-- One doc owns the model (this one). `PACKAGE_DESIGN.md` §6, `ADI_GRADING_DESIGN.md` §3 and §5, `EVENTS_INTERACTIONS_DESIGN.md` §A.2, `DATA_MODEL.md` §3.3.1 and §7.13, `WORKER_ARCHITECTURE.md`, and `DATABASE_LAYOUT.md` point here and restate nothing. A second definition of a relationship anywhere is a bug to file, not a convention to reconcile.
+- One doc owns the model (this one). `PACKAGE_DESIGN.md` §6, `ADI_GRADING_DESIGN.md` §3 and §5, `EVENTS_INTERACTIONS_DESIGN.md` §A.2, `../RecordHealth_App/docs/DATA_MODEL.md` §3.3.1 and §7.13, `WORKER_ARCHITECTURE.md`, and `DATABASE_LAYOUT.md` point here and restate nothing. A second definition of a relationship anywhere is a bug to file, not a convention to reconcile.
 - The registry is the code's source and the doc's table. §2's table is regenerated from the declaration at every sprint close (a script, not a hand edit), so the doc and the code cannot disagree.
 - Every dependent is generated from or tested against the registry (§2 discipline). "Be careful" is not a mechanism; a failing test is.
 - Both CLAUDE.md files carry the §5 rule and a pointer. No architecture payload in CLAUDE.md.
@@ -278,7 +278,7 @@ Rulings: RL-7.
 
 ## 12. Effect on the sprint series
 
-Inserted before ADI console step 3 (PACKAGE_DESIGN §9 sprint 7 is paused at step 2, shipped `6800ede`):
+Inserted before ADI console step 3 (PACKAGE_DESIGN.md §9 sprint 7 is paused at step 2, shipped `6800ede`):
 
 | # | Repo | Ships | Close condition | Model |
 |---|---|---|---|---|
@@ -289,7 +289,7 @@ Inserted before ADI console step 3 (PACKAGE_DESIGN §9 sprint 7 is paused at ste
 | R4 | app | FHIR ingest writes relationship entries: `Observation.hasMember` → `belongs_to_panel`, `DiagnosticReport.result` → membership, `encounter` → `part_of_interaction`, `Composition.section.entry` → `member_of_section`; the scalar FHIR date branch in `bestDate` retires (RL-12) | A FHIR lab panel and a PDF lab panel of the same structure produce identical relationship entries by kind; one `bestDate` path | Opus 5 |
 | R5 | app | Care graph absorbed (RL-10): 16 kinds registered, edges become entries, `.graph.enc` retires, traversal reads the index; provider and org id lists become `has_role`, `affiliated_with`, `part_of_interaction` entries; `TreatmentTree` rebuilt as a traversal; display caches on `RecordV2` rebuilt from entries | Care graph screens identical before and after on a real patient; no second edge type in code (grep-pinned) | Opus 5, Fable reviews the kind registration first |
 
-Ordering: R1b then R2 in the api repo; R3, R4, R5 in the app repo in that order. PACKAGE_DESIGN §9 sprint 7 resumes at step 3 as soon as R2 ships (the console needs only the Worker side); R3 through R5 run beside the console steps and must land before sprint 9 (graded import folds reviewer relationship entries). Sprint 10's containment units are registry rows. The inference engine, person entities, and keystone wiring are their own designs and sprints after the package series; this doc fixes what they read and write.
+Ordering: R1b then R2 in the api repo; R3, R4, R5 in the app repo in that order. PACKAGE_DESIGN.md §9 sprint 7 resumes at step 3 as soon as R2 ships (the console needs only the Worker side); R3 through R5 run beside the console steps and must land before sprint 9 (graded import folds reviewer relationship entries). Sprint 10's containment units are registry rows. The inference engine, person entities, and keystone wiring are their own designs and sprints after the package series; this doc fixes what they read and write.
 
 ---
 

@@ -1,7 +1,7 @@
 # ADI Data Plumbing Inconsistencies
 
 Status: design
-Last verified: 2026-04-22
+Last verified: 2026-12-30
 Version: 1
 Role: An inventory of known debt in how source regions, OCR blocks and atom spans flow between iOS, the Worker and the ADI console.
 
@@ -44,7 +44,7 @@ This document captures the current state honestly so a future sprint can fix it 
 
 **Data shape:** structured. Per span: `{page, x, y, width, height, char_offset_start, char_offset_end}`. Multiple spans per atom when text spans multiple lines or regions.
 
-**Purpose today:** drives PDF overlay in the ADI console. When the reviewer clicks an atom, the console reads `atom.clinical_fields.source_region.spans[]` to draw the bbox. Also carries char offsets for future training-media export (TRAINING_MEDIA_DESIGN §6 + §10).
+**Purpose today:** drives PDF overlay in the ADI console. When the reviewer clicks an atom, the console reads `atom.clinical_fields.source_region.spans[]` to draw the bbox. Also carries char offsets for future training-media export (TRAINING_MEDIA_DESIGN.md §6 + §10).
 
 **Char offset population rate:** 100% of atoms that have source regions (7/7 on measured doc). Nil when the matcher fails to locate the atom text in OCR (13/20 on measured doc — these are pipeline-fragmented or AI-hallucinated atoms where no matching text exists).
 

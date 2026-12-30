@@ -79,7 +79,7 @@ Rough breakdown:
 
 ### 3.7 Training media implications
 
-After Phase 2, `codes_l1` and `codes_l3` in the TRAINING_MEDIA_DESIGN §6 schema carry real data for BioMistral training — not just the kind-and-span training signal. Per-track:
+After Phase 2, `codes_l1` and `codes_l3` in the TRAINING_MEDIA_DESIGN.md §6 schema carry real data for BioMistral training — not just the kind-and-span training signal. Per-track:
 
 - Track A: unchanged from Phase 1
 - Track B: prompt improvements can now include "here's how the reviewer disambiguated ICD-10 E10 vs E11"
@@ -206,7 +206,7 @@ failure modes.
 
 Surface the patient dimension in the ADI console. Today the console is a flat document list; every document is context-free. A reviewer grading document 47 for patient X has no way to know documents 18, 22, and 31 were also for patient X and contained related atoms.
 
-Also: populate the `patient_context` (age bucket, sex, known conditions) that TRAINING_MEDIA_DESIGN §6 specifies, using the cold-start rosetta pattern — frequency scan of first-ingested documents → candidate patient names → user confirmation → profile seeded.
+Also: populate the `patient_context` (age bucket, sex, known conditions) that TRAINING_MEDIA_DESIGN.md §6 specifies, using the cold-start rosetta pattern — frequency scan of first-ingested documents → candidate patient names → user confirmation → profile seeded.
 
 Two sides of the same pipe: reviewer-side (ADI console patient view) and ingest-side (iOS cold-start detection).
 
@@ -229,7 +229,7 @@ Two sides of the same pipe: reviewer-side (ADI console patient view) and ingest-
 **Worker side:**
 
 - `patient_profile` JSONB column on `review_documents` (or a separate `patients` table — design decision for Phase 3's detail spec)
-- `patient_context_confirmed` JSONB column on `grading_sessions` (per TRAINING_MEDIA_DESIGN §11 item 7)
+- `patient_context_confirmed` JSONB column on `grading_sessions` (per TRAINING_MEDIA_DESIGN.md §11 item 7)
 - Update GET /v1/admin/documents to include patient context
 
 ### 4.3 Out of scope
@@ -261,13 +261,13 @@ Two sides of the same pipe: reviewer-side (ADI console patient view) and ingest-
 
 ### 4.7 Training media implications
 
-Populates `patient_context` field in the TRAINING_MEDIA_DESIGN §6 schema. Becomes input to the BioMistral prompt ("patient is a 6-year-old female — interpret 'OM' accordingly"). Unlocks patient-context-aware prompt engineering (Track B) and fine-tuning (Track C).
+Populates `patient_context` field in the TRAINING_MEDIA_DESIGN.md §6 schema. Becomes input to the BioMistral prompt ("patient is a 6-year-old female — interpret 'OM' accordingly"). Unlocks patient-context-aware prompt engineering (Track B) and fine-tuning (Track C).
 
 ## 5. Phase 4 — Negative-space annotation
 
 ### 5.1 Goal
 
-Ship the single highest-leverage training signal from TRAINING_MEDIA_DESIGN §4.3 and §6: reviewer-drawn boxes around text that the pipeline *should not* have extracted as a specific kind, with label and optional rationale.
+Ship the single highest-leverage training signal from TRAINING_MEDIA_DESIGN.md §4.3 and §6: reviewer-drawn boxes around text that the pipeline *should not* have extracted as a specific kind, with label and optional rationale.
 
 This directly attacks Jason's observed failure mode where the pipeline treats section headers ("TYPE Accession No"), form field labels ("FINAL RESULT PA"), and generic terms ("Standard") as PHI or entities. Without explicit negative examples, a model trained on positive spans alone will keep producing these false positives (§4.3 is unambiguous on this in the field's consensus).
 
@@ -278,7 +278,7 @@ This directly attacks Jason's observed failure mode where the pipeline treats se
 - Labels from a closed vocabulary: `form_field_header`, `section_title`, `template_boilerplate`, `decorative`, `redacted`, `legal_notice`, `footer`, `other` — closed list keeps training signal crisp; `other` as escape hatch
 - `was_extracted_as` attribution: reviewer specifies which layer(s) produced the false positive — ios_regex, biomistral, both
 - Optional rationale, one line
-- Persistence: `negative_space` JSONB, planned for `grading_submissions`, which is dropped (per TRAINING_MEDIA_DESIGN §11 item 4)
+- Persistence: `negative_space` JSONB, planned for `grading_submissions`, which is dropped (per TRAINING_MEDIA_DESIGN.md §11 item 4)
 - Locked-document mode: read-only display of prior negative-space annotations
 - Overlay rendering: negative-space regions render on PDF overlay with a visually distinct stroke (dashed gray or similar — must not be confused with atom rects or PHI rects)
 
@@ -325,9 +325,9 @@ The payoff phase. Where capture stops and consumption starts. First measurable i
 
 **Worker:**
 
-- `GET /v1/admin/training-media/export?from=YYYY-MM-DD&track=A|B|C` endpoint (per TRAINING_MEDIA_DESIGN §11 item 10)
+- `GET /v1/admin/training-media/export?from=YYYY-MM-DD&track=A|B|C` endpoint (per TRAINING_MEDIA_DESIGN.md §11 item 10)
 - Track filter slices the export to the fields each track needs (Track A wants regex candidate_spans + negative_space; Track B wants corrections + rationales; Track C wants full per-atom L1/L3 pairs)
-- Canonical format: JSONL (one training record per line, schema-compatible with TRAINING_MEDIA_DESIGN §6)
+- Canonical format: JSONL (one training record per line, schema-compatible with TRAINING_MEDIA_DESIGN.md §6)
 
 **Tooling (new scripts, live in a tools/ or scripts/ dir in recordhealth-api):**
 
@@ -341,7 +341,7 @@ The payoff phase. Where capture stops and consumption starts. First measurable i
 - Use first ~50 graded documents to distill `pass2_extraction@v4` prompt refinements
 - Register new prompt via POST /v1/admin/prompts/register (existing GT-1.5a mechanism)
 - A/B test v3 vs v4 on a 10-doc held-out subset
-- Ship whichever wins per PPS (TRAINING_MEDIA_DESIGN §9)
+- Ship whichever wins per PPS (TRAINING_MEDIA_DESIGN.md §9)
 
 **First Track C setup (BioMistral LoRA fine-tune):**
 
@@ -360,7 +360,7 @@ The payoff phase. Where capture stops and consumption starts. First measurable i
 
 **Promotion gate:**
 
-- PPS formula live per TRAINING_MEDIA_DESIGN §9
+- PPS formula live per TRAINING_MEDIA_DESIGN.md §9
 - Minimum corpus size check (200 locked documents, 40 held out) — if below, PPS is reported but not used for promotion decision
 - Per-track attribution logged
 
@@ -368,7 +368,7 @@ The payoff phase. Where capture stops and consumption starts. First measurable i
 
 - Automated retraining pipelines. Phase 5 is manual runs on small datasets with human-in-the-loop decisions. Automation is Phase 6+ if it earns its keep.
 - Multi-version concurrent deployment. One pipeline version live at a time; A/B is evaluation-only, not production traffic splitting.
-- Bedrock changes. Explicitly out of scope per the three-stage pipeline architecture (TRAINING_MEDIA_DESIGN §3.1).
+- Bedrock changes. Explicitly out of scope per the three-stage pipeline architecture (TRAINING_MEDIA_DESIGN.md §3.1).
 
 ### 6.4 Sacred rules
 
@@ -417,7 +417,7 @@ Run BioMistral (fine-tuned per Phase 5) in parallel with the current Bedrock-Cla
 
 Long-term, this also becomes a Bedrock-drift detector: if BioMistral is stable and Bedrock's agreement rate changes over time, that's signal about Bedrock behavior evolving.
 
-Was flagged as "Phase 7+ North Star" in TRAINING_MEDIA_DESIGN §13; promotes once BioMistral is fine-tuned enough to be a meaningful second opinion.
+Was flagged as "Phase 7+ North Star" in TRAINING_MEDIA_DESIGN.md §13; promotes once BioMistral is fine-tuned enough to be a meaningful second opinion.
 
 ### 7.2 Per-category schema specialization
 
@@ -427,7 +427,7 @@ Could be pure Track B (per-category prompts) or Track C (per-category adapters) 
 
 ### 7.3 Guidelines v0.2 onward
 
-This isn't really a phase — it's a standing activity. Every batch of grading surfaces new ambiguities that should be codified in `ANNOTATION_GUIDELINES.md`. Keep iterating. Version-stamp guidelines per TRAINING_MEDIA_DESIGN §11 item 6 so the training corpus stays reproducible across guideline changes.
+This isn't really a phase — it's a standing activity. Every batch of grading surfaces new ambiguities that should be codified in `ANNOTATION_GUIDELINES.md`. Keep iterating. Version-stamp guidelines per TRAINING_MEDIA_DESIGN.md §11 item 6 so the training corpus stays reproducible across guideline changes.
 
 Not a scheduled sprint; a rhythm.
 
@@ -444,7 +444,7 @@ None of these are worth building speculatively. Promote if reviewer fatigue data
 
 ### 7.5 IAA via AI grader
 
-Once BioMistral is fine-tuned (Phase 5 Track C winning), run it against already-locked grading submissions as a virtual second annotator. Agreement rate becomes a proxy for single-annotator corpus quality (per TRAINING_MEDIA_DESIGN §4.4).
+Once BioMistral is fine-tuned (Phase 5 Track C winning), run it against already-locked grading submissions as a virtual second annotator. Agreement rate becomes a proxy for single-annotator corpus quality (per TRAINING_MEDIA_DESIGN.md §4.4).
 
 Valuable if Record Health ever wants to publish or open-source training corpora, or if we need a quality signal on Jason's annotation consistency to trust batch-level PPS numbers.
 
@@ -480,7 +480,7 @@ Low priority today. Promotes if Phase 1.4 bbox-edit debugging surfaces null-byte
 
 ### 8.4 Bedrock handoff shape
 
-TRAINING_MEDIA_DESIGN §3.1 marks the BioMistral → Bedrock handoff as "shape TBD, out of scope." At some point — probably Phase 6+ territory — this needs a design pass. The AI-ready layer coming out of BioMistral is the input to Bedrock's cross-document reasoning, and its shape affects everything downstream.
+TRAINING_MEDIA_DESIGN.md §3.1 marks the BioMistral → Bedrock handoff as "shape TBD, out of scope." At some point — probably Phase 6+ territory — this needs a design pass. The AI-ready layer coming out of BioMistral is the input to Bedrock's cross-document reasoning, and its shape affects everything downstream.
 
 Flagged here so it doesn't get forgotten. Not urgent.
 

@@ -1,7 +1,7 @@
 # Sacred Rules
 
 Status: living
-Last verified: 2026-12-27
+Last verified: 2026-12-30
 Role: The rules that apply to all Record Health work in every repo. Loaded by every Claude Code session started in this folder or below it.
 
 These rules apply to all Record Health work. They are the ground truth Claude Code should respect when in doubt; violating them produces architectural debt that compounds.

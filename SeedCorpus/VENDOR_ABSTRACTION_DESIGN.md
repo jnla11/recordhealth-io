@@ -1,7 +1,7 @@
 # Vendor Abstraction and Bakeoff Design
 
 Status: design
-Last verified: 2026-10-24
+Last verified: 2026-12-30
 Version: 2
 Role: The design for swappable parse vendors and AI providers, and the bakeoff harness that compares them.
 
@@ -83,7 +83,7 @@ The ledger already carries `vendor` as a first-class field — new vendor rows s
 
 ### 3.3 Telemetry columns
 
-Phase events: `vendor` id needs a `PHASE_EVENT_COLUMNS` entry, an INSERT column, and a migration on `ingest_phase_events` — additive, sanitizer-compatible. `error_events`: a vendor column needs a migration + `insertErrorEvent` change under the table's strict-allowlist rule (today vendor detail reaches it only mangled into strings). Both migrations run through recordhealth-api/scripts/apply-migration.mjs, staging before production (owner ruling 2026-09-16; see recordhealth-api CLAUDE.md § Database architecture). `vendor_errors[]` and hold records already carry vendor / `failure_version` — free. `VendorHealthDO` is already addressed by vendor id — new vendors get breaker coverage by enum membership.
+Phase events: `vendor` id needs a `PHASE_EVENT_COLUMNS` entry, an INSERT column, and a migration on `ingest_phase_events` — additive, sanitizer-compatible. `error_events`: a vendor column needs a migration + `insertErrorEvent` change under the table's strict-allowlist rule (today vendor detail reaches it only mangled into strings). Both migrations run through recordhealth-api/scripts/apply-migration.mjs, staging before production (owner ruling 2026-09-16; see recordhealth-api ../recordhealth-api/CLAUDE.md § Database architecture). `vendor_errors[]` and hold records already carry vendor / `failure_version` — free. `VendorHealthDO` is already addressed by vendor id — new vendors get breaker coverage by enum membership.
 
 ## 4. The bakeoff harness ⟲
 
@@ -164,7 +164,7 @@ No per-document *intelligent* routing (A/B is random split; smart routing needs 
 ## 8. Side findings filed out of this design (to land as F-items at next ROADMAP pass) ⟲
 
 1. **Dead vendor code deletion (cleanup item).** Worker: the `/document/parse` sync relay (five bare fetches) and the `/document/analyze` Textract relay + its AwsClient — both caller-less, confirmed by the iOS audit; the inert `AWS_TEXTRACT_*` / `AWS_ANALYZEDOC_*` secrets and IAM users join the item as operator cleanup. iOS: `LlamaParseResponseAdapter` (orphaned, zero callers of `makeParsedPages`) + the stale comments in `FileTextExtractor.swift:161` and the adapter's own header. Deleting `/document/parse` also closes an untracked exposure: it shipped PHI to LlamaCloud with zero ledger/error capture while it lived.
-2. ~~**Grading metrics verdict-drift defect.**~~ **Retired 2026-09-18.** It described a stored grading summary being undercounted by `computeMetrics`; scores computed from the log are retired entirely (ADI_GRADING_DESIGN v1.4 §5, GR-27), so there is no summary left to fix or re-derive.
+2. ~~**Grading metrics verdict-drift defect.**~~ **Retired 2026-09-18.** It described a stored grading summary being undercounted by `computeMetrics`; scores computed from the log are retired entirely (ADI_GRADING_DESIGN.md v1.4 §5, GR-27), so there is no summary left to fix or re-derive.
 3. **Doc staleness.** `WORKER_ARCHITECTURE.md`'s `/document/analyze` section describes a retired route as current — restamp at next sprint close alongside this design's adoption.
 
 ## 9. Audit
@@ -175,7 +175,7 @@ A read-only audit of `recordhealth-api` at `910ae79` checked this design against
 
 Settled since (2026-10-03):
 
-- **Does the dictionary belong in the configuration?** Yes, per pass. Shipped as `configuration.dictionary_version_by_pass` (ROADMAP `F-NEW-XS`, `SCHEMA_VERSION` 32; contract in `recordhealth-api/docs/WORKER_ARCHITECTURE.md` § Result identity).
+- **Does the dictionary belong in the configuration?** Yes, per pass. Shipped as `configuration.dictionary_version_by_pass` (ROADMAP `F-NEW-XS`, `SCHEMA_VERSION` 32; contract in `../recordhealth-api/docs/WORKER_ARCHITECTURE.md` § Result identity — the configuration tuple + the served-bytes hash (Package Sprint 2, PACKAGE_DESIGN §1 / VENDOR_ABSTRACTION_DESIGN §1.1 + §2.1 + §3.1)).
 - **Does the lock record the dictionary?** Yes. Shipped the same day: the lock's provenance names `dictionary_version`.
 - **Does the prompt print the dictionary version?** No. The printed "dictionary snapshot v{N}" is removed in `INGEST_VOCABULARY_DESIGN.md` §12.10 piece c, which also records the AI-facing fingerprint per pass (OR-54).
 - **XK's deploy order.** Settled in practice by the 2026-10-03 deploy, as the record notes.
