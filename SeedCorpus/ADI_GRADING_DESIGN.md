@@ -1968,7 +1968,7 @@ The steps below follow the order ruled by GR-64, ~~each not started~~ *supersede
 
 - GR-700 to GR-708 (2026-12-21), nine owner rulings, patient packages: Purge All never erases a document that holds reviewer work (GR-700); the words "package", "document", "record" and "ingest" (GR-701); a package is one per patient ID on the server (GR-702), with an add-only history (GR-703); a document is in one package or in "No patient" (GR-704); grading owns filing for now (GR-705); a reviewer may move a document (GR-706); the package is the one home for its patient and user (GR-707); the two document dates (GR-708). *Built (api d625943, 86f6a5d, b1e5469, 624075e, 15eb32b).* Next free: GR-709. *Annotated 2026-12-22: GR-709 to GR-711 follow.*
 - GR-709 to GR-711 (2026-12-22), three owner rulings, record confirmation on the phone: every new record starts unconfirmed until the automatic match or the owner's answer confirms it (GR-709); the automatic match is unchanged (GR-710); two states only (GR-711). *Ruled, not built (ROADMAP F-NEW-AGJ).* Next free: GR-712. *Annotated 2026-12-23: GR-712 to GR-716 follow.*
-- GR-712 to GR-716 (2026-12-22 and 2026-12-23), five owner rulings, record confirmation on the phone: an unconfirmed record behaves like any other record with an "unconfirmed" mark (GR-712); its ingest is sealed with no patient and the submission names the confirmed patient (GR-713); records that never reach the match wait for the owner's answer (GR-714); confirming carries all of a record's data to the patient (GR-715); deleting a patient never deletes an unconfirmed record (GR-716). *Ruled, not built (ROADMAP F-NEW-AGJ).* Next free: GR-740.
+- GR-712 to GR-716 (2026-12-22 and 2026-12-23), five owner rulings, record confirmation on the phone: an unconfirmed record behaves like any other record with an "unconfirmed" mark (GR-712); its ingest is sealed with no patient and the submission names the confirmed patient (GR-713); records that never reach the match wait for the owner's answer (GR-714); confirming carries all of a record's data to the patient (GR-715); deleting a patient never deletes an unconfirmed record (GR-716). *Ruled, not built (ROADMAP F-NEW-AGJ).* Next free: GR-741.
 
 **Owner rulings (2026-12-23), the console's first screen and the Patient card**
 
@@ -1984,7 +1984,6 @@ The steps below follow the order ruled by GR-64, ~~each not started~~ *supersede
 - GR-726. Clicking the patient ID in the Package cell opens the Patient card. Clicking anywhere else on the row opens the package's documents. Amends GR-718, GR-719 and GR-721. Owner ruling.
 - GR-727. 2026-12-23. Each document in the patient's package offers what it read to the Patient card, and matching values fold into one suggestion.
 - GR-728. 2026-12-23. The documents keep what their pages say, whatever value the Patient card holds.
-- GR-729. For this milestone the card is one-way: grading a document feeds the card, and the card does not feed back into the documents' atoms. The two-way version is future scope (ROADMAP F-NEW-AGR). Owner ruling.
 - GR-730. 2026-12-24. A document link on the Patient card reads the document's title and date and never a document ID.
 - GR-731. 2026-12-27. The Patient card is a functional carbon copy of how the app's Profile works, both in how information is funneled onto it and in how its user-confirmed facts inform the atoms of later ingests.
 - GR-732. 2026-12-31. The Patient card takes in information the way the phone's Profile does: a Suggested updates list with Accept and Reject, one document enough for name, date of birth, sex and phone, the same value in two documents needed for every other field, and rejects remembered.
@@ -1995,6 +1994,7 @@ The steps below follow the order ruled by GR-64, ~~each not started~~ *supersede
 - GR-737. 2026-12-31. On the Patient card a medical ID counts toward two documents only within its own type, record number or unlabeled ID.
 - GR-738. 2026-12-31. The phone runs the same shared profile rules file as the server, and the phone's own copy of those rules is deleted.
 - GR-739. 2026-12-31. The Patient card's suggestions come from every document in the patient's package, graded or not.
+- GR-740. 2026-12-31. The Patient card is two-way as GR-731 states, and the earlier one-way ruling for this milestone is withdrawn.
 - Built on chat's proposal and not ruled as of 2026-12-31: accepting a name replaces the card's name; end punctuation is stripped before values are compared; the Phone row; Accept All and Dismiss All; Edit on height, weight, emergency contact and preferences.
 
 - Proposed by chat, not ruled: Profile rows no atom can fill (height, weight, preferences, emergency contact, care team members, photo) show empty on the card.
