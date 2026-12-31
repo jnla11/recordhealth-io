@@ -1,7 +1,7 @@
 # ADI Grading Design
 
 Status: design
-Last verified: 2026-12-30
+Last verified: 2026-12-31
 Version: 2
 Role: The reviewer grading surface.
 
@@ -1968,31 +1968,35 @@ The steps below follow the order ruled by GR-64, ~~each not started~~ *supersede
 
 - GR-700 to GR-708 (2026-12-21), nine owner rulings, patient packages: Purge All never erases a document that holds reviewer work (GR-700); the words "package", "document", "record" and "ingest" (GR-701); a package is one per patient ID on the server (GR-702), with an add-only history (GR-703); a document is in one package or in "No patient" (GR-704); grading owns filing for now (GR-705); a reviewer may move a document (GR-706); the package is the one home for its patient and user (GR-707); the two document dates (GR-708). *Built (api d625943, 86f6a5d, b1e5469, 624075e, 15eb32b).* Next free: GR-709. *Annotated 2026-12-22: GR-709 to GR-711 follow.*
 - GR-709 to GR-711 (2026-12-22), three owner rulings, record confirmation on the phone: every new record starts unconfirmed until the automatic match or the owner's answer confirms it (GR-709); the automatic match is unchanged (GR-710); two states only (GR-711). *Ruled, not built (ROADMAP F-NEW-AGJ).* Next free: GR-712. *Annotated 2026-12-23: GR-712 to GR-716 follow.*
-- GR-712 to GR-716 (2026-12-22 and 2026-12-23), five owner rulings, record confirmation on the phone: an unconfirmed record behaves like any other record with an "unconfirmed" mark (GR-712); its ingest is sealed with no patient and the submission names the confirmed patient (GR-713); records that never reach the match wait for the owner's answer (GR-714); confirming carries all of a record's data to the patient (GR-715); deleting a patient never deletes an unconfirmed record (GR-716). *Ruled, not built (ROADMAP F-NEW-AGJ).* Next free: GR-732.
+- GR-712 to GR-716 (2026-12-22 and 2026-12-23), five owner rulings, record confirmation on the phone: an unconfirmed record behaves like any other record with an "unconfirmed" mark (GR-712); its ingest is sealed with no patient and the submission names the confirmed patient (GR-713); records that never reach the match wait for the owner's answer (GR-714); confirming carries all of a record's data to the patient (GR-715); deleting a patient never deletes an unconfirmed record (GR-716). *Ruled, not built (ROADMAP F-NEW-AGJ).* Next free: GR-739.
 
 **Owner rulings (2026-12-23), the console's first screen and the Patient card**
 
-- GR-717. The console's first screen is a table with a header row and one row per package. The columns are Package ID, User ID, Patient ID and Date submitted. The default sort is Date submitted. Every column can be sorted. Owner ruling. *Ruled, not built.*
-- GR-718. Clicking a row's Package cell opens that package's documents. Owner ruling. *Ruled, not built.*
-- GR-719. Clicking a row's Patient cell opens a Patient card. The card shows exactly the information the phone's Profile screen shows for a patient, including the confirmed name and the confirmed details. Owner ruling. *Built (api `d3b0e02`).*
-- GR-720. The Patient card is filled from the patient's records through grading: as a reviewer grades the documents, the graded values land on the card automatically. A value that is unconfirmed can be confirmed or corrected on the card. Owner ruling. *Built (api `d3b0e02`).*
-- GR-721. The User cell shows the user ID and opens nothing. Owner ruling. *Ruled, not built.*
-- GR-722. Date submitted is the day the package was submitted to the ADI. The server already keeps it as the moment it first received the package. Owner ruling. *Ruled, not built.*
-- GR-723. The rules that turn a record's atoms into Profile fields are built as plain shared JavaScript with no ties to the phone or the server, so the same file can run on the server, in the console, in the Swift app and later in a React Native, web or Android app. It is the first module of that kind. Owner ruling. *Built (api `d3b0e02`).*
-- GR-724. A value on the Patient card shows as confirmed when a reviewer confirmed or corrected its atom in the document. Confirming or correcting a value on the card saves that same mark on the atom in the document. Owner ruling. *Built (api `d3b0e02`).* Second sentence superseded by GR-728.
+- GR-717. The console's first screen is a table with a header row and one row per package. The columns are Package ID, User ID, Patient ID and Date submitted. The default sort is Date submitted. Every column can be sorted. Owner ruling.
+- GR-718. Clicking a row's Package cell opens that package's documents. Owner ruling.
+- GR-719. Clicking a row's Patient cell opens a Patient card. The card shows exactly the information the phone's Profile screen shows for a patient, including the confirmed name and the confirmed details. Owner ruling.
+- GR-720. 2026-12-23. The Patient card is filled from the patient's records through grading.
+- GR-721. The User cell shows the user ID and opens nothing. Owner ruling.
+- GR-722. Date submitted is the day the package was submitted to the ADI. The server already keeps it as the moment it first received the package. Owner ruling.
+- GR-723. The rules that turn a record's atoms into Profile fields are built as plain shared JavaScript with no ties to the phone or the server, so the same file can run on the server, in the console, in the Swift app and later in a React Native, web or Android app. It is the first module of that kind. Owner ruling.
+- GR-724. 2026-12-23. Nothing done on the Patient card marks an atom in its document.
 - GR-725. The first screen's table has three columns: Package, User ID and Date submitted. A package has no ID of its own; it is filed under its patient's ID. The Package cell reads "Patient ID" followed by the short ID, then the number of documents in the package. Amends GR-717. Owner ruling.
 - GR-726. Clicking the patient ID in the Package cell opens the Patient card. Clicking anywhere else on the row opens the package's documents. Amends GR-718, GR-719 and GR-721. Owner ruling.
-- GR-727. The Patient card keeps one value for each field, collated from the package's records the way the phone's Profile does: each graded document offers what it read, and matching values fold into one. Owner ruling. *Built (api `d3b0e02`).*
-- GR-728. Confirming or correcting a value on the Patient card changes the card's value only. The documents keep what their pages say, and no atom is marked from the card. Supersedes the second sentence of GR-724. Owner ruling. *Built (api `d3b0e02`).*
-- GR-729. For this milestone the card is one-way: grading a document feeds the card, and the card does not feed back into the documents' atoms. The two-way version is future scope (ROADMAP F-NEW-AGR). Owner ruling. *Built (api `d3b0e02`).*
+- GR-727. 2026-12-23. Each graded document offers what it read to the Patient card, and matching values fold into one.
+- GR-728. 2026-12-23. The documents keep what their pages say, whatever value the Patient card holds.
+- GR-729. For this milestone the card is one-way: grading a document feeds the card, and the card does not feed back into the documents' atoms. The two-way version is future scope (ROADMAP F-NEW-AGR). Owner ruling.
 - GR-730. 2026-12-24. A document link on the Patient card reads the document's title and date and never a document ID.
 - GR-731. 2026-12-27. The Patient card is a functional carbon copy of how the app's Profile works, both in how information is funneled onto it and in how its user-confirmed facts inform the atoms of later ingests.
-- Built as chat proposed, not ruled, the owner is judging it on screen: a value shows from the first document; differing values each show as their own line; the buttons read Confirm, Correct and Undo; the photo, Edit profile, Suggested updates and Profile Completeness are left off; Care team lists the providers named in the records; rows nothing fills show a dash; the shared rules are not yet served to the console or the phone.
+- GR-732. 2026-12-31. The Patient card takes in information the way the phone's Profile does: a Suggested updates list with Accept and Reject, one document enough for name, date of birth, sex and phone, the same value in two documents needed for every other field, and rejects remembered.
+- GR-733. 2026-12-31. The Patient card keeps typing a value on a row, and Confirm, Correct and Undo are removed.
+- GR-734. 2026-12-31. Every Patient card entry records who made it and the document and atom its value came from.
+- GR-735. 2026-12-31. A value accepted on the Patient card is suggested again only when a document that arrived after the accept carries it.
+- GR-736. 2026-12-31. The Patient card's Allergies, Medications and Conditions rows always show what the documents give and cannot be typed over.
+- GR-737. 2026-12-31. On the Patient card a medical ID counts toward two documents only within its own type, record number or unlabeled ID.
+- GR-738. 2026-12-31. The phone runs the same shared profile rules file as the server, and the phone's own copy of those rules is deleted.
+- Built on chat's proposal and not ruled as of 2026-12-31: accepting a name replaces the card's name; end punctuation is stripped before values are compared; the Phone row; Accept All and Dismiss All; Edit on height, weight, emergency contact and preferences.
 
-- Proposed by chat, not ruled: the phone keeps its Swift copy of these rules until the later app sprint, then switches to the shared module.
 - Proposed by chat, not ruled: Profile rows no atom can fill (height, weight, preferences, emergency contact, care team members, photo) show empty on the card.
-- Proposed by chat, not ruled: two spellings the rules count as the same value show as one row; two values that truly differ both show as unconfirmed and the reviewer confirms the right one.
-- Not designed: whether the phone's rule that some fields need the same value in two documents applies on the card.
 - Settled with the owner 2026-12-23: newest submitted is at the top; "No patient" is always the last row.
 - Audited 2026-12-23 (repo read, the app not run, no tests run): the phone's rules exist only in Swift and depend on phone-only storage; the one shared rules file runs on the phone, the server and the console, and the phone uses only its date rules; the server holds the real values and every reviewer mark, and no route gathers atoms across a package; the staging dictionary lacks the two insurance terms for group number and insurer name. Not checked: whether reviewer marks carry over when a document is sent again.
 - Staging only, inferred and not checked: packages that existed before the 2026-12-21 conversion carry the conversion time as their first-received time.
