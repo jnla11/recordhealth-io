@@ -1966,18 +1966,16 @@ The steps below follow the order ruled by GR-64, ~~each not started~~ *supersede
 
 ### Patient packages, record confirmation and the Patient card
 
-**Owner rulings (2026-12-23), the console's first screen and the Patient card**
-
-- GR-717. The console's first screen is a table with a header row and one row per package. The columns are Package ID, User ID, Patient ID and Date submitted. The default sort is Date submitted. Every column can be sorted. Owner ruling.
-- GR-718. Clicking a row's Package cell opens that package's documents. Owner ruling.
-- GR-719. Clicking a row's Patient cell opens a Patient card. The card shows exactly the information the phone's Profile screen shows for a patient, including the confirmed name and the confirmed details. Owner ruling.
+- GR-717. 2026-12-23. The console's first screen is a table with a header row and one row per package. The columns are Package ID, User ID, Patient ID and Date submitted. The default sort is Date submitted. Every column can be sorted. Owner ruling.
+- GR-718. 2026-12-23. Clicking a row's Package cell opens that package's documents. Owner ruling.
+- GR-719. 2026-12-23. Clicking a row's Patient cell opens a Patient card. The card shows exactly the information the phone's Profile screen shows for a patient, including the confirmed name and the confirmed details. Owner ruling.
 - GR-720. 2026-12-23. The Patient card is filled from the documents in the patient's package through suggestions a reviewer accepts or rejects.
-- GR-721. The User cell shows the user ID and opens nothing. Owner ruling.
-- GR-722. Date submitted is the day the package was submitted to the ADI. The server already keeps it as the moment it first received the package. Owner ruling.
-- GR-723. The rules that turn a record's atoms into Profile fields are built as plain shared JavaScript with no ties to the phone or the server, so the same file can run on the server, in the console, in the Swift app and later in a React Native, web or Android app. It is the first module of that kind. Owner ruling.
+- GR-721. 2026-12-23. The User cell shows the user ID and opens nothing. Owner ruling.
+- GR-722. 2026-12-23. Date submitted is the day the package was submitted to the ADI. The server already keeps it as the moment it first received the package. Owner ruling.
+- GR-723. 2026-12-23. The rules that turn a record's atoms into Profile fields are built as plain shared JavaScript with no ties to the phone or the server, so the same file can run on the server, in the console, in the Swift app and later in a React Native, web or Android app. It is the first module of that kind. Owner ruling.
 - GR-724. 2026-12-23. Nothing done on the Patient card marks an atom in its document.
-- GR-725. The first screen's table has three columns: Package, User ID and Date submitted. A package has no ID of its own; it is filed under its patient's ID. The Package cell reads "Patient ID" followed by the short ID, then the number of documents in the package. Amends GR-717. Owner ruling.
-- GR-726. Clicking the patient ID in the Package cell opens the Patient card. Clicking anywhere else on the row opens the package's documents. Amends GR-718, GR-719 and GR-721. Owner ruling.
+- GR-725. 2026-12-23. The first screen's table has three columns: Package, User ID and Date submitted. A package has no ID of its own; it is filed under its patient's ID. The Package cell reads "Patient ID" followed by the short ID, then the number of documents in the package. Amends GR-717. Owner ruling.
+- GR-726. 2026-12-23. Clicking the patient ID in the Package cell opens the Patient card. Clicking anywhere else on the row opens the package's documents. Amends GR-718, GR-719 and GR-721. Owner ruling.
 - GR-727. 2026-12-23. Each document in the patient's package offers what it read to the Patient card, and matching values fold into one suggestion.
 - GR-728. 2026-12-23. The documents keep what their pages say, whatever value the Patient card holds.
 - GR-730. 2026-12-24. A document link on the Patient card reads the document's title and date and never a document ID.
@@ -1994,6 +1992,7 @@ The steps below follow the order ruled by GR-64, ~~each not started~~ *supersede
 - GR-741. 2026-12-31. Accepting a name replaces the patient's name everywhere it is shown, on the card and on the phone.
 - GR-742. 2026-12-31. An accepted provider from documents is added to the care team list.
 - GR-743. 2026-12-31. A trailing period or comma is stripped before profile values are compared and stored, on the phone as on the card.
+- GR-744. 2026-12-23. On the console's first screen the newest submitted package is at the top and "No patient" is always the last row.
 
 ### Doc pass record and what remains
 
