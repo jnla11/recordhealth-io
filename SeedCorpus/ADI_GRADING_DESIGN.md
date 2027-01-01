@@ -1,7 +1,7 @@
 # ADI Grading Design
 
 Status: design
-Last verified: 2026-12-31
+Last verified: 2027-01-01
 Version: 2
 Role: The reviewer grading surface.
 
@@ -2002,7 +2002,8 @@ The steps below follow the order ruled by GR-64, ~~each not started~~ *supersede
 
 - Proposed by chat, not ruled: Profile rows no atom can fill (height, weight, preferences, emergency contact, care team members, photo) show empty on the card.
 - Settled with the owner 2026-12-23: newest submitted is at the top; "No patient" is always the last row.
-- Audited 2026-12-23 (repo read, the app not run, no tests run): the phone's rules exist only in Swift and depend on phone-only storage; the one shared rules file runs on the phone, the server and the console, and the phone uses only its date rules; the server holds the real values and every reviewer mark, and no route gathers atoms across a package; the staging dictionary lacks the two insurance terms for group number and insurer name. Not checked: whether reviewer marks carry over when a document is sent again.
+- The one shared rules file runs on the phone, the server and the console, and the phone runs it for the Profile rules, names and birth dates.
+- Audited 2026-12-23 (repo read, the app not run, no tests run): the server holds the real values and every reviewer mark, and no route gathers atoms across a package; the staging dictionary lacks the two insurance terms for group number and insurer name. Not checked: whether reviewer marks carry over when a document is sent again.
 - Staging only, inferred and not checked: packages that existed before the 2026-12-21 conversion carry the conversion time as their first-received time.
 - Follows from the rulings, not ruled in detail: the server keeps the card's own confirmed and corrected values for each patient, which it does not do today.
 - Proposed by chat, not ruled: the card opens in place of the first screen's table with a way back to it; each value shows how many documents it came from.
