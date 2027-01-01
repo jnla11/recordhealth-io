@@ -1966,10 +1966,6 @@ The steps below follow the order ruled by GR-64, ~~each not started~~ *supersede
 
 ### Patient packages, record confirmation and the Patient card
 
-- GR-700 to GR-708 (2026-12-21), nine owner rulings, patient packages: Purge All never erases a document that holds reviewer work (GR-700); the words "package", "document", "record" and "ingest" (GR-701); a package is one per patient ID on the server (GR-702), with an add-only history (GR-703); a document is in one package or in "No patient" (GR-704); grading owns filing for now (GR-705); a reviewer may move a document (GR-706); the package is the one home for its patient and user (GR-707); the two document dates (GR-708). *Built (api d625943, 86f6a5d, b1e5469, 624075e, 15eb32b).* Next free: GR-709. *Annotated 2026-12-22: GR-709 to GR-711 follow.*
-- GR-709 to GR-711 (2026-12-22), three owner rulings, record confirmation on the phone: every new record starts unconfirmed until the automatic match or the owner's answer confirms it (GR-709); the automatic match is unchanged (GR-710); two states only (GR-711). *Ruled, not built (ROADMAP F-NEW-AGJ).* Next free: GR-712. *Annotated 2026-12-23: GR-712 to GR-716 follow.*
-- GR-712 to GR-716 (2026-12-22 and 2026-12-23), five owner rulings, record confirmation on the phone: an unconfirmed record behaves like any other record with an "unconfirmed" mark (GR-712); its ingest is sealed with no patient and the submission names the confirmed patient (GR-713); records that never reach the match wait for the owner's answer (GR-714); confirming carries all of a record's data to the patient (GR-715); deleting a patient never deletes an unconfirmed record (GR-716). *Ruled, not built (ROADMAP F-NEW-AGJ).* Next free: GR-744.
-
 **Owner rulings (2026-12-23), the console's first screen and the Patient card**
 
 - GR-717. The console's first screen is a table with a header row and one row per package. The columns are Package ID, User ID, Patient ID and Date submitted. The default sort is Date submitted. Every column can be sorted. Owner ruling.
@@ -1998,16 +1994,6 @@ The steps below follow the order ruled by GR-64, ~~each not started~~ *supersede
 - GR-741. 2026-12-31. Accepting a name replaces the patient's name everywhere it is shown, on the card and on the phone.
 - GR-742. 2026-12-31. An accepted provider from documents is added to the care team list.
 - GR-743. 2026-12-31. A trailing period or comma is stripped before profile values are compared and stored, on the phone as on the card.
-- Built on chat's proposal and not ruled as of 2026-12-31: the Phone row; Accept All and Dismiss All; Edit on height, weight, emergency contact and preferences; the longest written value is kept for every field.
-
-- Proposed by chat, not ruled: Profile rows no atom can fill (height, weight, preferences, emergency contact, care team members, photo) show empty on the card.
-- Settled with the owner 2026-12-23: newest submitted is at the top; "No patient" is always the last row.
-- The one shared rules file runs on the phone, the server and the console, and the phone runs it for the Profile rules, names and birth dates.
-- Audited 2026-12-23 (repo read, the app not run, no tests run): the server holds the real values and every reviewer mark, and no route gathers atoms across a package; the staging dictionary lacks the two insurance terms for group number and insurer name. Not checked: whether reviewer marks carry over when a document is sent again.
-- Staging only, inferred and not checked: packages that existed before the 2026-12-21 conversion carry the conversion time as their first-received time.
-- Follows from the rulings, not ruled in detail: the server keeps the card's own confirmed and corrected values for each patient, which it does not do today.
-- Proposed by chat, not ruled: the card opens in place of the first screen's table with a way back to it; each value shows how many documents it came from.
-- Audited 2026-12-23, second audit (repo read, no tests run, one read-only query on each dictionary): the server already works out a document's current atoms after corrections and deletes and can do it for every document of a package; telling a confirmed atom from an untouched one exists only in the console; reviewer marks do not carry over when a document is sent again; a locked document refuses a new mark; neither the staging nor the production dictionary has a term for insurance group number or insurer name; on the phone, Allergies and Medications are counts and Conditions shows the first item plus how many more, two items being the same when their text matches ignoring capitals; Care team is held only on the phone. Not checked: limits on a package with very many documents.
 
 ### Doc pass record and what remains
 
